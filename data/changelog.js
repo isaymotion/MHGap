@@ -4,6 +4,18 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.3.0',
+    date: '2026-12-24',
+    title: 'Epilepsy and dementia',
+    items: [
+      { type: 'content', text: 'Chapter 5, Epilepsy: the convulsing person, eclampsia, status epilepticus, assessment, the medicine table, special populations, follow-up, and what the 2023 guideline changed.', href: '#/m/epi' },
+      { type: 'feature', text: 'The epilepsy step helper starts with an Emergency stage, with doses for adults and children.', href: '#/m/epi/helper' },
+      { type: 'content', text: 'Chapter 7, Dementia: telling it from delirium and depression, behavioural symptoms, medicines and their limits, support for carers, and the 2023 recommendations.', href: '#/m/dem' },
+      { type: 'content', text: 'Beyond mhGAP panels for both chapters, from the DSM-5-TR, Kaplan and Stahl apps.', href: '#/m/dem/guide/beyond' },
+      { type: 'update', text: 'Medicine tables on phones: the side-effects column is wider, so long lists take fewer lines.', href: '#/m/psy/guide/medicines' }
+    ]
+  },
+  {
     version: '1.2.0',
     date: '2026-12-24',
     title: 'Psychoses and bipolar disorder',
