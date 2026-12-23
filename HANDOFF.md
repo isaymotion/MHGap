@@ -150,11 +150,11 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 - The IG dementia module has no dose table. Donepezil doses appear only in Beyond mhGAP (Kaplan).
 - Differences found in pass 5 and marked "Updated 2023": antidepressants barred under 12 (2016) versus at 12 and below (CAMH4.2); fluoxetine at 13 to 17 combined with psychological treatment (CAMH4.3); no medicine for anxiety disorders (CAMH4.1); four conditions and yearly specialist review for methylphenidate (CAMH1); eleven new neurodevelopmental recommendations (CAMH3).
 - **CAMH3.3 has two strengths**: organizational skills training strong, social skills and cognitive interventions conditional. `data/recs.js` files it under Conditional (one value per entry); the card prints the full grade line, and the guide explains the split.
-- IG page 83: the arrows for "adequate opportunities for play" are printed so that **Yes** leads to advice. This looks like a printing error. The app gives the advice when play is **not** adequate. **For Dr. Navarro to confirm.**
+- IG page 83: the arrows for "adequate opportunities for play" are printed so that **Yes** leads to advice. This looks like a printing error. The app gives the advice when play is **not** adequate. **Confirmed by Dr. Navarro, 24 Dec 2026.**
 - IG page 79: after a physical condition is managed, the chart goes on to the depression check, not to Protocol 6. The app says treat, then reassess the emotional symptoms.
 - IG page 80 has no "No" arrow for the additional depression symptoms. The app sends that answer to Protocol 5 (an inference).
 - mhGAP gives no methylphenidate dose. A dose appears only in Beyond mhGAP (Kaplan). Fluoxetine for adolescents (10 mg, 20 mg, maximum 40 mg) is in the DEP table, page 29.
-- Kaplan (SSRIs first choice) and WHO (no medicine) disagree on childhood anxiety; shown side by side in Beyond mhGAP.
+- Kaplan (SSRIs first choice) and WHO (no medicine) disagree on childhood anxiety; shown side by side in Beyond mhGAP. The app teaches the WHO position. **Approved by Dr. Navarro, 24 Dec 2026.**
 - Medicine tables: when a 3-column table has `Side-effects` as its second heading, study.js adds `table-wrap--med` and phones get 29/39/32% columns. Keep that exact heading. Put long adult and child doses in their own table (see EPI). `shy()` in study.js adds soft hyphens to long medicine names; extend its list for new ones (methylphenidate added in pass 5; headings now use it too).
 - Multi-word glossary terms (parent skills training, interpersonal therapy) never break inside a narrow table cell; reword, or put them last in the cell.
 - Do not follow a glossary term with a comma or full stop at the start of a table cell (the term is a button and the punctuation can wrap alone).
