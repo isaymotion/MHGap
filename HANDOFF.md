@@ -7,7 +7,7 @@ Updated 24 December 2026, after pass 2 (version 1.1.0).
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/ once Pages is switched on (Settings > Pages > Deploy from a branch > `main` / root). It was off on 24 Dec 2026.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on (from `main`), confirmed 24 Dec 2026.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -133,7 +133,7 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 - `html` already has `scroll-padding-top: calc(var(--top) + 16px)`; do not add `--top` again in `scroll-margin-top`.
 - In-page section jumps use buttons with `data-jump` and `scrollIntoView`, never `#anchor` links (the router owns the hash). Deep link: `#/m/<id>/guide/<sectionId>`.
 - The phone top bar shows "MH Gap" (short name) so it is not cut off at 390px.
-- `gh api repos/isaymotion/MHGap` works; the git remote is lower-case `mhgap` but the Pages path is `MHGap`.
+- A new session may have read access only: call add_repo with push access before the first push. `gh api repos/isaymotion/MHGap` works after that; the git remote is lower-case `mhgap` but the Pages path is `MHGap`.
 - Guideline Table 1 numbering: several recommendations have parts (CAMH3.1 to 3.11), so 48 recommendations become 74 entries.
 - Not yet checked by a person: top bar on a real iPhone; backup export/import and Offline copy by hand.
 
