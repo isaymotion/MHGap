@@ -78,12 +78,12 @@ window.MG_APP = function (api) {
   /* ---------- content blocks ---------- */
   function R(s) { return gloss(rich(s)); }
   // long medicine names get a soft hyphen in tables, so narrow phone columns never split them mid-syllable
-  function shy(h) { return h.replace(/\b(carba)(mazepine)|\b(chlor)(promazine)|\b(pheno)(barbital)|\b(trihexy)(phenidyl)|\b(fluphen)(azine)/gi, function () { var a = arguments, i; for (i = 1; i < 11; i += 2) if (a[i]) return a[i] + '&shy;' + a[i + 1]; return a[0]; }); }
+  function shy(h) { return h.replace(/\b(carba)(mazepine)|\b(chlor)(promazine)|\b(pheno)(barbital)|\b(trihexy)(phenidyl)|\b(fluphen)(azine)|\b(methyl)(phenidate)/gi, function () { var a = arguments, i; for (i = 1; i < 13; i += 2) if (a[i]) return a[i] + '&shy;' + a[i + 1]; return a[0]; }); }
   function block(b) {
     if (typeof b === 'string') return '<p>' + R(b) + '</p>';
     if (b.ul) return '<ul>' + b.ul.map(function (x) { return '<li>' + R(x) + '</li>'; }).join('') + '</ul>';
     if (b.ol) return '<ol>' + b.ol.map(function (x) { return '<li>' + R(x) + '</li>'; }).join('') + '</ol>';
-    if (b.table) return '<div class="table-wrap' + (b.table.head.length === 3 && b.table.head[1] === 'Side-effects' ? ' table-wrap--med' : '') + '"><table><thead><tr>' + b.table.head.map(function (h) { return '<th scope="col">' + rich(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    if (b.table) return '<div class="table-wrap' + (b.table.head.length === 3 && b.table.head[1] === 'Side-effects' ? ' table-wrap--med' : '') + '"><table><thead><tr>' + b.table.head.map(function (h) { return '<th scope="col">' + shy(rich(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       b.table.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + shy(R(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     if (b.tip) return '<div class="callout callout--good"><p class="callout__title">' + esc(b.title || 'Clinical tip') + '</p>' + R(b.tip) + '</div>';
     if (b.note) return '<div class="callout callout--upd"><p class="callout__title">' + esc(b.title || 'Updated 2023') + '</p>' + R(b.note) + '</div>';

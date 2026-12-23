@@ -1,6 +1,6 @@
 # MH Gap Study
 
-Version 1.3.0 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
+Version 1.4.0 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
 
 - **mhGAP guideline, third edition (2023)**: the recommendations, with their strength and certainty of evidence.
 - **mhGAP Intervention Guide, version 2.0 (2016)**: the clinical modules (Master Chart, assessment, management, follow-up).
@@ -9,7 +9,7 @@ Chapters follow the Intervention Guide modules. Each chapter carries the 2023 re
 
 **Live site:** https://isaymotion.github.io/MHGap/ (after GitHub Pages is switched on; see below)
 
-## What is in this release (pass 4 of 8)
+## What is in this release (pass 5 of 8)
 
 | Chapter | Status |
 |---|---|
@@ -18,9 +18,10 @@ Chapters follow the Intervention Guide modules. Each chapter carries the 2023 re
 | 3. Depression (DEP) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
 | 4. Psychoses and bipolar disorder (PSY) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
 | 5. Epilepsy (EPI) | Study guide, step helper with an emergency stage, high yield, five flashcard decks, clinical cases |
+| 6. Child and adolescent mental and behavioural disorders (CMH) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
 | 7. Dementia (DEM) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
 | 10. Other significant complaints, anxiety and stress (OTH) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
-| 6, 8, 9, 11 | 2023 recommendations ready; study guides arrive in passes 5 to 7 |
+| 8, 9, 11 | 2023 recommendations ready; study guides arrive in passes 6 and 7 |
 
 Each finished chapter has:
 
@@ -65,6 +66,7 @@ data/ch-mc.js        chapter 2 and the Master Chart lookup data
 data/ch-dep.js       chapter 3
 data/ch-psy.js       chapter 4
 data/ch-epi.js       chapter 5
+data/ch-cmh.js       chapter 6
 data/ch-dem.js       chapter 7
 data/ch-oth.js       chapter 10
 icons/               app icons

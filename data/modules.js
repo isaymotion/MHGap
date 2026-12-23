@@ -9,7 +9,7 @@ window.MG = {
     { id: 'dep', code: 'DEP', n: 3, title: 'Depression', blurb: 'Assessment, psychosocial and pharmacological management, and follow-up of depression.', recs: ['DEP'], ready: true },
     { id: 'psy', code: 'PSY', n: 4, title: 'Psychoses and bipolar disorder', blurb: 'Psychosis and manic episodes: assessment, antipsychotics and mood stabilizers, follow-up.', recs: ['PSY'], ready: true },
     { id: 'epi', code: 'EPI', n: 5, title: 'Epilepsy', blurb: 'Acute convulsions, status epilepticus, antiseizure medicines and special populations.', recs: ['EPI'], ready: true },
-    { id: 'cmh', code: 'CMH', n: 6, title: 'Child and adolescent mental and behavioural disorders', blurb: 'Developmental, behavioural and emotional disorders in children and adolescents.', recs: ['CAMH'], ready: false },
+    { id: 'cmh', code: 'CMH', n: 6, title: 'Child and adolescent mental and behavioural disorders', blurb: 'Developmental, behavioural and emotional disorders in children and adolescents.', recs: ['CAMH'], ready: true },
     { id: 'dem', code: 'DEM', n: 7, title: 'Dementia', blurb: 'Assessment, psychosocial care, behavioural symptoms and support for carers.', recs: ['DEM'], ready: true },
     { id: 'sub', code: 'SUB', n: 8, title: 'Disorders due to substance use', blurb: 'Alcohol and drug use: emergencies, withdrawal, harmful use and dependence.', recs: ['ALC', 'DRU'], ready: false },
     { id: 'sui', code: 'SUI', n: 9, title: 'Self-harm and suicide', blurb: 'Assessing risk, managing a medically serious act of self-harm, and follow-up.', recs: ['SUI'], ready: false },

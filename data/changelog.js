@@ -4,6 +4,17 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.4.0',
+    date: '2026-12-24',
+    title: 'Child and adolescent disorders',
+    items: [
+      { type: 'content', text: 'Chapter 6, Child and adolescent mental and behavioural disorders: seven assessment steps, ordinary behaviour and fears by age, red flags for maltreatment, six protocols, medicines, follow-up, and what the 2023 guideline changed.', href: '#/m/cmh' },
+      { type: 'feature', text: 'Step helper for chapter 6: assess, manage and follow up, one question at a time.', href: '#/m/cmh/helper' },
+      { type: 'content', text: 'A table of the new 2023 psychosocial interventions for autism, ADHD and other neurodevelopmental conditions, showing which are strong and which are conditional.', href: '#/m/cmh/guide/interventions23' },
+      { type: 'content', text: 'Beyond mhGAP panels from the DSM-5-TR, Kaplan and Stahl apps, including where Kaplan and WHO disagree on medicine for childhood anxiety.', href: '#/m/cmh/guide/beyond' }
+    ]
+  },
+  {
     version: '1.3.0',
     date: '2026-12-24',
     title: 'Epilepsy and dementia',
