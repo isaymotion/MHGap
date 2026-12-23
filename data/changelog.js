@@ -1,0 +1,20 @@
+/* What's new. Newest entry FIRST. version = semver string (also the key for the unseen badge),
+   date = ISO YYYY-MM-DD. Item type: feature | update | correction | content.
+   Optional per item: href (an in-app '#/...' link) shown as "Open". Add an entry for every release,
+   then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
+window.APP_CHANGELOG = [
+  {
+    version: '1.0.0',
+    date: '2026-12-23',
+    title: 'First release: chapters 1 and 2',
+    items: [
+      { type: 'content', text: 'Chapter 1, Essential Care and Practice, and chapter 2, Master Chart: study guide, high yield, flashcards and clinical cases.', href: '#/modules' },
+      { type: 'feature', text: 'Recommendations: all 2023 mhGAP guideline recommendations, with filters for module, strength, certainty, status and type.', href: '#/recs' },
+      { type: 'feature', text: 'Master Chart lookup: type a presentation and find the module, with a separate list of emergency presentations.', href: '#/chart' },
+      { type: 'feature', text: 'How to read a recommendation: strong and conditional, the GRADE levels of certainty, and how the guideline was made.', href: '#/grade' },
+      { type: 'feature', text: 'Daily review with spaced repetition, a pre-test and post-test for each chapter, and Hide key facts in High yield.' },
+      { type: 'feature', text: 'Glossary and abbreviations from the guideline. Tap a dotted term in a study guide to see its definition.', href: '#/glossary' },
+      { type: 'feature', text: 'Search, text size, light and dark theme, backup and offline copy, as in the other study apps.' }
+    ]
+  }
+];
