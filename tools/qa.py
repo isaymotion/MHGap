@@ -37,6 +37,28 @@ async def main():
                 await pg.locator('[data-qpick]').first.click(); await pg.click('[data-qnext]')
             print(' quiz',await pg.locator('.done-card h2').inner_text()); await pg.screenshot(path=f'{Q}/{name}-quizdone.png')
             await go('#/m/ecp/guide'); print(' testcard',(await pg.locator('.testcard p').first.inner_text())[:60])
+            # clinical chapters: guide, beyond panels, step helper, decks, quiz
+            for cid,path in (('dep',['Yes','Yes','Yes','No','No','No']),('oth',['No','No','Yes','Yes'])):
+                await go(f'#/m/{cid}',f'{cid}-guide'); await go(f'#/m/{cid}/guide/beyond'); await pg.wait_for_timeout(200)
+                if not await pg.locator('.beyond').count(): errs.append((name,cid,'no beyond'))
+                await pg.screenshot(path=f'{Q}/{name}-{cid}-beyond.png')
+                await go(f'#/m/{cid}/helper'); await pg.screenshot(path=f'{Q}/{name}-{cid}-helper0.png')
+                for ans in path: await pg.locator('[data-hopt]',has_text=ans).first.click()
+                print(' helper',cid,await pg.locator('.hnode h2').inner_text(),'| trail',await pg.locator('.htrail li').count())
+                ov=await pg.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth')
+                if ov>1: errs.append((name,cid,'helper overflow',ov))
+                await pg.screenshot(path=f'{Q}/{name}-{cid}-helper.png')
+                t=await pg.locator('.hnode').bounding_box()
+                if not t or t['y']>pg.viewport_size['height']: errs.append((name,cid,'helper card off screen'))
+                await pg.locator('.card-nav [data-hback]').click(); n=await pg.locator('.htrail li').count()
+                if n!=len(path)-1: errs.append((name,cid,'back',n))
+                await pg.click('[data-hreset]')
+                if await pg.locator('.htrail li').count(): errs.append((name,cid,'reset'))
+                await pg.click('input[name=hStage][value=follow]',force=True); print(' stage',await pg.locator('.hnode h2').inner_text())
+                await go(f'#/m/{cid}/cards',f'{cid}-decks'); print(' decks',cid,await pg.locator('.deck').count())
+                for d in ('core','recs','dx','pharm','cases'): await go(f'#/m/{cid}/cards/{d}')
+                await go(f'#/m/{cid}/hy'); await go(f'#/m/{cid}/recs'); await go(f'#/m/{cid}/quiz/practice')
+                await go(f'#/m/{cid}/guide/'+('medicines' if cid=='dep' else 'anx-med')); await pg.wait_for_timeout(200); await pg.screenshot(path=f'{Q}/{name}-{cid}-med.png')
             await go('#/recs','recs'); await pg.select_option('select[name=strength]','Strong'); await pg.select_option('select[name=certainty]','High'); print(' recs',await pg.locator('.rec-count').inner_text())
             await go('#/recs/EPI4.1'); print(' rec target',await pg.locator('.rec.is-target .rec__id').inner_text())
             await go('#/m/psy','soon'); await go('#/chart','chart'); await pg.fill('#chart-q','pupils'); print(' chart',await pg.locator('.chartc').count())
@@ -49,7 +71,7 @@ async def main():
             await ctx.close()
         # dark phone
         ctx=await br.new_context(viewport={'width':390,'height':844},color_scheme='dark',service_workers='block'); pg=await ctx.new_page()
-        for h,s in [('#/m/mc/guide/emergency','dark-guide'),('#/recs/PSY','dark-recs'),('#/','dark-home')]:
+        for h,s in [('#/m/mc/guide/emergency','dark-guide'),('#/recs/PSY','dark-recs'),('#/','dark-home'),('#/m/dep/guide/beyond','dark-beyond'),('#/m/dep/helper','dark-helper')]:
             await pg.goto(B+h); await pg.wait_for_timeout(300); await pg.screenshot(path=f'{Q}/{s}.png')
         await br.close(); print('ERRS',errs)
 asyncio.run(main())

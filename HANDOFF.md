@@ -1,6 +1,6 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after pass 1 (version 1.0.0).
+Updated 24 December 2026, after pass 2 (version 1.1.0).
 
 ## 1. Project and audience
 
@@ -35,9 +35,10 @@ data/recs.js      MG_RECS (74 entries), MG_REC_MODULES
 data/glossary.js  MG_GLOSSARY (75), MG_ABBR (47)
 data/grade.js     MG.add('grade','guide',...) primer
 data/ch-ecp.js  data/ch-mc.js (also window.MG_MASTER for the lookup)
+data/ch-dep.js  data/ch-oth.js (OTH + 2023 ANX and STR)
 ```
 
-Routes: `#/modules`, `#/m/<id>/<guide|hy|cards|quiz|recs>/<arg>`, `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
+Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: assess, manage or follow), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
 
 Chapter file (`data/ch-<id>.js`):
 
@@ -49,7 +50,8 @@ MG.add('dep', 'guide', { source: 'mhGAP Intervention Guide 2.0, Depression (page
       { ul: ['...'] }, { ol: ['...'] },
       { table: { head: ['A', 'B'], rows: [['a', 'b']] } },
       { tip: 'Clinical tip text' }, { note: 'Updated 2023 text' },
-      { dodont: { 'do': ['...'], dont: ['...'] } } ],
+      { dodont: { 'do': ['...'], dont: ['...'] } },
+      { beyond: { src: 'DSM-5-TR', title: '...', items: ['...'], from: 'From the DSM-5-TR Study Companion, chapter 4' } } ],
     check: [{ q: '...', a: '...' }] }] });
 MG.add('dep', 'highyield', [{ h: 'Heading', items: ['Fact with **blank**.'] }]);
 MG.add('dep', 'cards', {
@@ -58,6 +60,18 @@ MG.add('dep', 'cards', {
   cases: [{ id: 'c01', tag: 'Topic', q: '...', choices: ['a','b','c','d'], answer: 1, why: '...' }] });
 ```
 
+Step helper (tab `Step helper`, only in chapters that have it; answers stay in memory, never stored):
+
+```js
+MG.add('dep', 'helper', { source: '...',
+  stages: [['assess','Assess','a1'], ['manage','Manage','m1'], ['follow','Follow-up','f1']],   // key, label, first node
+  nodes: {
+    a1: { short: 'Trail label', q: 'Question?', list: ['...'], hint: '...', opts: [['Yes','a2'], ['No','rOth']] },
+    rOth: { title: 'Result', tone: 'go|warn|stop', items: ['...'], note: '2023 text', links: [['Label','#/...']], next: [['Button','a9']] } } });
+```
+
+`beyond` panels go in one last guide section, id `beyond`, titled "Beyond mhGAP", never mixed into WHO sections.
+
 Decks shown: core (Key points), recs (Recommendations), dx (Assessment), pharm (Medicines), cases (Clinical cases). Choices are shuffled at display, so answer position does not matter. Pre-test and post-test use the first 8 cases.
 
 Rec entry: `{ id:'EPI4.1', mod:'EPI', status:'new|update|retained|none', text, strength, certainty, grade, type:['med'|'psych'|'exercise'|'service'] }`.
@@ -65,11 +79,11 @@ Rec entry: `{ id:'EPI4.1', mod:'EPI', status:'new|update|retained|none', text, s
 ## 4. Per-chapter recipe
 
 1. Read the module in the Intervention Guide text (and view the PDF pages for tables and flowcharts; text extraction scrambles columns) and its 2023 guideline section (justification, remarks, implementation).
-2. Write `data/ch-<id>.js` in own words: guide (overview, assessment, management protocols, medicines, psychosocial, special populations, follow-up, 2023 updates), high yield, decks core/recs/dx/pharm/cases (aim 8+ cases).
+2. Write `data/ch-<id>.js` in own words: guide (overview, assessment, management protocols, medicines, psychosocial, special populations, follow-up, 2023 updates, Beyond mhGAP last), step helper, high yield, decks core/recs/dx/pharm/cases (aim 8+ cases).
 3. `data/modules.js`: set `ready: true`.
-4. `index.html`: add the script tag after `data/ch-mc.js`. `sw.js`: add the file to `CORE`.
+4. `index.html`: add the script tag after the last chapter file. `sw.js`: add the file to `CORE`.
 5. Bump version in `data/app-meta.js`, new first entry in `data/changelog.js`, `VERSION` in `sw.js`, README version and status table.
-6. Run `make_offline_list.py`, `check_sw.py`, `check_design.py --browser`, then `tools/qa.py`. Delete `_qa/`.
+6. Run `make_offline_list.py`, `check_sw.py`, `check_design.py --browser`, `node tools/check_content.js <app>`, then `tools/qa.py`. Delete `_qa/`.
 7. Commit and push `main`. Update this file and the project copy.
 
 ## 5. Commands
@@ -83,10 +97,11 @@ mkdir -p ../src && pdftotext -layout <guideline.pdf> ../src/mhgap.txt && pdftote
 # checks
 python3 $S/make_offline_list.py . && python3 $S/check_sw.py . && python3 $S/check_design.py . --browser && rm -rf _qa
 python3 -m http.server 8765 &                     # from the app folder
+node ../devtools/tools/check_content.js .          # ids, answers, helper graph, links; expect PASS
 QA_DIR=../qa python3 ../devtools/tools/qa.py      # expect "ERRS []", jump "6 of 11", recs "3 of 74 entries"
 ```
 
-Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through chapters `ecp` and `mc`; extend it for new chapters.
+Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through `ecp`, `mc`, `dep` and `oth`; for a new clinical chapter add its id and an answer path to the `(cid,path)` loop.
 
 `tools/extract_recs_raw.py`, `build_recs.py`, `build_glossary.py` rebuilt recs and glossary from the guideline text. They are only needed if those files must be regenerated; the published `data/recs.js` is the master (its `type` tags were set by hand).
 
@@ -95,22 +110,22 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | Pass | Content | Status |
 |---|---|---|
 | 1 | Shell, icon, ch 1 ECP, ch 2 MC, recs finder, Master Chart lookup, GRADE primer, glossary, daily review, quiz | **Done, v1.0.0** |
-| 2 | ch 3 Depression (DEP); ch 10 Other complaints + 2023 anxiety (ANX) and stress (STR) | Next |
-| 3 | ch 4 Psychoses and bipolar (PSY) | |
+| 2 | ch 3 Depression (DEP); ch 10 Other complaints + 2023 anxiety (ANX) and stress (STR) | **Done, v1.1.0** |
+| 3 | ch 4 Psychoses and bipolar (PSY) | Next |
 | 4 | ch 5 Epilepsy (EPI); ch 7 Dementia (DEM) | |
 | 5 | ch 6 Child and adolescent (CMH / CAMH) | |
 | 6 | ch 8 Substance use (SUB / ALC, DRU) | |
 | 7 | ch 9 Self-harm and suicide (SUI); emergency cards; ch 11 Implementation, methods, OVE | |
 | 8 | Board-style exam, mistakes, medicines table, psychosocial library, primary care vs specialist, first-line helper, what changed since 2015, bookmarks, nurse handouts, final QA | |
 
-Features promised but not built yet: assess-manage-follow-up helper per module (tap-through flowchart), Beyond mhGAP panels, and everything in pass 8.
+Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. Not built yet: everything in pass 8.
 
-## 7. Next steps (pass 2)
+## 7. Next steps (pass 3)
 
-1. New block types in `js/study.js`: a `beyond` panel (`{ beyond: { src: 'DSM-5-TR'|'Kaplan'|'Stahl', title, items } }`) and the assess-manage helper (new chapter part `helper`: nodes with question, options, result; new tab `helper`).
-2. `data/ch-dep.js` from IG 2.0 pages 19 to 31 (PDF pages 27 to 39) and guideline section 3.6 (DEP1 to DEP4).
-3. `data/ch-oth.js` from the IG OTH module (pages 141 to 149) and guideline sections 3.2 (ANX1 to ANX7) and 3.4 (STR1, STR2).
-4. Release as **1.1.0**, cache `mhgap-1.1.0`.
+1. `data/ch-psy.js`: chapter 4, Psychoses and bipolar disorder, from the IG 2.0 PSY module (starts right after Depression, which ends at page 31; PDF page = printed page + 8) and guideline section 3.10 (PSY recommendations, guideline page 88 on).
+2. Include: guide, step helper, high yield, five decks, 8+ cases, Beyond mhGAP section.
+3. Watch these 2016 versus 2023 points: valproic acid not in women and girls of childbearing potential (PSY7.2, PSY8.2); bipolar depression medicines (PSY9); fluoxetine or venlafaxine only with a mood stabilizer. The Depression chapter already links to `#/m/psy` and `#/recs/PSY9`; keep the wording consistent.
+4. Release as **1.2.0**, cache `mhgap-1.2.0`.
 
 ## 8. Pitfalls learned
 
@@ -121,6 +136,13 @@ Features promised but not built yet: assess-manage-follow-up helper per module (
 - `gh api repos/isaymotion/MHGap` works; the git remote is lower-case `mhgap` but the Pages path is `MHGap`.
 - Guideline Table 1 numbering: several recommendations have parts (CAMH3.1 to 3.11), so 48 recommendations become 74 entries.
 - Not yet checked by a person: top bar on a real iPhone; backup export/import and Offline copy by hand.
+
+- The section heading text starts with its number; strip it by length, not with a digit regex ("2023 anxiety" lost its year).
+- Correct answers tend to come out as the longest choice. `check_content.js` prints the count per chapter; keep it under half. Chapters 1 and 2 are still at 7 and 8 of 8: rebalance the wrong choices when convenient (ids stay the same).
+- Differences found in pass 2 and marked "Updated 2023": duration 9 to 12 months (2016) versus at least 6 months after remission (DEP2); fluoxetine from age 12 (2016) versus none at 12 and below (CAMH4.2); no anti-anxiety or antidepressant medicines in OTH (2016) versus SSRIs considered for GAD and panic disorder (ANX1).
+- DEP2 in the guideline: its justification gives 85.5% but the parts (63.9% and 22.6%) add to 86.5%. Left out of the app.
+- Beyond mhGAP text comes from her app data, not the books themselves; page numbers appear only where the app gave one.
+- Do not chain `rm` with `cd` in one command; use the full path of `_qa`.
 
 ## 9. Files to re-attach
 
