@@ -7,7 +7,7 @@ Updated 24 December 2026, after pass 2 (version 1.1.0).
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on (from `main`), confirmed 24 Dec 2026.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on (the repo reports it, 24 Dec 2026); that 1.1.0 shows on the live page is not yet confirmed.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
