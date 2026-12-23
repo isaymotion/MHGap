@@ -7,7 +7,7 @@ window.MG = {
     { id: 'ecp', code: 'ECP', n: 1, title: 'Essential Care and Practice', blurb: 'Communication, respect and dignity, and the steps of assessment and management that apply to every module.', recs: [], ready: true },
     { id: 'mc', code: 'MC', n: 2, title: 'Master Chart', blurb: 'Common and emergency presentations, and which module each one points to.', recs: [], ready: true },
     { id: 'dep', code: 'DEP', n: 3, title: 'Depression', blurb: 'Assessment, psychosocial and pharmacological management, and follow-up of depression.', recs: ['DEP'], ready: true },
-    { id: 'psy', code: 'PSY', n: 4, title: 'Psychoses and bipolar disorder', blurb: 'Psychosis and manic episodes: assessment, antipsychotics and mood stabilizers, follow-up.', recs: ['PSY'], ready: false },
+    { id: 'psy', code: 'PSY', n: 4, title: 'Psychoses and bipolar disorder', blurb: 'Psychosis and manic episodes: assessment, antipsychotics and mood stabilizers, follow-up.', recs: ['PSY'], ready: true },
     { id: 'epi', code: 'EPI', n: 5, title: 'Epilepsy', blurb: 'Acute convulsions, status epilepticus, antiseizure medicines and special populations.', recs: ['EPI'], ready: false },
     { id: 'cmh', code: 'CMH', n: 6, title: 'Child and adolescent mental and behavioural disorders', blurb: 'Developmental, behavioural and emotional disorders in children and adolescents.', recs: ['CAMH'], ready: false },
     { id: 'dem', code: 'DEM', n: 7, title: 'Dementia', blurb: 'Assessment, psychosocial care, behavioural symptoms and support for carers.', recs: ['DEM'], ready: false },

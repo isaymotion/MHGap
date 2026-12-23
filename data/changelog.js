@@ -4,6 +4,17 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.2.0',
+    date: '2026-12-24',
+    title: 'Psychoses and bipolar disorder',
+    items: [
+      { type: 'content', text: 'Chapter 4, Psychoses and bipolar disorder: assessment, both protocols, acute agitation, medicine tables, follow-up, and what the 2023 guideline changed.', href: '#/m/psy' },
+      { type: 'content', text: 'Step helper for psychosis and mania, with the 2023 rule on valproic acid built into the medicine steps.', href: '#/m/psy/helper' },
+      { type: 'content', text: 'Beyond mhGAP panels for chapter 4: DSM-5-TR durations, Kaplan on NMS and lithium levels, and Stahl on the dopamine pathways.', href: '#/m/psy/guide/beyond' },
+      { type: 'update', text: 'Chapters 1 and 2: answer choices in the clinical cases rewritten so the right answer no longer stands out by its length. Your progress is kept.' }
+    ]
+  },
+  {
     version: '1.1.0',
     date: '2026-12-24',
     title: 'Depression, anxiety and stress',
