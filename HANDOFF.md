@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after pass 2 (version 1.1.0).
+Updated 24 December 2026, after pass 3 (version 1.2.0).
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on (the repo reports it, 24 Dec 2026); that 1.1.0 shows on the live page is not yet confirmed.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.2.0 confirmed being served there on 24 Dec 2026 (cache mhgap-1.2.0 with ch-psy.js).
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -35,7 +35,7 @@ data/recs.js      MG_RECS (74 entries), MG_REC_MODULES
 data/glossary.js  MG_GLOSSARY (75), MG_ABBR (47)
 data/grade.js     MG.add('grade','guide',...) primer
 data/ch-ecp.js  data/ch-mc.js (also window.MG_MASTER for the lookup)
-data/ch-dep.js  data/ch-oth.js (OTH + 2023 ANX and STR)
+data/ch-dep.js  data/ch-psy.js  data/ch-oth.js (OTH + 2023 ANX and STR)
 ```
 
 Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: assess, manage or follow), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
@@ -101,7 +101,7 @@ node ../devtools/tools/check_content.js .          # ids, answers, helper graph,
 QA_DIR=../qa python3 ../devtools/tools/qa.py      # expect "ERRS []", jump "6 of 11", recs "3 of 74 entries"
 ```
 
-Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through `ecp`, `mc`, `dep` and `oth`; for a new clinical chapter add its id and an answer path to the `(cid,path)` loop.
+Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through `ecp`, `mc`, `dep`, `psy` and `oth`; for a new clinical chapter add its id and an answer path to the `(cid,path)` loop, give it a guide section with id `medicines` (or add it to the small map near the end of the loop), and point the `soon` screenshot at a chapter that is still not ready (now `epi`).
 
 `tools/extract_recs_raw.py`, `build_recs.py`, `build_glossary.py` rebuilt recs and glossary from the guideline text. They are only needed if those files must be regenerated; the published `data/recs.js` is the master (its `type` tags were set by hand).
 
@@ -111,8 +111,8 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 |---|---|---|
 | 1 | Shell, icon, ch 1 ECP, ch 2 MC, recs finder, Master Chart lookup, GRADE primer, glossary, daily review, quiz | **Done, v1.0.0** |
 | 2 | ch 3 Depression (DEP); ch 10 Other complaints + 2023 anxiety (ANX) and stress (STR) | **Done, v1.1.0** |
-| 3 | ch 4 Psychoses and bipolar (PSY) | Next |
-| 4 | ch 5 Epilepsy (EPI); ch 7 Dementia (DEM) | |
+| 3 | ch 4 Psychoses and bipolar (PSY); ch 1 and 2 answer choices rebalanced | **Done, v1.2.0** |
+| 4 | ch 5 Epilepsy (EPI); ch 7 Dementia (DEM) | Next |
 | 5 | ch 6 Child and adolescent (CMH / CAMH) | |
 | 6 | ch 8 Substance use (SUB / ALC, DRU) | |
 | 7 | ch 9 Self-harm and suicide (SUI); emergency cards; ch 11 Implementation, methods, OVE | |
@@ -120,12 +120,13 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 
 Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. Not built yet: everything in pass 8.
 
-## 7. Next steps (pass 3)
+## 7. Next steps (pass 4)
 
-1. `data/ch-psy.js`: chapter 4, Psychoses and bipolar disorder, from the IG 2.0 PSY module (starts right after Depression, which ends at page 31; PDF page = printed page + 8) and guideline section 3.10 (PSY recommendations, guideline page 88 on).
-2. Include: guide, step helper, high yield, five decks, 8+ cases, Beyond mhGAP section.
-3. Watch these 2016 versus 2023 points: valproic acid not in women and girls of childbearing potential (PSY7.2, PSY8.2); bipolar depression medicines (PSY9); fluoxetine or venlafaxine only with a mood stabilizer. The Depression chapter already links to `#/m/psy` and `#/recs/PSY9`; keep the wording consistent.
-4. Release as **1.2.0**, cache `mhgap-1.2.0`.
+1. `data/ch-epi.js`: chapter 5, Epilepsy, from the IG 2.0 EPI module (starts right after Psychoses, whose last content page is 49; PDF page = printed page + 8) and the guideline EPI recommendations.
+2. `data/ch-dem.js`: chapter 7, Dementia, from the IG 2.0 DEM module and the guideline DEM recommendations (carers: DEM1; also see OVE1 for the wording used in chapter 4).
+3. Each with: guide, step helper, high yield, five decks, 8+ cases, Beyond mhGAP section.
+4. Watch valproic acid in women and girls of childbearing potential in EPI too, and keep the wording the same as chapter 4 ("should not be used in women and girls of childbearing potential"). Chapter 4 already states the warning on antipsychotics in dementia-related psychosis; link to it from DEM.
+5. Release as **1.3.0**, cache `mhgap-1.3.0`.
 
 ## 8. Pitfalls learned
 
@@ -138,8 +139,13 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 - Not yet checked by a person: top bar on a real iPhone; backup export/import and Offline copy by hand.
 
 - The section heading text starts with its number; strip it by length, not with a digit regex ("2023 anxiety" lost its year).
-- Correct answers tend to come out as the longest choice. `check_content.js` prints the count per chapter; keep it under half. Chapters 1 and 2 are still at 7 and 8 of 8: rebalance the wrong choices when convenient (ids stay the same).
+- Correct answers tend to come out as the longest choice. `check_content.js` prints the count per chapter; keep it under half. After pass 3 it is ECP 2 of 8, MC 1 of 8, DEP 3 of 11, PSY 4 of 12, OTH 4 of 10. Aim for about a quarter to a third, not zero, since "never the longest" is also a clue.
 - Differences found in pass 2 and marked "Updated 2023": duration 9 to 12 months (2016) versus at least 6 months after remission (DEP2); fluoxetine from age 12 (2016) versus none at 12 and below (CAMH4.2); no anti-anxiety or antidepressant medicines in OTH (2016) versus SSRIs considered for GAD and panic disorder (ANX1).
+- Differences found in pass 3 and marked "Updated 2023": valproic acid barred for all women and girls of childbearing potential (2016: only pregnancy and breastfeeding); first-episode psychosis 12 months (2016) versus minimum 7 to 12 months (PSY2); bipolar maintenance 2 years (2016) versus at least 6 months (PSY3); antipsychotics are an equal option in mania (PSY7.1); adolescents: haloperidol and chlorpromazine no longer listed (PSY5.1).
+- Risperidone is not in the PSY7.1 list for adult mania although the evidence review found it better than placebo. The app says so; it is not an omission.
+- The IG follow-up charts say "SKIP to STEP 10" in the extracted text; that is a font artefact for step 2. View the page images for flowcharts.
+- Lithium levels differ by source: mhGAP 0.8 to 1.0 (acute) and 0.6 to 0.8 (maintenance); Kaplan app 1.0 to 1.2 and 0.4 to 0.8. Kept apart in Beyond mhGAP.
+- Reference clones for Beyond mhGAP are public: `git clone --depth 1` of `isaymotion/dsmvapp`, `kaplanstudy`, `stahl`. Their lines are very long and full of `**`, so search with a small Python script that strips `**`, not grep.
 - DEP2 in the guideline: its justification gives 85.5% but the parts (63.9% and 22.6%) add to 86.5%. Left out of the app.
 - Beyond mhGAP text comes from her app data, not the books themselves; page numbers appear only where the app gave one.
 - Do not chain `rm` with `cd` in one command; use the full path of `_qa`.
