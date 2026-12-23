@@ -87,6 +87,8 @@ window.MG_APP = function (api) {
     if (b.note) return '<div class="callout callout--upd"><p class="callout__title">' + esc(b.title || 'Updated 2023') + '</p>' + R(b.note) + '</div>';
     if (b.dodont) return '<div class="dodont"><div class="dodont__c dodont__c--do"><p class="dodont__t">Do</p><ul>' + b.dodont['do'].map(function (x) { return '<li>' + R(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="dodont__c dodont__c--dont"><p class="dodont__t">Do not</p><ul>' + b.dodont.dont.map(function (x) { return '<li>' + R(x) + '</li>'; }).join('') + '</ul></div></div>';
+    if (b.beyond) return '<aside class="beyond" aria-label="Beyond mhGAP, from ' + esc(b.beyond.src) + '"><p class="beyond__k">Beyond mhGAP<span class="beyond__src">' + esc(b.beyond.src) + '</span></p><p class="beyond__t">' + esc(b.beyond.title) + '</p><ul>' +
+      b.beyond.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul><p class="beyond__f">Not WHO text. ' + esc(b.beyond.from) + '.</p></aside>';
     return '';
   }
   function blockText(b) {
@@ -95,6 +97,7 @@ window.MG_APP = function (api) {
     if (b.table) return b.table.rows.map(function (r) { return r.map(plain).join(' '); }).join(' ');
     if (b.tip || b.note) return plain(b.tip || b.note);
     if (b.dodont) return b.dodont['do'].concat(b.dodont.dont).map(plain).join(' ');
+    if (b.beyond) return b.beyond.src + ' ' + b.beyond.title + ' ' + b.beyond.items.map(plain).join(' ');
     return '';
   }
 
@@ -330,6 +333,7 @@ window.MG_APP = function (api) {
   function chapTabs(m, cur) {
     var tabs = [];
     if (m.ready) tabs.push(['guide', 'Study guide'], ['hy', 'High yield'], ['cards', 'Flashcards'], ['quiz', 'Quiz']);
+    if (m.ready && part(m.id, 'helper')) tabs.splice(1, 0, ['helper', 'Step helper']);
     if (m.recs.length) tabs.push(['recs', 'Recommendations']);
     return '<nav class="filters chaptabs" aria-label="Chapter tools">' + tabs.map(function (t) {
       return '<a class="filter' + (t[0] === cur ? ' is-active' : '') + '" href="#/m/' + m.id + '/' + t[0] + '"' + (t[0] === cur ? ' aria-current="page"' : '') + '>' + esc(t[1]) + '</a>';
@@ -380,7 +384,7 @@ window.MG_APP = function (api) {
       var id = secs[k].getAttribute('data-sec');
       main.querySelectorAll('.jumpnav__a').forEach(function (a) { var on = a.getAttribute('data-jump') === id; a.classList.toggle('is-current', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       if (pos) pos.textContent = (k + 1) + ' of ' + secs.length;
-      if (resumeKey) store.set('last', { id: resumeKey, sec: id, title: secs[k].querySelector('h2').textContent.replace(/^\d+/, '') });
+      if (resumeKey) store.set('last', { id: resumeKey, sec: id, title: secs[k].querySelector('h2').textContent.slice(String(k + 1).length) });
     }
     function onScroll() { if (!secs[0].isConnected) { if (spyOff) { spyOff(); spyOff = null; } return; } if (!tick) { tick = true; window.requestAnimationFrame(spy); } }
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -447,12 +451,61 @@ window.MG_APP = function (api) {
     paintQuiz();
   });
 
+  /* ---------- step helper: the assess, manage and follow-up steps as tap-through questions ----------
+     data: { source, stages: [[key, label, firstNode]], nodes: { id: question | result } }
+     question: { q, list?, hint?, opts: [[label, nextNode]] }
+     result:   { title, tone: 'go' | 'stop' | 'warn', items, note?, links?: [[label, href]], next?: [[label, nextNode]] }
+     Answers stay in memory only and are never saved. */
+  var helper = null;
+  function startHelper(m, stage) {
+    var h = part(m.id, 'helper'), st = h.stages.filter(function (s) { return s[0] === stage; })[0] || h.stages[0];
+    helper = { mod: m, h: h, stage: st[0], at: st[2], trail: [] };
+    paintHelper(false);
+  }
+  function paintHelper(moved) {
+    var p = helper, el = document.getElementById('helper'); if (!p || !el) return;
+    var n = p.h.nodes[p.at], html = '<div class="seg seg--wide" role="group" aria-label="Stage">' + p.h.stages.map(function (s) {
+      return '<label><input type="radio" name="hStage" value="' + esc(s[0]) + '"' + (s[0] === p.stage ? ' checked' : '') + '><span>' + esc(s[1]) + '</span></label>';
+    }).join('') + '</div>';
+    if (p.trail.length) html += '<ol class="htrail" aria-label="Your answers so far">' + p.trail.map(function (t, i) {
+      return '<li><button type="button" data-hback="' + i + '"><span>' + esc(t.label) + '</span><strong>' + esc(t.ans) + '</strong></button></li>'; }).join('') + '</ol>';
+    if (n.opts) {
+      html += '<section class="card hnode"><p class="card__k">Question</p><h2 tabindex="-1">' + esc(n.q) + '</h2>' + (n.list ? '<ul>' + n.list.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>' : '') +
+        (n.hint ? '<p class="hnode__hint">' + rich(n.hint) + '</p>' : '') + '<div class="hnode__opts">' + n.opts.map(function (o, i) { return '<button type="button" class="btn" data-hopt="' + i + '">' + esc(o[0]) + '</button>'; }).join('') + '</div></section>';
+    } else {
+      html += '<section class="card hnode hnode--' + esc(n.tone || 'go') + '"><p class="card__k">' + (n.tone === 'warn' ? 'Act first' : n.tone === 'stop' ? 'Leave this module' : 'What to do') + '</p><h2 tabindex="-1">' + esc(n.title) + '</h2><ul>' + n.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>' +
+        (n.note ? '<div class="callout callout--upd"><p class="callout__title">Updated 2023</p>' + rich(n.note) + '</div>' : '') +
+        (n.links ? '<p class="hnode__links">' + n.links.map(function (l) { return '<a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>'; }).join('') + '</p>' : '') +
+        (n.next ? '<div class="hnode__opts">' + n.next.map(function (o, i) { return '<button type="button" class="btn btn--solid" data-hnext="' + i + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>' : '') + '</section>';
+    }
+    if (p.trail.length) html += '<div class="card-nav"><button type="button" class="btn" data-hback="' + (p.trail.length - 1) + '">Back one step</button><button type="button" class="link-btn" data-hreset>Start again</button></div>';
+    html += '<p class="muted">Learning aid that follows the order of the guide. Do not enter patient details; nothing here is saved.</p><p class="src">Source: ' + esc(p.h.source) + '.</p>';
+    el.innerHTML = html;
+    if (moved) { var h2 = el.querySelector('.hnode h2'); if (h2) h2.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' }); }
+  }
+  function stageOf(node) { var hit = helper.h.stages.filter(function (s) { return s[2] === node; })[0]; return hit ? hit[0] : helper.stage; }
+  main.addEventListener('click', function (e) {
+    var b = helper && e.target.closest ? e.target.closest('[data-hopt],[data-hnext],[data-hback],[data-hreset]') : null;
+    if (!b || !b.closest('#helper')) return;
+    var p = helper, n = p.h.nodes[p.at], o;
+    if (b.hasAttribute('data-hreset')) { startHelper(p.mod, p.stage); paintHelper(true); return; }
+    if (b.hasAttribute('data-hback')) { var k = +b.getAttribute('data-hback'), t = p.trail[k]; p.trail = p.trail.slice(0, k); p.at = t.node; p.stage = t.stage; }
+    else {
+      o = b.hasAttribute('data-hopt') ? n.opts[+b.getAttribute('data-hopt')] : n.next[+b.getAttribute('data-hnext')];
+      p.trail.push({ node: p.at, stage: p.stage, label: n.short || n.title || n.q, ans: n.opts ? o[0] : 'Continue' });
+      p.at = o[1]; p.stage = stageOf(o[1]);
+    }
+    paintHelper(true);
+  });
+  main.addEventListener('change', function (e) { if (helper && e.target.name === 'hStage') startHelper(helper.mod, e.target.value); });
+
   VIEWS.m = function (id, tab, arg) {
     var m = MG.mod(id); if (!m) return '<div class="wrap page"><div class="empty"><h2>Module not found</h2><p><a href="#/modules">See all modules</a></p></div></div>';
     if (!tab) tab = m.ready ? 'guide' : 'recs';
     var body = '';
     if (!m.ready && tab !== 'recs') tab = 'recs';
     if (tab === 'guide') body = guideHTML(id, part(id, 'guide'), !!((part(id, 'cards') || {}).cases || []).length);
+    else if (tab === 'helper') body = part(id, 'helper') ? '<div id="helper" class="player helper"></div>' : '<div class="empty"><h2>No step helper</h2><p>This chapter has no assessment steps.</p></div>';
     else if (tab === 'hy') body = hyHTML(id);
     else if (tab === 'cards') body = cardsHTML(m, arg);
     else if (tab === 'quiz') body = arg ? '<p class="crumb crumb--in"><a href="#/m/' + id + '/quiz">' + icon('back', 'crumb__ico') + 'Quiz menu</a></p><div id="quiz" class="player"></div>' : quizMenu(m);
@@ -467,8 +520,11 @@ window.MG_APP = function (api) {
     var m = MG.mod(id); if (!m) return;
     if (!tab) tab = m.ready ? 'guide' : 'recs';
     var tb = document.querySelector('.tabbar [data-tab="modules"]'); if (tb) { tb.classList.add('is-active'); tb.setAttribute('aria-current', 'page'); }
+    var ct = main.querySelector('.chaptabs'), ca = ct && ct.querySelector('.is-active');   // keep the open tab in view on phones
+    if (ca) ct.scrollLeft = Math.max(0, ca.offsetLeft - ct.offsetLeft - (ct.clientWidth - ca.offsetWidth) / 2);
     document.title = m.title + ' — ' + (window.APP_META || {}).name;
     if (tab === 'guide' && m.ready) wireGuide(arg, id);
+    else if (tab === 'helper' && part(id, 'helper')) startHelper(m, arg);
     else if (tab === 'hy') {
       main.querySelectorAll('input[name="hyHide"]').forEach(function (r) { r.addEventListener('change', function () { store.set('hyHide', r.value === '1'); route({ keepScroll: true }); }); });
       var hy = main.querySelector('.hy'); if (hy) hy.addEventListener('click', function (e) { var s = e.target.closest('strong'); if (s && hy.classList.contains('hy--hide')) s.classList.toggle('is-shown'); });
@@ -605,6 +661,8 @@ window.MG_APP = function (api) {
     var g = part(m.id, 'guide'), c = part(m.id, 'cards') || {};
     SEARCH_INDEX.push({ title: m.title, text: m.blurb + ' ' + g.objectives.join(' '), href: '#/m/' + m.id, kind: 'Module' });
     g.sections.forEach(function (s) { SEARCH_INDEX.push({ title: s.title, text: s.body.map(blockText).join(' '), href: '#/m/' + m.id + '/guide/' + s.id, kind: m.code + ' guide' }); });
+    var hp = part(m.id, 'helper');
+    if (hp) SEARCH_INDEX.push({ title: m.title + ': step helper', text: Object.keys(hp.nodes).map(function (k) { var n = hp.nodes[k]; return (n.q || n.title) + ' ' + (n.list || n.items || []).map(plain).join(' '); }).join(' '), href: '#/m/' + m.id + '/helper', kind: 'Step helper' });
     (part(m.id, 'highyield') || []).forEach(function (h) { SEARCH_INDEX.push({ title: m.code + ' high yield: ' + h.h, text: h.items.map(plain).join(' '), href: '#/m/' + m.id + '/hy', kind: 'High yield' }); });
     DECKS.forEach(function (d) { (c[d[0]] || []).forEach(function (x) { SEARCH_INDEX.push({ title: x.q, text: (x.a || '') + ' ' + (x.why || '') + ' ' + (x.choices || []).join(' '), href: '#/m/' + m.id + '/cards/' + d[0], kind: 'Flashcard' }); }); });
   });

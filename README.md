@@ -1,6 +1,6 @@
 # MH Gap Study
 
-Version 1.0.0 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
+Version 1.1.0 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
 
 - **mhGAP guideline, third edition (2023)**: the recommendations, with their strength and certainty of evidence.
 - **mhGAP Intervention Guide, version 2.0 (2016)**: the clinical modules (Master Chart, assessment, management, follow-up).
@@ -9,19 +9,23 @@ Chapters follow the Intervention Guide modules. Each chapter carries the 2023 re
 
 **Live site:** https://isaymotion.github.io/MHGap/ (after GitHub Pages is switched on; see below)
 
-## What is in this release (pass 1 of 8)
+## What is in this release (pass 2 of 8)
 
 | Chapter | Status |
 |---|---|
 | 1. Essential Care and Practice (ECP) | Study guide, high yield, flashcards, clinical cases |
 | 2. Master Chart (MC) | Study guide, high yield, flashcards, clinical cases |
-| 3 to 11 | 2023 recommendations ready; study guides arrive in passes 2 to 7 |
+| 3. Depression (DEP) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
+| 10. Other significant complaints, anxiety and stress (OTH) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
+| 4 to 9, 11 | 2023 recommendations ready; study guides arrive in passes 3 to 7 |
 
 Each finished chapter has:
 
 - **Study guide** with objectives, tables, clinical tips, "Updated 2023" notes and Check yourself questions after every section. A section list sits beside the text on wide screens and becomes a Jump to a section bar on phones (choose in Aa).
 - **High yield** with *Hide key facts*, which turns every bold fact into a blank to tap.
-- **Flashcards** in decks (Key points and Clinical cases now; Recommendations, Assessment and Medicines decks come with the clinical chapters), rated Again, Hard, Good or Easy on a spaced-repetition schedule.
+- **Step helper** (clinical chapters): the assess, manage and follow-up steps as tap-through questions. Answers are never saved.
+- **Beyond mhGAP** panels (clinical chapters): DSM-5-TR, Kaplan and Stahl points, labelled by source and kept apart from WHO text.
+- **Flashcards** in decks (Key points and Clinical cases; clinical chapters add Recommendations, Assessment and Medicines), rated Again, Hard, Good or Easy on a spaced-repetition schedule.
 - **Quiz** with a pre-test, a post-test and unscored practice.
 
 Across the app:
@@ -33,7 +37,7 @@ Across the app:
 - **Glossary** (`#/glossary`): the guideline's glossary and abbreviations; dotted terms in study guides open their definition.
 - Search, back and forward, text size, light and dark theme, colour themes, backup with undo, offline copy, What's new.
 
-Planned: assess-manage-follow-up helpers, emergency cards, medicines table, psychosocial interventions library, Beyond mhGAP panels (DSM-5-TR, Kaplan, Stahl), board-style exam, and one-page teaching handouts.
+Planned: emergency cards, medicines table, psychosocial interventions library, board-style exam, and one-page teaching handouts.
 
 ## Files to upload
 
@@ -55,6 +59,8 @@ data/glossary.js     glossary and abbreviations
 data/grade.js        primer on reading a recommendation
 data/ch-ecp.js       chapter 1
 data/ch-mc.js        chapter 2 and the Master Chart lookup data
+data/ch-dep.js       chapter 3
+data/ch-oth.js       chapter 10
 icons/               app icons
 ```
 

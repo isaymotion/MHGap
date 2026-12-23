@@ -543,3 +543,33 @@ body.tabbar-hidden .jump:not(:focus-within):not(:has(details[open])){transform:t
 .modrow{padding:14px 16px;gap:14px}
 .row__num{font-variant-numeric:tabular-nums}
 .chap .card,.recs .card{padding:16px 18px}
+
+/* Beyond mhGAP panel: other books, kept visibly apart from WHO text */
+.beyond{margin:16px 0;padding:14px 18px;border:1px dashed var(--ink-3);border-radius:var(--r-md);background:var(--side)}
+.beyond__k{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 .76rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.beyond__src{padding:4px 9px;border-radius:999px;background:var(--night);color:var(--night-ink);letter-spacing:.02em;text-transform:none}
+.beyond__t{margin:0 0 6px;font:700 1rem/1.35 var(--sans);color:var(--ink)}
+.beyond ul{margin:0;padding-left:20px}.beyond li{margin:5px 0}
+.beyond__f{margin:10px 0 0;font-size:.84rem;color:var(--ink-3)}
+
+/* step helper */
+.helper{scroll-margin-top:12px;max-width:800px}
+.htrail{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.htrail button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:44px;align-items:center;text-align:left;padding:8px 12px;border:0;border-left:3px solid var(--rule);background:none;color:var(--ink-2);font:500 .88rem/1.35 var(--sans);cursor:pointer}
+.htrail button:hover{background:var(--tint)}
+.htrail strong{flex:none;max-width:45%;text-align:right;color:var(--ink)}
+.hnode{margin-top:14px;border-top:5px solid var(--accent)}
+.hnode--go{border-top-color:var(--good)}.hnode--warn,.hnode--stop{border-top-color:var(--bad)}
+.hnode h2{margin:4px 0 10px;font:600 1.2rem/1.35 var(--sans);outline:0}
+.hnode ul{margin:0 0 12px;padding-left:20px}.hnode li{margin:6px 0}
+.hnode__hint{font-size:.92rem;color:var(--ink-2)}
+.hnode__opts{display:grid;gap:8px;margin-top:14px}
+.hnode__opts .btn{min-height:48px;white-space:normal;text-align:center;justify-content:center;height:auto}
+@media (min-width:600px){.hnode__opts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.hnode__links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0}.hnode__links a{display:inline-flex;align-items:center;min-height:44px}
+.beyond__src{border:1px solid color-mix(in srgb,var(--ink-3) 55%,transparent)}
+/* phones: let study tables use the full width instead of hiding the last column */
+@media (max-width:720px){
+  .guide .table-wrap table{min-width:0;width:100%}
+  .guide .table-wrap th,.guide .table-wrap td{padding:9px 8px;font-size:.86rem;line-height:1.4;white-space:normal;overflow-wrap:break-word;hyphens:auto}
+}

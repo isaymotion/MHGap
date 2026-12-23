@@ -4,6 +4,18 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.1.0',
+    date: '2026-12-24',
+    title: 'Depression, anxiety and stress',
+    items: [
+      { type: 'content', text: 'Chapter 3, Depression: assessment, both protocols, the amitriptyline and fluoxetine table, follow-up, and what the 2023 guideline changed.', href: '#/m/dep' },
+      { type: 'content', text: 'Chapter 10, Other significant complaints: unexplained symptoms, grief, reactions to trauma and the breathing exercise, with the 2023 recommendations for anxiety and PTSD.', href: '#/m/oth' },
+      { type: 'feature', text: 'Step helper: tap through the assess, manage and follow-up steps one question at a time. Answers are not saved.', href: '#/m/dep/helper' },
+      { type: 'feature', text: 'Beyond mhGAP panels: DSM-5-TR, Kaplan and Stahl points at the end of a chapter, labelled by source and kept apart from the WHO text.', href: '#/m/dep/guide/beyond' },
+      { type: 'feature', text: 'New flashcard decks for the clinical chapters: Recommendations, Assessment and Medicines.' }
+    ]
+  },
+  {
     version: '1.0.0',
     date: '2026-12-23',
     title: 'First release: chapters 1 and 2',
