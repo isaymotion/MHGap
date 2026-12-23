@@ -4,6 +4,17 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.5.0',
+    date: '2026-12-24',
+    title: 'Disorders due to substance use',
+    items: [
+      { type: 'content', text: 'Chapter 8, Disorders due to substance use: overdose, intoxication and withdrawal, six protocols, motivational interviewing, reducing harm, special populations and follow-up.', href: '#/m/sub' },
+      { type: 'feature', text: 'The chapter 8 step helper starts with an Emergency stage: sedated, agitated or confused, with the doses for each.', href: '#/m/sub/helper' },
+      { type: 'content', text: 'Medicine tables for overdose, withdrawal and preventing relapse to alcohol, with the 2023 recommendations on baclofen, combined treatment and stimulants.', href: '#/m/sub/guide/medicines' },
+      { type: 'content', text: 'Beyond mhGAP panels from the DSM-5-TR, Kaplan and Stahl apps, including the alcohol withdrawal timeline and doses that differ from mhGAP.', href: '#/m/sub/guide/beyond' }
+    ]
+  },
+  {
     version: '1.4.0',
     date: '2026-12-24',
     title: 'Child and adolescent disorders',

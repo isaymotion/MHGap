@@ -78,7 +78,7 @@ window.MG_APP = function (api) {
   /* ---------- content blocks ---------- */
   function R(s) { return gloss(rich(s)); }
   // long medicine names get a soft hyphen in tables, so narrow phone columns never split them mid-syllable
-  function shy(h) { return h.replace(/\b(carba)(mazepine)|\b(chlor)(promazine)|\b(pheno)(barbital)|\b(trihexy)(phenidyl)|\b(fluphen)(azine)|\b(methyl)(phenidate)/gi, function () { var a = arguments, i; for (i = 1; i < 13; i += 2) if (a[i]) return a[i] + '&shy;' + a[i + 1]; return a[0]; }); }
+  function shy(h) { return h.replace(/\b(carba)(mazepine)|\b(chlor)(promazine)|\b(pheno)(barbital)|\b(trihexy)(phenidyl)|\b(fluphen)(azine)|\b(methyl)(phenidate)|\b(benzo)(diazepine)|\b(bupre)(norphine)|\b(acam)(prosate)|\b(hallu)(cinogens)/gi, function () { var a = arguments, i; for (i = 1; i < 21; i += 2) if (a[i]) return a[i] + '&shy;' + a[i + 1]; return a[0]; }); }
   function block(b) {
     if (typeof b === 'string') return '<p>' + R(b) + '</p>';
     if (b.ul) return '<ul>' + b.ul.map(function (x) { return '<li>' + R(x) + '</li>'; }).join('') + '</ul>';
