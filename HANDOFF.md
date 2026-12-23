@@ -1,6 +1,6 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after pass 3 (version 1.2.0).
+Updated 24 December 2026, after pass 4 (version 1.3.0).
 
 ## 1. Project and audience
 
@@ -35,10 +35,10 @@ data/recs.js      MG_RECS (74 entries), MG_REC_MODULES
 data/glossary.js  MG_GLOSSARY (75), MG_ABBR (47)
 data/grade.js     MG.add('grade','guide',...) primer
 data/ch-ecp.js  data/ch-mc.js (also window.MG_MASTER for the lookup)
-data/ch-dep.js  data/ch-psy.js  data/ch-oth.js (OTH + 2023 ANX and STR)
+data/ch-dep.js  data/ch-psy.js  data/ch-epi.js  data/ch-dem.js  data/ch-oth.js (OTH + 2023 ANX and STR)
 ```
 
-Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: assess, manage or follow), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
+Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: a stage key: assess, manage or follow; `epi` also has emergency, which opens first), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
 
 Chapter file (`data/ch-<id>.js`):
 
@@ -101,7 +101,7 @@ node ../devtools/tools/check_content.js .          # ids, answers, helper graph,
 QA_DIR=../qa python3 ../devtools/tools/qa.py      # expect "ERRS []", jump "6 of 11", recs "3 of 74 entries"
 ```
 
-Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through `ecp`, `mc`, `dep`, `psy` and `oth`; for a new clinical chapter add its id and an answer path to the `(cid,path)` loop, give it a guide section with id `medicines` (or add it to the small map near the end of the loop), and point the `soon` screenshot at a chapter that is still not ready (now `epi`).
+Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through `ecp`, `mc`, `dep`, `psy`, `epi`, `dem` and `oth` (helper opened at `/assess`); for a new clinical chapter add its id and an answer path to the `(cid,path)` loop, give it a guide section with id `medicines` (or add it to the small map near the end of the loop), and point the `soon` screenshot at a chapter that is still not ready (now `cmh`).
 
 `tools/extract_recs_raw.py`, `build_recs.py`, `build_glossary.py` rebuilt recs and glossary from the guideline text. They are only needed if those files must be regenerated; the published `data/recs.js` is the master (its `type` tags were set by hand).
 
@@ -112,21 +112,22 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 1 | Shell, icon, ch 1 ECP, ch 2 MC, recs finder, Master Chart lookup, GRADE primer, glossary, daily review, quiz | **Done, v1.0.0** |
 | 2 | ch 3 Depression (DEP); ch 10 Other complaints + 2023 anxiety (ANX) and stress (STR) | **Done, v1.1.0** |
 | 3 | ch 4 Psychoses and bipolar (PSY); ch 1 and 2 answer choices rebalanced | **Done, v1.2.0** |
-| 4 | ch 5 Epilepsy (EPI); ch 7 Dementia (DEM) | Next |
-| 5 | ch 6 Child and adolescent (CMH / CAMH) | |
+| 4 | ch 5 Epilepsy (EPI); ch 7 Dementia (DEM); wider side-effects column on phones | **Done, v1.3.0** |
+| 5 | ch 6 Child and adolescent (CMH / CAMH) | Next |
 | 6 | ch 8 Substance use (SUB / ALC, DRU) | |
 | 7 | ch 9 Self-harm and suicide (SUI); emergency cards; ch 11 Implementation, methods, OVE | |
 | 8 | Board-style exam, mistakes, medicines table, psychosocial library, primary care vs specialist, first-line helper, what changed since 2015, bookmarks, nurse handouts, final QA | |
 
 Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. Not built yet: everything in pass 8.
 
-## 7. Next steps (pass 4)
+## 7. Next steps (pass 5)
 
-1. `data/ch-epi.js`: chapter 5, Epilepsy, from the IG 2.0 EPI module (starts right after Psychoses, whose last content page is 49; PDF page = printed page + 8) and the guideline EPI recommendations.
-2. `data/ch-dem.js`: chapter 7, Dementia, from the IG 2.0 DEM module and the guideline DEM recommendations (carers: DEM1; also see OVE1 for the wording used in chapter 4).
-3. Each with: guide, step helper, high yield, five decks, 8+ cases, Beyond mhGAP section.
-4. Watch valproic acid in women and girls of childbearing potential in EPI too, and keep the wording the same as chapter 4 ("should not be used in women and girls of childbearing potential"). Chapter 4 already states the warning on antipsychotics in dementia-related psychosis; link to it from DEM.
-5. Release as **1.3.0**, cache `mhgap-1.3.0`.
+1. `data/ch-cmh.js`: chapter 6, Child and adolescent mental and behavioural disorders, from the IG 2.0 CMH module (printed pages 69 to 92, PDF pages 77 to 100) and the guideline CAMH recommendations (several have parts, for example CAMH3.1 to 3.11).
+2. It is a long module (24 pages, five condition groups). One chapter is enough for the pass. The IG covers developmental, behavioural and emotional disorders; keep them as separate guide sections.
+3. Include: guide, step helper, high yield, five decks, 8+ cases, Beyond mhGAP section. Give the guide a section with id `medicines`.
+4. Carry over: fluoxetine wording from chapter 3 (none at 12 and below, CAMH4.2), adolescent antipsychotics from chapter 4 (PSY5, PSY6), febrile seizures and phenobarbital in behavioural disorder from chapter 5.
+5. Point the qa.py `soon` screenshot at another chapter that is not ready (`sub`).
+6. Release as **1.4.0**, cache `mhgap-1.4.0`.
 
 ## 8. Pitfalls learned
 
@@ -139,9 +140,17 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 - Not yet checked by a person: top bar on a real iPhone; backup export/import and Offline copy by hand.
 
 - The section heading text starts with its number; strip it by length, not with a digit regex ("2023 anxiety" lost its year).
-- Correct answers tend to come out as the longest choice. `check_content.js` prints the count per chapter; keep it under half. After pass 3 it is ECP 2 of 8, MC 1 of 8, DEP 3 of 11, PSY 4 of 12, OTH 4 of 10. Aim for about a quarter to a third, not zero, since "never the longest" is also a clue.
+- Correct answers tend to come out as the longest choice. `check_content.js` prints the count per chapter; keep it under half. After pass 3 it is ECP 2 of 8, MC 1 of 8, DEP 3 of 11, PSY 4 of 12, OTH 4 of 10; pass 4 added EPI 2 of 12, DEM 1 of 11. Aim for about a quarter to a third, not zero, since "never the longest" is also a clue.
 - Differences found in pass 2 and marked "Updated 2023": duration 9 to 12 months (2016) versus at least 6 months after remission (DEP2); fluoxetine from age 12 (2016) versus none at 12 and below (CAMH4.2); no anti-anxiety or antidepressant medicines in OTH (2016) versus SSRIs considered for GAD and panic disorder (ANX1).
 - Differences found in pass 3 and marked "Updated 2023": valproic acid barred for all women and girls of childbearing potential (2016: only pregnancy and breastfeeding); first-episode psychosis 12 months (2016) versus minimum 7 to 12 months (PSY2); bipolar maintenance 2 years (2016) versus at least 6 months (PSY3); antipsychotics are an equal option in mania (PSY7.1); adolescents: haloperidol and chlorpromazine no longer listed (PSY5.1).
+- Differences found in pass 4 and marked "Updated 2023": lamotrigine and levetiracetam first line (2016 had only carbamazepine, phenobarbital, phenytoin, valproate); levetiracetam and fosphenytoin added for status epilepticus; standard breastfeeding advice for all eight ASMs (2016 preferred carbamazepine); SUDEP nocturnal supervision (EPI5) is new; carers, exercise dose and cognitive interventions in dementia. The 2023 guideline has no ASM doses and no new dementia medicines.
+- Valproic acid in EPI1 and EPI2 (status epilepticus): the guideline says the childbearing-potential rule was not applied there, because use is short term. The app says so.
+- **Doses in the 2016 EPI pages that look like misprints. For Dr. Navarro to confirm:** phenobarbital child maximum "6 mg daily" (probably 6 mg/kg; the app says not to use it as a limit); i.v. glucose for an adult "5 ml of 50%" (small; the app shows it as printed with a check note); phenobarbital i.v. "over 100 mg/min" (shown as a rate); adult phenobarbital steps of 2.5 to 5 mg a week and phenytoin child steps of 5 mg/kg (shown as printed, no note).
+- Emergency page 57 says hypernatraemia, page 59 says hyponatraemia. The app says "sodium disturbance" on the first.
+- The IG dementia module has no dose table. Donepezil doses appear only in Beyond mhGAP (Kaplan).
+- Medicine tables: when a 3-column table has `Side-effects` as its second heading, study.js adds `table-wrap--med` and phones get 29/39/32% columns. Keep that exact heading. Put long adult and child doses in their own table (see EPI). `shy()` in study.js adds soft hyphens to long medicine names; extend its list for new ones.
+- Do not follow a glossary term with a comma or full stop at the start of a table cell (the term is a button and the punctuation can wrap alone).
+- An independent reviewer (subagent, Sonnet) checked both pass 4 chapters against the page images: no dose or answer errors, five flow or attribution points, all fixed. Worth repeating each pass.
 - Risperidone is not in the PSY7.1 list for adult mania although the evidence review found it better than placebo. The app says so; it is not an omission.
 - The IG follow-up charts say "SKIP to STEP 10" in the extracted text; that is a font artefact for step 2. View the page images for flowcharts.
 - Lithium levels differ by source: mhGAP 0.8 to 1.0 (acute) and 0.6 to 0.8 (maintenance); Kaplan app 1.0 to 1.2 and 0.4 to 0.8. Kept apart in Beyond mhGAP.

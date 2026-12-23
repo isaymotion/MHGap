@@ -38,11 +38,11 @@ async def main():
             print(' quiz',await pg.locator('.done-card h2').inner_text()); await pg.screenshot(path=f'{Q}/{name}-quizdone.png')
             await go('#/m/ecp/guide'); print(' testcard',(await pg.locator('.testcard p').first.inner_text())[:60])
             # clinical chapters: guide, beyond panels, step helper, decks, quiz
-            for cid,path in (('dep',['Yes','Yes','Yes','No','No','No']),('psy',['No','No','No','No','Yes']),('oth',['No','No','Yes','Yes'])):
+            for cid,path in (('dep',['Yes','Yes','Yes','No','No','No']),('psy',['No','No','No','No','Yes']),('oth',['No','No','Yes','Yes']),('epi',['Yes','Yes','No','No','Yes','No','No']),('dem',['Yes','Yes','Yes','No','None','No','No','No','No','Yes'])):
                 await go(f'#/m/{cid}',f'{cid}-guide'); await go(f'#/m/{cid}/guide/beyond'); await pg.wait_for_timeout(200)
                 if not await pg.locator('.beyond').count(): errs.append((name,cid,'no beyond'))
                 await pg.screenshot(path=f'{Q}/{name}-{cid}-beyond.png')
-                await go(f'#/m/{cid}/helper'); await pg.screenshot(path=f'{Q}/{name}-{cid}-helper0.png')
+                await go(f'#/m/{cid}/helper/assess'); await pg.screenshot(path=f'{Q}/{name}-{cid}-helper0.png')
                 for ans in path: await pg.locator('[data-hopt]',has_text=ans).first.click()
                 print(' helper',cid,await pg.locator('.hnode h2').inner_text(),'| trail',await pg.locator('.htrail li').count())
                 ov=await pg.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth')
@@ -61,7 +61,7 @@ async def main():
                 await go(f'#/m/{cid}/guide/'+{'oth':'anx-med'}.get(cid,'medicines')); await pg.wait_for_timeout(200); await pg.screenshot(path=f'{Q}/{name}-{cid}-med.png')
             await go('#/recs','recs'); await pg.select_option('select[name=strength]','Strong'); await pg.select_option('select[name=certainty]','High'); print(' recs',await pg.locator('.rec-count').inner_text())
             await go('#/recs/EPI4.1'); print(' rec target',await pg.locator('.rec.is-target .rec__id').inner_text())
-            await go('#/m/epi','soon'); await go('#/chart','chart'); await pg.fill('#chart-q','pupils'); print(' chart',await pg.locator('.chartc').count())
+            await go('#/m/cmh','soon'); await go('#/chart','chart'); await pg.fill('#chart-q','pupils'); print(' chart',await pg.locator('.chartc').count())
             await pg.click('input[name=chartTab][value=emergency]',force=True); print(' em',await pg.locator('.chartc').count()); await pg.screenshot(path=f'{Q}/{name}-em.png')
             await go('#/glossary','gloss'); await go('#/grade','grade'); await go('#/sources','sources'); await go('#/review','review'); await go('#/search/valproate','search')
             print(' search results',await pg.locator('.result').count())
