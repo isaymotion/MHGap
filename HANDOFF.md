@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after version 1.8.0 (24 new clinical cases). One dose question is open: rectal diazepam in children, see section 7.
+Updated 24 December 2026, after version 1.8.1 (rectal diazepam in children, three sources side by side). No dose question is open.
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.8.0 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.8.1 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -137,6 +137,7 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 8b | 1.7.1: adult i.v. glucose, adult phenobarbital steps, child phenytoin steps; dose references on Sources | **Done, v1.7.1** |
 | 8c | 1.7.2: adult phenytoin, 2016 and 2010 steps together | **Done, v1.7.2** |
 | 9 | 24 new cases, three in each of chapters 3 to 10 | **Done, v1.8.0** |
+| 9b | 1.8.1: rectal diazepam in children, mhGAP beside WHO Pocket Book and MSF | **Done, v1.8.1** |
 
 Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters and all planned screens are ready.
 
@@ -144,9 +145,8 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 
 1. She reviews the ten nurse handouts before giving them out, above all the lines marked †.
 2. By hand, on a real iPhone: top bar, Print from the installed app, backup export and import, Offline copy.
-3. **Open, for Dr. Navarro: rectal diazepam in children.** WHO 2016 (page 54) gives 1 mg per year of age, which the app and case epi c13 follow (4 mg at age 4). Other guides give more: WHO Pocket Book of Hospital Care for Children (chart 9, https://www.ncbi.nlm.nih.gov/books/NBK154450/) 0.1 ml/kg of 10 mg/2 ml, so 0.5 mg/kg, and 1.5 ml (7.5 mg) at 3 to under 5 years; MSF Essential drugs 0.5 mg/kg, maximum 10 mg. Read from search results on 24 Dec 2026, not from the full pages. Proposed: show them side by side, as was done for adult glucose. The app is unchanged until she decides. If approved, edit ch-epi.js (emergency table, helper, cards, case c13) together, and check the emergency card.
-4. Optional: Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
-5. At every release: recheck `data/hotlines.js` and its `checked` date.
+3. Optional: Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
+4. At every release: recheck `data/hotlines.js` and its `checked` date.
 
 ### 7b. Odd 2016 doses checked against WHO mhGAP-IG 1.0 (2010), 24 Dec 2026
 
@@ -154,7 +154,7 @@ Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-interve
 
 | 2016 prints | 2010 prints | Status |
 |---|---|---|
-| I.v. glucose, adult: 5 ml of 50% (p. 57) | The same (p. 32) | **Decided 24 Dec 2026: show all, with sources.** WHO 5 ml; MSF Essential drugs 1 ml/kg over 3 to 5 min; American Epilepsy Society 2016 50 ml after thiamine 100 mg i.v., if glucose is below 60 mg/dl. Done in 1.7.1 |
+| I.v. glucose, adult: 5 ml of 50% (p. 54; the app said 57 until 1.8.1) | The same (p. 32) | **Decided 24 Dec 2026: show all, with sources.** WHO 5 ml; MSF Essential drugs 1 ml/kg over 3 to 5 min; American Epilepsy Society 2016 50 ml after thiamine 100 mg i.v., if glucose is below 60 mg/dl. Done in 1.7.1 |
 | Phenobarbital i.v. "over 100 mg/min" (p. 56) | "rate of 100 mg / minute" (p. 33) | Settled: a rate, as shown |
 | Phenobarbital adult: up 2.5 to 5 mg a week (p. 66) | 60 mg for 2 weeks, 120 mg for 2 months, then 180 mg (p. 38) | **Decided 24 Dec 2026: use the 2010 steps**, with a note on what 2016 prints. Done in 1.7.1 |
 | Phenytoin child: up 5 mg/kg every 3 to 4 weeks (p. 66) | Steps of 25 to 30 mg; maintenance 3 to 8 mg/kg, maximum 300 mg (p. 38) | **Decided 24 Dec 2026: show both**, with a worked example. The 2010 line names no age group. Done in 1.7.1 |
@@ -219,6 +219,8 @@ Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-interve
 - Mood stabilizers: the 2016 pregnancy and breastfeeding warning (IG pages 39, 43) now stands in `ch-psy.js`, section `stabilizers`.
 - **Crisis hotlines approved by Dr. Navarro, 24 Dec 2026.** One list in `data/hotlines.js`, shown by the `{ hotlines: true }` block (chapter 9, section `hotlines`) and by `hotlines: true` on an emergency group; labelled "Not WHO text", with tap-to-call links. Sources checked 24 Dec 2026: NCMH (ncmh.gov.ph contact page, as shown in search; PIA; GMA), In Touch (in-touch.org), 911 (DILG), Hopeline (several listings and news, not its own site), Tawag Paglaum (listings only). Left out because sources disagree or are old: Hopeline 2919, Tawag Paglaum Globe number, NCMH 0908-639-2672 and (02) 7989-8727. No one has test-called them.
 - Pass 9 (1.8.0): new cases are appended after the old ones, because the pre-test and post-test use the first 8 of each chapter. Never insert a case before the ninth. New ids: dep c12 to c14, psy c13 to c15, epi c13 to c15, cmh c14 to c16, dem c12 to c14, sub c13 to c15, sui c14 to c16, oth c11 to c13. Correct answer is the longest: DEP 4 of 14, PSY 4 of 15, EPI 3 of 15, CMH 4 of 16, DEM 2 of 14, SUB 5 of 15, SUI 4 of 16, OTH 5 of 13. An independent subagent (Sonnet) checked all 24 against the PDFs: no wrong key, dose, age or strength; four wording points, all fixed.
+- **Rectal diazepam in children, decided by Dr. Navarro 24 Dec 2026: show all, with sources.** Done in 1.8.1. mhGAP 2016 (page 54) 1 mg per year of age; WHO Pocket Book of hospital care for children, 2nd ed. 2013, chart 9, 0.1 ml/kg of 10 mg/2 ml (0.5 mg/kg; 1.5 ml at 3 to under 5 years; chart stops at 5 years, no maximum printed); MSF Essential drugs 0.5 mg/kg, maximum 10 mg, 1 month to 11 years. Keep together if you edit one: `ch-epi.js` section `emergency` (dose table, source table, callout), high yield, helper node `eNoIv` (feeds the emergency card), cards p01 and p22, case c13; `data/tools.js` points at the callout by the start of its title. References: `VIEWS.sources` in `js/study.js`.
+- **I.v. diazepam in children also differs, not in the app:** mhGAP 1 mg per year of age; Pocket Book 0.25 mg/kg; MSF 0.2 to 0.3 mg/kg, maximum 10 mg. The gap matters mainly in infants and toddlers. Ask Dr. Navarro before adding.
 - mhGAP has no medicine for tobacco dependence; varenicline, nicotine replacement and bupropion appear only in Beyond mhGAP.
 - `shy()` in study.js now also covers benzodiazepine, buprenorphine, acamprosate and hallucinogens. When you add a pair, raise the loop limit (now 21).
 - Risperidone is not in the PSY7.1 list for adult mania although the evidence review found it better than placebo. The app says so; it is not an omission.
