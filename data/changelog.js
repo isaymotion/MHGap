@@ -4,11 +4,29 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
-    version: '1.8.0',
+    version: '1.9.0',
     date: '2026-12-24',
     title: 'How to Use, with a guided tour',
     items: [
       { type: 'feature', text: 'New How to Use page in the menu: short guides to each part of the app. Tap Show me on a topic and the app points to the real buttons, one step at a time. New users are offered a short tour the first time they open the app.', href: '#/how-to-use' }
+    ]
+  },
+  {
+    version: '1.8.1',
+    date: '2026-12-24',
+    title: 'Rectal diazepam in children',
+    items: [
+      { type: 'update', text: 'Rectal diazepam for a convulsing child: the mhGAP dose (1 mg per year of age) now stands beside the higher dose in WHO\'s Pocket Book for children and MSF (0.5 mg/kg), with sources. Also on the emergency card.', href: '#/m/epi/guide/emergency' },
+      { type: 'correction', text: 'The 2016 page for i.v. glucose is 54, not 57. The dose is unchanged.' }
+    ]
+  },
+  {
+    version: '1.8.0',
+    date: '2026-12-24',
+    title: '24 new clinical cases',
+    items: [
+      { type: 'content', text: 'Three new cases in each of the eight clinical chapters (3 to 10). They are in the practice quiz, the flashcards and the board-style exam.', href: '#/exam' },
+      { type: 'update', text: 'The pre-test and post-test still use the same 8 cases, so earlier scores can be compared.' }
     ]
   },
   {

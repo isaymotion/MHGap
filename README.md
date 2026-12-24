@@ -1,6 +1,6 @@
 # MH Gap Study
 
-Version 1.7.2 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
+Version 1.8.1 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
 
 - **mhGAP guideline, third edition (2023)**: the recommendations, with their strength and certainty of evidence.
 - **mhGAP Intervention Guide, version 2.0 (2016)**: the clinical modules (Master Chart, assessment, management, follow-up).
@@ -44,6 +44,10 @@ Across the app:
 - **Glossary** (`#/glossary`): the guideline's glossary and abbreviations; dotted terms in study guides open their definition.
 - **How to Use** (menu > How to Use): short guides to each part of the app, with a guided tour on the real screens. The words and steps are in `data/howto.js`; `js/tour.js` is the shared engine and is the same file in every app.
 - Search, back and forward, text size, light and dark theme, colour themes, backup with undo, offline copy, What's new.
+
+New in 1.8.1: rectal diazepam in children, with the mhGAP, WHO Pocket Book and MSF doses side by side.
+
+New in 1.8.0: 24 clinical cases, three in each of chapters 3 to 10.
 
 New in 1.7.2: both WHO sets of phenytoin steps for adults, 50 mg (2016) and 25 to 30 mg (2010).
 
