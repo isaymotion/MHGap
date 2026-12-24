@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after pass 6 (version 1.5.0).
+Updated 24 December 2026, after pass 7 (version 1.6.0).
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.5.0 pushed to `main` on 24 Dec 2026. Confirmed live the same day (app-meta.js and ch-sub.js checked with WebFetch; sw.js can come back from a cache for about 15 minutes, so check app-meta.js).
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.6.0 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -36,9 +36,10 @@ data/glossary.js  MG_GLOSSARY (75), MG_ABBR (47)
 data/grade.js     MG.add('grade','guide',...) primer
 data/ch-ecp.js  data/ch-mc.js (also window.MG_MASTER for the lookup)
 data/ch-dep.js  data/ch-psy.js  data/ch-epi.js  data/ch-cmh.js  data/ch-dem.js  data/ch-sub.js  data/ch-oth.js (OTH + 2023 ANX and STR)
+data/ch-sui.js  data/ch-imp.js  data/emergency.js (window.MG_EMERGENCY: pointers for the emergency cards)
 ```
 
-Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: a stage key: assess, manage or follow; `epi` and `sub` also have emergency, which opens first), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
+Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: a stage key: assess, manage or follow; `epi`, `sub` and `sui` also have emergency, which opens first), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/emergency/<card id>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
 
 Chapter file (`data/ch-<id>.js`):
 
@@ -70,6 +71,8 @@ MG.add('dep', 'helper', { source: '...',
     rOth: { title: 'Result', tone: 'go|warn|stop', items: ['...'], note: '2023 text', links: [['Label','#/...']], next: [['Button','a9']] } } });
 ```
 
+Emergency cards (`data/emergency.js`, screen `#/emergency`): 13 cards in 4 groups. Steps and doses are **not** typed there; each part points at a chapter's helper node (`['epi','eIv','Own title']`) or guide block (`{ sec, has }`, `{ sec, list, item }`). Edit the chapter and the card follows. Only `first` (the "Check first" box) and `see: { text }` are written in the file; one `first` line repeats a dose (stimulants, diazepam 5 to 10 mg), so change it too if ch-sub.js changes. The card shows only a node's `items` and `note`, never its `next`, `hint` or `list`, so nothing vital may live only there. Renaming a helper node or section id breaks a card; `check_content.js` catches it.
+
 `beyond` panels go in one last guide section, id `beyond`, titled "Beyond mhGAP", never mixed into WHO sections.
 
 Decks shown: core (Key points), recs (Recommendations), dx (Assessment), pharm (Medicines), cases (Clinical cases). Choices are shuffled at display, so answer position does not matter. Pre-test and post-test use the first 8 cases.
@@ -98,10 +101,10 @@ mkdir -p ../src && pdftotext -layout <guideline.pdf> ../src/mhgap.txt && pdftote
 python3 $S/make_offline_list.py . && python3 $S/check_sw.py . && python3 $S/check_design.py . --browser && rm -rf _qa
 python3 -m http.server 8765 &                     # from the app folder
 node ../devtools/tools/check_content.js .          # ids, answers, helper graph, links; expect PASS
-QA_DIR=../qa python3 ../devtools/tools/qa.py      # expect "ERRS []", jump "6 of 11", recs "3 of 74 entries"
+QA_DIR=../qa python3 ../devtools/tools/qa.py      # expect "ERRS []", jump "6 of 11", "emergency cards 13 broken 0", recs "3 of 74 entries"
 ```
 
-Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through `ecp`, `mc`, `dep`, `psy`, `epi`, `cmh`, `dem`, `sub` and `oth` (helper opened at `/assess`); for a new clinical chapter add its id and an answer path to the `(cid,path)` loop, give it a guide section with id `medicines` (or add it to the small map near the end of the loop), and point the `soon` screenshot at a chapter that is still not ready (now `sui`).
+Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through `ecp`, `mc`, `dep`, `psy`, `epi`, `cmh`, `dem`, `sub`, `sui` and `oth` (helper opened at `/assess`); for a new clinical chapter add its id and an answer path to the `(cid,path)` loop, give it a guide section with id `medicines` (or add it to the small map near the end of the loop). It also opens `imp` (no helper, no Beyond panel) and the emergency cards.
 
 `tools/extract_recs_raw.py`, `build_recs.py`, `build_glossary.py` rebuilt recs and glossary from the guideline text. They are only needed if those files must be regenerated; the published `data/recs.js` is the master (its `type` tags were set by hand).
 
@@ -115,19 +118,23 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 4 | ch 5 Epilepsy (EPI); ch 7 Dementia (DEM); wider side-effects column on phones | **Done, v1.3.0** |
 | 5 | ch 6 Child and adolescent (CMH / CAMH) | **Done, v1.4.0** |
 | 6 | ch 8 Substance use (SUB / ALC, DRU) | **Done, v1.5.0** |
-| 7 | ch 9 Self-harm and suicide (SUI); emergency cards; ch 11 Implementation, methods, OVE | Next |
-| 8 | Board-style exam, mistakes, medicines table, psychosocial library, primary care vs specialist, first-line helper, what changed since 2015, bookmarks, nurse handouts, final QA | |
+| 7 | ch 9 Self-harm and suicide (SUI); emergency cards; ch 11 Implementation, methods, OVE | **Done, v1.6.0** |
+| 8 | Board-style exam, mistakes, medicines table, psychosocial library, primary care vs specialist, first-line helper, what changed since 2015, bookmarks, nurse handouts, final QA | Next |
 
-Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. Not built yet: everything in pass 8.
+Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters are ready. Not built yet: everything in pass 8.
 
-## 7. Next steps (pass 7)
+## 7. Next steps (pass 8, the last)
 
-1. `data/ch-sui.js`: chapter 9, Self-harm and suicide, from the IG 2.0 SUI module (printed pages 131 to 140, PDF pages 139 to 148) and the guideline SUI recommendations. Same recipe: guide with an `id: 'medicines'` section (or add `sui` to the small map in qa.py), step helper with an `emergency` stage first (medically serious act of self-harm), high yield, five decks, 8+ cases, Beyond mhGAP.
-2. `data/ch-imp.js`: chapter 11, Implementation, methods and overarching areas (IG implementation module, printed pages 151 to 158, PDF pages 159 to 166; guideline methods, OVE recommendations). Not a clinical chapter, so no step helper; decks as they fit.
-3. Emergency cards: one screen that gathers the emergencies already written (EPI, PSY agitation, SUB, SUI). Reuse the chapter wording and doses; do not retype them.
-4. SUI is linked from the DEP, PSY, EPI, CMH, OTH and SUB helpers (`#/m/sui`). Check that those links land well once it is ready.
-5. In qa.py add `sui` to the `(cid,path)` loop; the `soon` screenshot then needs another target or can be dropped once `imp` is ready.
-6. Release as **1.6.0**, cache `mhgap-1.6.0`.
+Code and layout first; most content already exists in the chapter files, so read it from there (as the emergency cards do) instead of retyping it. The PDFs are needed only to check a doubtful point.
+
+1. Board-style exam: mixed cases from all chapters, timed or untimed, scored, with a mistakes list (cards and cases answered wrong).
+2. Medicines table: one searchable screen from the chapter medicine sections, with 2023 changes marked.
+3. Psychosocial interventions library, and a primary care vs specialist view (what to do here, when to refer).
+4. First-line helper, and "What changed since 2015" (gather the `updates` sections and the `new` and `update` recommendations).
+5. Bookmarks (new storage key under `mgs:v1:`, included in backup).
+6. Nurse handouts, one page each, printable (approved). Tagalog links to Usap Tayo are still not approved.
+7. Final QA: whole-app check by an independent reviewer, backup export and import by hand, offline copy, top bar on a real iPhone.
+8. Release as **1.7.0** (or 2.0.0 if she wants to mark completion), cache name to match. Pass 8 may be split in two.
 
 ## 8. Pitfalls learned
 
@@ -140,7 +147,7 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 - Not yet checked by a person: top bar on a real iPhone; backup export/import and Offline copy by hand.
 
 - The section heading text starts with its number; strip it by length, not with a digit regex ("2023 anxiety" lost its year).
-- Correct answers tend to come out as the longest choice. `check_content.js` prints the count per chapter; keep it under half. After pass 3 it is ECP 2 of 8, MC 1 of 8, DEP 3 of 11, PSY 4 of 12, OTH 4 of 10; pass 4 added EPI 2 of 12, DEM 1 of 11; pass 5 added CMH 3 of 13; pass 6 added SUB 4 of 12. Aim for about a quarter to a third, not zero, since "never the longest" is also a clue.
+- Correct answers tend to come out as the longest choice. `check_content.js` prints the count per chapter; keep it under half. After pass 3 it is ECP 2 of 8, MC 1 of 8, DEP 3 of 11, PSY 4 of 12, OTH 4 of 10; pass 4 added EPI 2 of 12, DEM 1 of 11; pass 5 added CMH 3 of 13; pass 6 added SUB 4 of 12; pass 7 added SUI 4 of 13, IMP 2 of 9. Aim for about a quarter to a third, not zero, since "never the longest" is also a clue.
 - Differences found in pass 2 and marked "Updated 2023": duration 9 to 12 months (2016) versus at least 6 months after remission (DEP2); fluoxetine from age 12 (2016) versus none at 12 and below (CAMH4.2); no anti-anxiety or antidepressant medicines in OTH (2016) versus SSRIs considered for GAD and panic disorder (ANX1).
 - Differences found in pass 3 and marked "Updated 2023": valproic acid barred for all women and girls of childbearing potential (2016: only pregnancy and breastfeeding); first-episode psychosis 12 months (2016) versus minimum 7 to 12 months (PSY2); bipolar maintenance 2 years (2016) versus at least 6 months (PSY3); antipsychotics are an equal option in mania (PSY7.1); adolescents: haloperidol and chlorpromazine no longer listed (PSY5.1).
 - Differences found in pass 4 and marked "Updated 2023": lamotrigine and levetiracetam first line (2016 had only carbamazepine, phenobarbital, phenytoin, valproate); levetiracetam and fosphenytoin added for status epilepticus; standard breastfeeding advice for all eight ASMs (2016 preferred carbamazepine); SUDEP nocturnal supervision (EPI5) is new; carers, exercise dose and cognitive interventions in dementia. The 2023 guideline has no ASM doses and no new dementia medicines.
@@ -168,6 +175,12 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
   - Protocol 2 (page 119) says maintenance treatment "after detoxification"; Protocol 4 offers it as an alternative to withdrawal. The app does not require detoxification first.
   - Thiamine 100 mg daily: 5 days (pages 110, 126) versus no end date (pages 119, 120).
   - Page 109: normal pupils also lead to naloxone. The app follows the arrow and says to look for other causes at the same time.
+- Pass 7 (SUI, IMP, emergency cards): the independent check found no wrong dose, time window, flowchart branch, strength or answer. It found cautions missing from emergency cards read alone (assess risk once stable, bedside steps in eclampsia, no diazepam or morphine when sedated, biperiden for dystonia), one invented table row in IMP, and several runs of 10 or more words too close to the 2016 text; all fixed.
+- SUI has **no medicine doses** (atropine and diazepam are named without a dose; the app points to the WHO pesticide document or the hospital's protocol). Its `medicines` section is about safe prescribing and quotes cautions from DEP, CMH, EPI and SUB.
+- Marked "Updated 2023" in pass 7: safety planning-**type** interventions with follow-up or support (SUI1), stand-alone digital interventions (SUI3), no recommendation on stand-alone media campaigns (SUI2, shown also beside the 2016 advocacy advice in IMP), support for carers in psychosis and bipolar disorder (OVE1). The 2016 SUI protocols are not replaced.
+- **Diazepam for stimulant agitation, for Dr. Navarro to confirm:** the PSY agitation step gives 10 to 20 mg for substance-related agitation, stimulants included; the SUB emergency pages give 5 to 10 mg titrated. The agitation card carries a "Check first" note.
+- The helpers' "Manage the suicide risk first" links now open `#/m/sui/helper` (Emergency stage), not the study guide.
+- Chapter 9 has no crisis hotline numbers, because neither source gives any. **Dr. Navarro to decide** whether to add Philippine numbers, and to supply or approve them.
 - mhGAP has no medicine for tobacco dependence; varenicline, nicotine replacement and bupropion appear only in Beyond mhGAP.
 - `shy()` in study.js now also covers benzodiazepine, buprenorphine, acamprosate and hallucinogens. When you add a pair, raise the loop limit (now 21).
 - Risperidone is not in the PSY7.1 list for adult mania although the evidence review found it better than placebo. The app says so; it is not an omission.
@@ -180,7 +193,7 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 
 ## 9. Files to re-attach
 
-Needed for every content pass (now only pass 7), not for code-only work:
+Pass 8 is mostly code. Attach these only to check a doubtful point or to add content:
 
 - `MH_Gap.pdf` (mhGAP guideline 2023)
 - `MH_Gap_IG.pdf` (mhGAP Intervention Guide 2.0)
