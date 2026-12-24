@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after version 1.7.1 (three epilepsy doses decided; pass 8 was the last planned pass).
+Updated 24 December 2026, after version 1.7.2 (adult phenytoin step decided; no dose question is open; pass 8 was the last planned pass).
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.7.1 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.7.2 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -135,16 +135,16 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 7c | 1.6.2: phenobarbital child maximum corrected | **Done, v1.6.2** |
 | 8 | Board-style exam, mistakes, bookmarks, medicines, psychosocial library, here or refer, first-line helper, what changed, nurse handouts, hotline recheck, whole-app review | **Done, v1.7.0** |
 | 8b | 1.7.1: adult i.v. glucose, adult phenobarbital steps, child phenytoin steps; dose references on Sources | **Done, v1.7.1** |
+| 8c | 1.7.2: adult phenytoin, 2016 and 2010 steps together | **Done, v1.7.2** |
 
 Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters and all planned screens are ready.
 
 ## 7. Next steps
 
-1. **Dr. Navarro to decide one new point:** the adult phenytoin step. The app shows 2016's 50 mg every 3 to 4 weeks (p. 66); WHO 2010 (p. 38) says steps of 25 to 30 mg and names no age group. The adult figure was left as it is; the note in `ch-epi.js` says so.
-2. She reviews the ten nurse handouts before giving them out, above all the lines marked †.
-3. By hand, on a real iPhone: top bar, Print from the installed app, backup export and import, Offline copy.
-4. Optional: more cases, Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
-5. At every release: recheck `data/hotlines.js` and its `checked` date.
+1. She reviews the ten nurse handouts before giving them out, above all the lines marked †.
+2. By hand, on a real iPhone: top bar, Print from the installed app, backup export and import, Offline copy.
+3. Optional: more cases, Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
+4. At every release: recheck `data/hotlines.js` and its `checked` date.
 
 ### 7b. Odd 2016 doses checked against WHO mhGAP-IG 1.0 (2010), 24 Dec 2026
 
@@ -156,6 +156,7 @@ Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-interve
 | Phenobarbital i.v. "over 100 mg/min" (p. 56) | "rate of 100 mg / minute" (p. 33) | Settled: a rate, as shown |
 | Phenobarbital adult: up 2.5 to 5 mg a week (p. 66) | 60 mg for 2 weeks, 120 mg for 2 months, then 180 mg (p. 38) | **Decided 24 Dec 2026: use the 2010 steps**, with a note on what 2016 prints. Done in 1.7.1 |
 | Phenytoin child: up 5 mg/kg every 3 to 4 weeks (p. 66) | Steps of 25 to 30 mg; maintenance 3 to 8 mg/kg, maximum 300 mg (p. 38) | **Decided 24 Dec 2026: show both**, with a worked example. The 2010 line names no age group. Done in 1.7.1 |
+| Phenytoin adult: up 50 mg every 3 to 4 weeks (p. 66) | The same general line, steps of 25 to 30 mg; adult maintenance 200 to 400 mg (p. 38) | **Decided 24 Dec 2026: show both**, with a worked example. Done in 1.7.2. Not shown in the app: 2010 gives adults one daily dose, 2016 two |
 | Lofexidine 0.1 to 0.15 mg three times a day (p. 121) or 0.4 to 0.6 mg twice a day (p. 127) | 0.1 to 0.15 mg three times a day, for both drugs (p. 72) | App keeps the table. WHO's opioid guideline (2009) gives 0.4 to 0.6 mg twice a day, maximum 2.4 mg |
 | Diazepam for stimulants: two doses | "Titrated", no figure (p. 66) | Decided: both listed |
 | Withdrawal delirium: when to add an antipsychotic | Diazepam first; antipsychotic if psychosis persists (pp. 58, 64) | Supports the app |
@@ -181,7 +182,7 @@ Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-interve
 - Valproic acid in EPI1 and EPI2 (status epilepticus): the guideline says the childbearing-potential rule was not applied there, because use is short term. The app says so.
 - **Doses in the 2016 EPI pages that look like misprints. Settled in 1.7.1:** i.v. glucose for an adult "5 ml of 50%" ; phenobarbital i.v. "over 100 mg/min" (shown as a rate); adult phenobarbital steps of 2.5 to 5 mg a week; phenytoin child steps of 5 mg/kg. All decided 24 Dec 2026, see section 7b.
 - **Phenobarbital child maximum, settled 24 Dec 2026 (1.6.2): 6 mg/kg a day.** The 2016 guide prints "6 mg daily" (page 66). WHO mhGAP-IG 1.0 (2010), page 38, says a maximum of 6 mg/kg/day (maintenance 2 to 6). Dr. Navarro's OpenEvidence check agrees, and notes that AES 2024 allows 8 mg/kg/day at 1 to 5 years. MSF gives 2 to 6 mg/kg, and 180 mg a day from age 12. The app adds a caution not to pass the adult 180 mg without a specialist and serum levels; that caution is not WHO text. Version 1.0 is a useful check for the other odd 2016 doses.
-- **Where the 1.7.1 doses stand** (keep them together if you edit one): `ch-epi.js` section `emergency` (glucose table and callout), section `medicines` (table and two callouts), helper node `eIv` (feeds the emergency card), high yield, cards p10, p20, p21. `data/tools.js` points at the callouts by the start of their titles ("Phenobarbital in adults", "Phenytoin in children"). Full references: `VIEWS.sources` in `js/study.js`. The AES glucose step was read from a Stony Brook copy of the AES chart, not from the article itself.
+- **Where the 1.7.1 and 1.7.2 doses stand** (keep them together if you edit one): `ch-epi.js` section `emergency` (glucose table and callout), section `medicines` (table and callouts), helper node `eIv` (feeds the emergency card), high yield, cards p10, p11, p20, p21. `data/tools.js` points at the callouts by the start of their titles ("Phenobarbital in adults", "Phenytoin in adults", "Phenytoin in children"). Full references: `VIEWS.sources` in `js/study.js`. The AES glucose step was read from a Stony Brook copy of the AES chart, not from the article itself.
 - Emergency page 57 says hypernatraemia, page 59 says hyponatraemia. The app says "sodium disturbance" on the first.
 - The IG dementia module has no dose table. Donepezil doses appear only in Beyond mhGAP (Kaplan).
 - Differences found in pass 5 and marked "Updated 2023": antidepressants barred under 12 (2016) versus at 12 and below (CAMH4.2); fluoxetine at 13 to 17 combined with psychological treatment (CAMH4.3); no medicine for anxiety disorders (CAMH4.1); four conditions and yearly specialist review for methylphenidate (CAMH1); eleven new neurodevelopmental recommendations (CAMH3).
@@ -223,6 +224,7 @@ Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-interve
 - Reference clones for Beyond mhGAP are public: `git clone --depth 1` of `isaymotion/dsmvapp`, `kaplanstudy`, `stahl`. Their lines are very long and full of `**`, so search with a small Python script that strips `**`, not grep.
 - DEP2 in the guideline: its justification gives 85.5% but the parts (63.9% and 22.6%) add to 86.5%. Left out of the app.
 - Beyond mhGAP text comes from her app data, not the books themselves; page numbers appear only where the app gave one.
+- The local test server can stop during a long wait; if qa.py says connection refused, start `http.server` again.
 - Do not chain `rm` with `cd` in one command; use the full path of `_qa`.
 
 ## 9. Files to re-attach
