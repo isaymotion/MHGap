@@ -1,6 +1,6 @@
 # MH Gap Study
 
-Version 1.6.1 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
+Version 1.6.2 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
 
 - **mhGAP guideline, third edition (2023)**: the recommendations, with their strength and certainty of evidence.
 - **mhGAP Intervention Guide, version 2.0 (2016)**: the clinical modules (Master Chart, assessment, management, follow-up).

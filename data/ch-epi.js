@@ -194,7 +194,7 @@ MG.add('epi', 'guide', {
       'These are the four medicines in the 2016 table, all by mouth.',
       { table: { head: ['Medicine', 'Adult, daily dose', 'Child, daily dose'], rows: [
         ['**Carbamazepine** (in 2 to 3 doses)', 'Start **100 to 200 mg**. Up by 200 mg a week. Maximum **1400 mg**', 'Start **5 mg/kg**. Up by 5 mg/kg a week. Maximum **40 mg/kg or 1400 mg**'],
-        ['**Phenobarbital** (in 1 to 2 doses; child 2)', 'Start **60 mg**. Up weekly by 2.5 to 5 mg. Maximum **180 mg**', 'Start **2 to 3 mg/kg**. Up weekly by 1 to 2 mg/kg. Maximum: see the note below'],
+        ['**Phenobarbital** (in 1 to 2 doses; child 2)', 'Start **60 mg**. Up weekly by 2.5 to 5 mg. Maximum **180 mg**', 'Start **2 to 3 mg/kg**. Up weekly by 1 to 2 mg/kg. Maximum **6 mg/kg** (corrected: see the note below)'],
         ['**Phenytoin** (in 2 doses)', 'Start **150 to 200 mg**. Up by 50 mg every 3 to 4 weeks. Maximum **400 mg**', 'Start **3 to 4 mg/kg**. Up by 5 mg/kg every 3 to 4 weeks. Maximum **300 mg**'],
         ['**Sodium valproate** (in 2 doses; child 2 to 3)', 'Start **400 mg**. Up by 500 mg a week. Maximum **3000 mg**', 'Start **15 to 20 mg/kg**. Up by 15 mg/kg a week. Maximum **15 to 40 mg/kg**']
       ] } },
@@ -203,7 +203,7 @@ MG.add('epi', 'guide', {
         ['**Phenobarbital**', 'Sedation, **hyperactivity in children**, ataxia, nystagmus, sexual dysfunction, depression. Serious: **liver failure** (hypersensitivity), lower bone density', '**Do not use:** acute intermittent porphyria. Lower dose in kidney or liver disease. Avoid if possible in children with a behavioural disorder'],
         ['**Phenytoin**', 'Sedation, confusion, dizziness, tremor, motor twitching, ataxia, double vision, **nystagmus, slurred speech**, nausea, vomiting, constipation. Serious: blood disorders, hepatitis, polyneuropathy, **gum hypertrophy**, acne, lymphadenopathy, **more suicidal ideation**', 'Avoid in pregnancy and breastfeeding (2016). Lower dose in older adults and in kidney or liver disease'],
         ['**Sodium valproate**', 'Sedation, headache, tremor, ataxia, nausea, vomiting, diarrhoea, **weight gain**, transient hair loss. Serious: **liver failure**, thrombocytopenia, leucopenia, **haemorrhagic pancreatitis**. Drowsiness or confusion can mean raised **ammonia**, a sign of toxicity', '**Not in women and girls of childbearing potential** (2023). Caution in liver disease (2023: **contraindicated**). Lower dose in older adults. Level lowered by carbamazepine, raised by **aspirin**']
-      ] } },      { title: 'Check this dose', tip: 'For phenobarbital in children the 2016 guide prints a maximum of **"6 mg daily"**. That is below the starting dose of most children, so it looks like a misprint for a per-kilogram dose. **Do not use it as a limit.** Confirm the maximum in your national formulary or with a specialist.' },
+      ] } },      { title: 'Phenobarbital in children: a corrected maximum', tip: 'The 2016 guide prints a maximum of **"6 mg daily"**, less than the starting dose of most children. Read it as **6 mg/kg a day**: WHO\'s first edition (mhGAP Intervention Guide 1.0, 2010, page 38) gives that maximum. WHO prints no child maximum in milligrams, so do not pass the **adult maximum of 180 mg a day** without a specialist and serum levels. A child of **30 kg** reaches 180 mg at 6 mg/kg. Some specialist sources go to 8 mg/kg a day in young children; that is a specialist decision.' },
       { title: 'Updated 2023: lamotrigine and levetiracetam', note: 'Both are now first line because they control seizures as well as carbamazepine with **fewer adverse events**. The 2023 guideline **gives no doses**, and the 2016 table does not list them. Use your national formulary.' },
       { title: 'Epilepsy doses are not the bipolar doses', tip: 'Chapter 4 lists sodium valproate from **500 mg** and carbamazepine to a maximum of **1200 mg** for bipolar disorder. In this module they are **400 mg** and **1400 mg**.' }
     ], check: [
@@ -345,7 +345,7 @@ MG.add('epi', 'highyield', [
   ] },
   { h: 'Doses and side-effects (2016)', items: [
     'Carbamazepine: start **100 to 200 mg**, maximum **1400 mg**. Double vision, **low sodium**.',
-    'Phenobarbital: start **60 mg**, maximum **180 mg**. Not in **porphyria**. Hyperactivity in children.',
+    'Phenobarbital: start **60 mg**, maximum **180 mg**. Children: **2 to 3 mg/kg**, maximum **6 mg/kg a day**. Not in **porphyria**. Hyperactivity in children.',
     'Phenytoin: start **150 to 200 mg**, maximum **400 mg**. **Gum hypertrophy**, nystagmus.',
     'Valproate: start **400 mg**, maximum **3000 mg**. **Liver failure, pancreatitis**.',
     'HIV: avoid **phenytoin and carbamazepine** when possible.'
@@ -471,6 +471,7 @@ MG.add('epi', 'cards', {
     { id: 'p12', tag: 'Phenytoin', q: 'Phenytoin: which side-effects are characteristic?', a: 'Gum hypertrophy, nystagmus, ataxia, slurred speech, acne, polyneuropathy, and more suicidal ideation.' },
     { id: 'p13', tag: 'Valproate', q: 'Sodium valproate for epilepsy: adult dose?', a: 'Start 400 mg daily in 2 doses, up by 500 mg a week, maximum 3000 mg daily.', why: 'Not in women and girls of childbearing potential (EPI4.1).' },
     { id: 'p14', tag: 'Valproate', q: 'Sodium valproate: serious side-effects?', a: 'Liver failure, thrombocytopenia, leucopenia, haemorrhagic pancreatitis, and hyperammonaemic encephalopathy.' },
+    { id: 'p19', tag: 'Children', q: 'Phenobarbital by mouth in a child: weekly increase and maximum?', a: 'Up by 1 to 2 mg/kg a day each week, as tolerated, to a maximum of 6 mg/kg a day. The 2016 guide prints "6 mg daily"; the 2010 edition confirms 6 mg/kg a day.' },
     { id: 'p15', tag: 'Children', q: 'Child starting doses by mouth: carbamazepine, phenobarbital, phenytoin, valproate?', a: 'Carbamazepine 5 mg/kg; phenobarbital 2 to 3 mg/kg; phenytoin 3 to 4 mg/kg; valproate 15 to 20 mg/kg. All daily, in divided doses.' },
     { id: 'p16', tag: 'Pregnancy', q: 'Which supplement goes to all women of childbearing age with epilepsy, and what does the newborn get?', a: 'Folate 5 mg a day for the woman. Vitamin K 1 mg i.m. for the newborn.' },
     { id: 'p17', tag: 'HIV', q: 'Which antiepileptics are avoided in people living with HIV, and why?', a: 'Phenytoin and carbamazepine, when possible, because of interactions with antiretrovirals.' },

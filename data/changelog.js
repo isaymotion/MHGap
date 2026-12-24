@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.6.2',
+    date: '2026-12-24',
+    title: 'Phenobarbital maximum in children',
+    items: [
+      { type: 'correction', text: 'Epilepsy: the child maximum for phenobarbital by mouth is now 6 mg/kg a day. The 2016 guide prints "6 mg daily"; WHO\'s 2010 edition gives the per-kilogram figure.', href: '#/m/epi/guide/medicines' }
+    ]
+  },
+  {
     version: '1.6.1',
     date: '2026-12-24',
     title: 'Crisis hotlines, and both diazepam doses',
