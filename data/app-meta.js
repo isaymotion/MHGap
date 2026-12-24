@@ -3,7 +3,7 @@ window.APP_META = {
   name: 'MH Gap Study',
   short: 'MH Gap',
   tagline: 'WHO mhGAP companion',
-  version: '1.8.1',
+  version: '1.9.0',
   repo: 'MHGap',
   attribution: 'App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com'
 };

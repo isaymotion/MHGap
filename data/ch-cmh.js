@@ -109,7 +109,7 @@ MG.add('cmh', 'guide', {
     ] },
 
     { id: 'conduct', title: 'Step 3: conduct disorder', body: [
-      'Look for **repeated aggressive, disobedient or defiant behaviour**: arguing, defying rules, extreme irritability, severe tantrums, provoking others, **fighting or bullying, cruelty to animals or people, destroying property, fire-setting, stealing, repeated lying, truancy, running away**.',
+      'Look for **repeated aggressive, disobedient or defiant behaviour**: arguing, defying rules, extreme irritability, severe tantrums, **not getting along with others**, provoking others, **fighting or bullying, cruelty to animals or people, destroying property, fire-setting, stealing, repeated lying, truancy, running away**.',
       '**Consider conduct disorder only if all four are true:**',
       { ol: [
         'Present in **different settings** (home, school, other social settings)',
@@ -247,7 +247,8 @@ MG.add('cmh', 'guide', {
         'Avoid severe confrontations and **difficult situations you can foresee**.',
         'Respond only to the **most important** problem behaviours.',
         'Keep punishment **mild and rare** compared with praise, such as withholding a fun activity.',
-        '**Wait until you are calm** before you discuss it.'
+        '**Wait until you are calm** before you discuss it.',
+        '**Adolescents:** encourage sport, drawing or other hobbies, and give **practical help**, such as with homework or life skills.'
       ], dont: [
         'No threats and **no physical punishment**.',
         'No yelling, criticism or name-calling.',
@@ -335,6 +336,23 @@ MG.add('cmh', 'guide', {
         '**A parent has a mental health condition:** offer the child **CBT, psychoeducation and family-focused** approaches, to prevent depression and anxiety (CAMH2.2, strong).',
         '**All children:** consider **universal programmes** that build emotional regulation, often delivered in school (CAMH2.1, conditional).'
       ] },
+      '**Making them work**',
+      { ul: [
+        '**Adjust the sessions:** written and visual information, concrete and structured steps, short breaks, and a carer in the room.',
+        '**Plan for transitions**, such as puberty and starting or changing school. Support the family too.',
+        'Make sure the child has **full access to health and social care**, including mental health services.',
+        'Give information that fits the child\'s level, and support the child and family to decide.',
+        '**Social skills training.** Autism: if it is taught one to one, still give chances to **practise with peers**. ADHD: taught in groups, usually 8 to 12 weeks, 50 to 90 minutes a session.'
+      ] },
+      '**Who can deliver them?**',
+      { table: { head: ['Intervention', 'Who, in the studies'], rows: [
+        ['Beginning-to-read (CAMH3.4)', 'Special education teachers, or **teacher assistants**, in school'],
+        ['Speech and stuttering (CAMH3.5)', '**Speech and language therapists**; for stuttering, working with the parents'],
+        ['Cognitive techniques (CAMH3.6)', 'Clinicians and trained specialists, often with carers taking part'],
+        ['Learning disorders (CAMH3.9)', 'Special education teachers, and possibly teacher assistants **under supervision**'],
+        ['Coordination disorders (CAMH3.10)', 'Likely to need a **specialist**']
+      ] } },
+      { title: 'When a parent has a mental health condition', tip: 'Being singled out can feel **intrusive or shameful**. Engage the family with sensitivity, and build on its **strengths**. **Booster sessions** may help the effect last (CAMH2.2).' },
       { title: 'One recommendation, two strengths', note: '**CAMH3.3** is split. Organizational skills training is **strong**. Social skills training and cognitive interventions are **conditional**.' },
       { title: 'PTSD in a young person', note: 'It is in the stress section, not CAMH. **STR2 (strong):** individual or group CBT with a trauma focus, or EMDR. See chapter 10.' }
     ], check: [
@@ -347,16 +365,17 @@ MG.add('cmh', 'guide', {
       { table: { head: ['', 'Methylphenidate', 'Fluoxetine'], rows: [
         ['**For**', '**ADHD**', '**Moderate to severe depression** in adolescents'],
         ['**Age**', '**6 years and above**', '**13 to 17 years** (2023). 2016: 12 or older'],
-        ['**After**', 'Psychosocial treatment has failed. 2016 follow-up: **at least 6 months** of it', 'Psychosocial treatment has failed. 2016 follow-up: **at least 6 months** of it'],
+        ['**After**', '2023: changes at **school and home** were not enough. 2016 follow-up: **at least 6 months** of psychosocial treatment', 'Psychosocial treatment has failed. 2016 follow-up: **at least 6 months** of it'],
         ['**Dose in mhGAP**', '**None given**', 'Start **10 mg daily**. If no response in **6 weeks**, **20 mg**. Maximum **40 mg** (DEP module)'],
         ['**Monitor**', '**Every 3 months:** height, weight, blood pressure, side-effects, behaviour. Watch for **misuse and diversion**', '**Weekly for the first month, then monthly:** side-effects, mood, **suicidal thoughts**'],
         ['**Call the specialist for**', 'Poor weight or height gain, raised blood pressure, agitation, anxiety, severe insomnia', 'New or worse **suicidal thoughts**, self-harm, agitation, irritability, anxiety, insomnia'],
         ['**Cautions**', 'Substantial **weight loss** has been reported (2023)', 'Caution with **seizures** in the past. Avoid with **warfarin**. **Bleeding** with aspirin or other NSAIDs. See chapter 3'],
-        ['**How long**', 'Ask the specialist about continuing **after 1 year**', '**9 to 12 months** after symptoms resolve, then taper over **at least 4 weeks**']
+        ['**How long**', 'Ask the specialist about continuing **after 1 year**', '**9 to 12 months** after symptoms resolve. Discuss the risks and benefits of stopping with the adolescent and carer, then taper over **at least 4 weeks**']
       ] } },
       'Record the prescription and how the medicine is given for both.',
       { title: 'Updated 2023: methylphenidate (CAMH1)', note: 'Conditional, low certainty. It **may be considered** from age 6 when **all** are true: impairment **persists in at least one domain** after changes at school and home; a **careful assessment** was done; child and carers are **informed and supported to decide**; and a **specialist** prescribes or is consulted. Use it only within a plan that addresses **psychosocial risks**, with close monitoring. Combine it with **brief parent behavioural therapy** when possible. The specialist reassesses **at least once a year**. Evidence is limited beyond **12 weeks**.' },
       { title: 'Updated 2023: antidepressants', note: '**12 and below:** antidepressants not recommended for depression (CAMH4.2). **13 to 17, moderate to severe, psychosocial treatment alone failed:** offer specialist referral or consultation, to assess and to explore fluoxetine **combined with psychological treatment** (CAMH4.3). **Anxiety disorders:** no medicine (CAMH4.1). All three are strong, with low certainty. The two "no" recommendations rest on harm outweighing benefit: SSRIs carry a higher risk of **suicide and suicide attempts**. When fluoxetine is used, the plan must also address **psychosocial risks**, the adolescent and carers share the decision, and a specialist reassesses **at least once a year**.' },
+      { title: '2023: how good is the evidence?', note: 'In adolescents with depression, the benefit of antidepressants over placebo was **small and not clinically significant**. Those at risk of suicide were often **left out of the trials**, so the effect in them is not known. Watch closely for suicidal thoughts and acts (CAMH4.3).' },
       { dodont: { 'do': ['Tell the adolescent to **keep taking it** when they feel better.', 'Taper **slowly**, and watch for recurrence.'], dont: ['No other SSRI and **no TCA**.', 'No medicine for **developmental** or **conduct** disorders.', 'Never stop fluoxetine **suddenly**.'] } },
       { title: 'From other chapters', tip: '**Epilepsy with a behavioural disorder:** avoid **phenobarbital** if possible (chapter 5). **Adolescent psychosis or mania:** antipsychotics or lithium only under **specialist supervision** (chapter 4). **Fluphenazine depot:** not for children or adolescents.' }
     ], check: [
@@ -516,7 +535,7 @@ MG.add('cmh', 'helper', {
     a2c: { short: 'Physical look-alike', q: 'Is there a physical condition that can resemble ADHD?', list: ['Thyroid disease', 'Acute or chronic infection, including HIV/AIDS', 'Uncontrolled pain, for example from an ear infection or sickle cell disease'], opts: [['Yes', 'rAdhdP'], ['No', 'rAdhd']] },
     rAdhdP: { title: 'Treat the physical condition, then Protocol 3', items: ['Treat it, then use **Protocol 3** for ADHD.', 'Continue the assessment.'], next: [['Go to step 3', 'a3']] },
     rAdhd: { title: 'Consider ADHD: Protocol 3', items: ['Continue the assessment. Conduct and emotional problems often occur too.'], links: [['The six protocols', '#/m/cmh/guide/protocols']], next: [['Go to step 3', 'a3']] },
-    a3: { short: 'Aggressive or defiant', q: 'Step 3. Is there repeated aggressive, disobedient or defiant behaviour?', list: ['Arguing, defying rules, provoking others', 'Extreme irritability, frequent and severe tantrums', 'Excessive fighting or bullying, cruelty to animals or people', 'Destroying property, fire-setting', 'Stealing, repeated lying, truancy, running away'], hint: 'Compare with what is ordinary for the age.', opts: [['Yes', 'a3b'], ['No', 'a4']] },
+    a3: { short: 'Aggressive or defiant', q: 'Step 3. Is there repeated aggressive, disobedient or defiant behaviour?', list: ['Arguing, defying rules, provoking others', 'Trouble getting along with others', 'Extreme irritability, frequent and severe tantrums', 'Excessive fighting or bullying, cruelty to animals or people', 'Destroying property, fire-setting', 'Stealing, repeated lying, truancy, running away'], hint: 'Compare with what is ordinary for the age.', opts: [['Yes', 'a3b'], ['No', 'a4']] },
     a3b: { short: 'All four conduct conditions', q: 'Are ALL of these true?', list: ['Present in different settings', 'Present for at least 6 months', 'More severe than ordinary mischief or rebelliousness', 'Considerable difficulty with daily functioning'], opts: [['Yes, all', 'rCd'], ['No', 'rBeh3']] },
     rCd: { title: 'Consider conduct disorder: Protocol 4', items: ['**No medicine** for conduct disorder.', 'Continue the assessment.'], links: [['The six protocols', '#/m/cmh/guide/protocols']], next: [['Go to step 4', 'a4']] },
     rBeh3: { title: 'Consider problems with behaviour: Protocol 2', items: ['Give guidance on improving behaviour.', 'Continue the assessment.'], links: [['Improving behaviour', '#/m/cmh/guide/wellbeing']], next: [['Go to step 4', 'a4']] },
@@ -562,7 +581,7 @@ MG.add('cmh', 'helper', {
 
     f1: { short: 'Improving', q: 'Is the child or adolescent improving?', list: ['Symptoms, behaviour and functioning'], hint: 'If maltreatment was found, assess ongoing exposure and risk. See an adolescent alone for part of the visit.', opts: [['Yes', 'f2'], ['No', 'f3']] },
     f2: { short: 'On medicine', q: 'Is the child or adolescent on medicine?', opts: [['Yes', 'fMed'], ['No', 'fNoMed']] },
-    fMed: { title: 'Improving, on medicine', items: ['Continue the plan until symptoms remit, with more psychoeducation and parenting advice.', 'Consider **reducing the dose gradually, with a specialist**.', 'Fluoxetine: continue **9 to 12 months** after symptoms resolve, then taper over **at least 4 weeks**.'], next: [['Routine checks', 'fRout']] },
+    fMed: { title: 'Improving, on medicine', items: ['Continue the plan until symptoms remit, with more psychoeducation and parenting advice.', 'Consider **reducing the dose gradually, with a specialist**.', 'Fluoxetine: continue **9 to 12 months** after symptoms resolve. Then **discuss the risks and benefits of stopping** with the adolescent and carer, and taper over **at least 4 weeks**.'], next: [['Routine checks', 'fRout']] },
     fNoMed: { title: 'Improving, not on medicine', items: ['Continue the plan until symptoms remit, with more psychoeducation and parenting advice.', '**See them less often** once symptoms settle and daily life goes well.'], next: [['Routine checks', 'fRout']] },
     f3: { short: 'No improvement for 6 months', q: 'Has there been no improvement in symptoms or functioning for 6 months?', hint: 'Refer sooner for deterioration, danger to the child, or affected physical health.', opts: [['Yes', 'f4'], ['Not yet 6 months', 'fRev']] },
     fRev: { title: 'Review and revise the plan', items: ['More psychoeducation and parenting advice.', 'Review psychosocial interventions, and **involve the child and carers** in decisions.', 'Offer regular follow-up.'], next: [['Routine checks', 'fRout']] },
@@ -605,7 +624,8 @@ MG.add('cmh', 'cards', {
     { id: 'r08', tag: 'CAMH3.5, 3.9, 3.10', q: 'Match the intervention: speech disorders, learning disorders, coordination disorders.', a: 'Early communication interventions with direct instruction; specialized instructional techniques; task-oriented instruction.', why: 'All conditional, very low certainty.' },
     { id: 'r09', tag: 'CAMH4.1', q: 'What is recommended for medicine in children and adolescents with anxiety disorders?', a: 'It is not recommended.', why: 'Strong, low certainty. The harms were judged to outweigh the benefits.' },
     { id: 'r10', tag: 'CAMH4.2', q: 'At what ages are antidepressants not recommended for depression?', a: '12 years and below.', why: 'Strong, low certainty.' },
-    { id: 'r11', tag: 'CAMH4.3', q: 'When, and how, may fluoxetine be explored in adolescents?', a: 'At 13 to 17 years, in moderate to severe depression, when psychosocial interventions alone have failed. A specialist is involved, and it is combined with psychological treatment.', why: 'Strong, low certainty. The strong part is to offer specialist referral or consultation.' }
+    { id: 'r11', tag: 'CAMH4.3', q: 'When, and how, may fluoxetine be explored in adolescents?', a: 'At 13 to 17 years, in moderate to severe depression, when psychosocial interventions alone have failed. A specialist is involved, and it is combined with psychological treatment.', why: 'Strong, low certainty. The strong part is to offer specialist referral or consultation.' },
+    { id: 'r12', tag: 'CAMH4.3', q: 'How large was the benefit of antidepressants over placebo in adolescents with depression, and who was often left out of the trials?', a: 'Small and not clinically significant. Adolescents at risk of suicide were often excluded.' }
   ],
   dx: [
     { id: 'd01', tag: 'Steps', q: 'List the seven assessment steps.', a: 'Developmental, inattention or hyperactivity, conduct, emotional (with depression in adolescents), other MNS conditions, home, school.' },

@@ -4,6 +4,19 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.9.0',
+    date: '2026-12-24',
+    title: '2023 safety advice, and the last gaps filled',
+    items: [
+      { type: 'update', text: 'Status epilepticus: the 2016 and 2023 infusion times are shown side by side, also on the emergency card.', href: '#/m/epi/guide/status' },
+      { type: 'update', text: 'I.v. diazepam for a convulsing child: mhGAP, WHO\'s Pocket Book for children and MSF, with sources.', href: '#/m/epi/guide/emergency' },
+      { type: 'content', text: 'Drug use: consent, confidentiality, the right to stop treatment, and what a positive screen can lead to.', href: '#/m/sub/guide/psychosocial' },
+      { type: 'content', text: 'More 2023 advice on psychosis, bipolar disorder, anxiety, depression, dementia, self-harm, and child and adolescent care.', href: '#/changes' },
+      { type: 'feature', text: 'What is still unknown: the research gaps for every area, and some results in numbers.', href: '#/m/imp/guide/gaps' },
+      { type: 'content', text: '24 more glossary terms and 9 new flashcards.', href: '#/glossary' }
+    ]
+  },
+  {
     version: '1.8.1',
     date: '2026-12-24',
     title: 'Rectal diazepam in children',

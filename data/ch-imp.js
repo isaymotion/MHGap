@@ -122,6 +122,7 @@ MG.add('imp', 'guide', {
         'Be a good facilitator and problem-solver',
         'Be **available**, with **regular supervisory visits**'
       ] },
+      'Trainers learn more than the clinical content: **training methods, planning a curriculum, supervision methods and quality assurance**.',
       { table: { head: ['Type of supervision', 'Purpose'], rows: [
         ['**Clinical**', 'Better mental health care by the trainee'],
         ['**Administrative and programme**', 'Support in the work environment']
@@ -161,13 +162,14 @@ MG.add('imp', 'guide', {
     { id: 'provision', title: 'Treatment and care', body: [
       '**Scalable psychological interventions** are simplified, so they need less specialist time. People **with or without** mental health training can deliver them well, **if they are trained and supervised**.',
       { table: { head: ['WHO manual named in the guide', 'For'], rows: [
-        ['**Problem Management Plus (PM+)**', 'Simplified help built around managing problems (see the manual)'],
+        ['**Problem Management Plus (PM+)**', 'Problem solving, behavioural activation, relaxation and social support'],
         ['**Interpersonal Therapy (IPT)**', 'Depression'],
         ['**Thinking Healthy**', 'Maternal depression'],
         ['**Parental Skills Training**', 'Parents and carers']
       ] } },
       '**Four groups of medicine** cover the priority conditions: **antipsychotics**, medicines for **mood disorders**, **anticonvulsants**, and medicines for **substance withdrawal, intoxication or dependence**.',
-      '**Access to essential medicines depends on:**',
+      '**Essential medicines** treat symptoms, shorten many disorders, reduce disability and prevent relapse. Access to them is part of the **right to health**.',
+      '**Access depends on:**',
       { ol: ['Rational **selection**', 'Affordable **prices**', 'Sustainable **financing**', 'Reliable health and **supply** systems'] }
     ], check: [
       { q: 'What is needed before people without mental health training deliver these interventions?', a: 'Training and supervision.' },
@@ -258,6 +260,36 @@ MG.add('imp', 'guide', {
     ], check: [
       { q: 'Which carers does OVE1 name?', a: 'Carers of people with psychosis or bipolar disorder.' },
       { q: 'Which carer outcome had a large effect?', a: 'Burden.' }
+    ] },
+
+    { id: 'gaps', title: 'What is still unknown: research gaps', body: [
+      'The guideline lists research gaps under each recommendation. **One gap runs through almost all of them:** most studies come from **high-income countries**, so more research is needed in low- and middle-income countries.',
+      { table: { head: ['Area', 'Main gaps'], rows: [
+        ['**Alcohol** (ALC)', 'Baclofen with severe mental disorders. Acamprosate and disulfiram within combined treatment. Which psychosocial treatment works best'],
+        ['**Anxiety** (ANX)', 'Medicine compared directly with psychological treatment. Effect on functioning. Long-term benzodiazepine use. Best type and amount of exercise'],
+        ['**Child and adolescent** (CAMH)', 'Methylphenidate beyond **12 weeks**. Effects on self-harm, conduct problems and stigma. Girls with autism, and autism with more severe limits. Antidepressants in adolescents **at risk of suicide**'],
+        ['**Stress** (STR)', 'Few studies in low- and middle-income countries'],
+        ['**Dementia** (DEM)', 'People living at **home**, and ethnic minorities. Best length of carer support. Psychological treatment for depression in dementia. Cost-effectiveness'],
+        ['**Depression** (DEP)', 'How long to treat after **repeated episodes**. Adverse effects of long use. How to **taper** and manage withdrawal symptoms'],
+        ['**Drug use** (DRU)', 'Stimulants studied much less than cannabis. Adolescents: benefits and harms of screening. No medicine trials in non-specialized settings. Digital interventions for opioid use'],
+        ['**Epilepsy** (EPI)', 'Older adults, and seizures after trauma. Status epilepticus by cause. Seizures that go on **only on EEG** after the visible ones stop. SUDEP: **one** study'],
+        ['**Psychosis and bipolar** (PSY)', 'Older antipsychotics other than haloperidol and chlorpromazine. Maintenance beyond **2 years**. Long-term side-effects in **adolescents**. Psychoeducation and family work in the **acute** phase'],
+        ['**Self-harm** (SUI)', 'Digital tools: only **one** trial measured deaths, and it was too small'],
+        ['**Carers** (OVE)', 'Carers of people with **substance use disorders**']
+      ] } },
+      '**Some results in numbers**',
+      { table: { head: ['Question', 'Result', 'Certainty'], rows: [
+        ['Alcohol dependence: combined treatment against psychosocial treatment alone (ALC4)', '**74 fewer per 1000** return to any drinking', 'High'],
+        ['Cannabis: brief intervention, abstinence at 3 to 4 months (DRU1)', 'RR **2.08**', 'Very low'],
+        ['SUDEP with supervision at night (EPI5)', 'OR **0.34**', 'Very low'],
+        ['Major birth defects, valproic acid against no medicine (EPI4)', 'OR **2.93**', 'Very low'],
+        ['Adverse events in focal seizures, lamotrigine against carbamazepine (EPI3)', 'HR **0.56**', 'High'],
+        ['Anxiety: dropout in group therapy (ANX3)', 'RR **1.58**', 'Low']
+      ] } },
+      { title: 'Reading the numbers', tip: 'RR, OR and HR compare two groups: **1 means no difference**. Below 1 means the event is less common with the intervention, above 1 more common. Look at the **certainty** first: a large effect with very low certainty may change with the next study.' }
+    ], check: [
+      { q: 'Which research gap is shared by almost every recommendation?', a: 'Most evidence comes from high-income countries, so research in low- and middle-income countries is needed.' },
+      { q: 'An odds ratio of 0.34 for SUDEP with night supervision: what does it mean, and how sure are we?', a: 'The odds of SUDEP were about two thirds lower with supervision. Certainty is very low: it rests on one case-control study.' }
     ] }
   ]
 });
@@ -323,7 +355,8 @@ MG.add('imp', 'cards', {
     { id: 'r05', tag: 'Methods', q: 'How many questions did the 2023 guideline ask, and in what form?', a: '50 questions in PICO form: 31 updated and 19 new.' },
     { id: 'r06', tag: 'Methods', q: 'What did the qualitative evidence cover, and how was it rated?', a: 'What matters to users and health workers: barriers, acceptability, feasibility and equity. It was rated with GRADE-CERQual.' },
     { id: 'r07', tag: 'Methods', q: 'What does the Intervention Guide contain that the guideline does not?', a: 'Practical details, such as duration of therapy, maximum doses, when to stop, when to refer, toxicity and drug interactions.' },
-    { id: 'r08', tag: 'Methods', q: 'When will the guideline be updated?', a: 'Five years after publication, or sooner if the validity of a recommendation comes into question.' }
+    { id: 'r08', tag: 'Methods', q: 'When will the guideline be updated?', a: 'Five years after publication, or sooner if the validity of a recommendation comes into question.' },
+    { id: 'r09', tag: 'Research gaps', q: 'Which research gap appears under almost every 2023 recommendation?', a: 'Most studies come from high-income countries. More research is needed in low- and middle-income countries.' }
   ],
   cases: [
     { id: 'c01', tag: 'Team', q: 'A province wants to start mhGAP. It has an active community health advisory group. What is the best first step?', choices: ['Build on the existing group, and add missing member categories', 'Form a new team made up only of psychiatrists', 'Start training nurses this month, and set up a team once the first results are in', 'Order the medicines first, then look for partners'], answer: 0, why: 'The first action is a team, and the guide prefers to build on an existing body.' },

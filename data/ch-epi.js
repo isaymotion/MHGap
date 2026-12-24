@@ -43,7 +43,7 @@ MG.add('epi', 'guide', {
       { table: { head: ['Access', 'Adult', 'Child'], rows: [
         ['**No i.v. line**: diazepam rectally', '**10 mg**', '**1 mg per year of age**. Other guides: **0.5 mg/kg** (see below)'],
         ['**No i.v. line**: or midazolam, buccal or intranasal', '**5 to 10 mg**', '**0.2 mg/kg**'],
-        ['**I.v. line**: diazepam i.v.', '**10 mg**', '**1 mg per year of age**'],
+        ['**I.v. line**: diazepam i.v.', '**10 mg**', '**1 mg per year of age**. Other guides: by **weight** (see below)'],
         ['**I.v. line**: or lorazepam i.v.', '**4 mg**', '**0.1 mg/kg**']
       ] } },
       'For **rectal diazepam in a child**, the guides differ:',
@@ -53,6 +53,13 @@ MG.add('epi', 'guide', {
         ['**MSF**, Essential drugs', '**0.5 mg/kg**, maximum **10 mg**, from 1 month to 11 years', '**1.5 ml, or 7.5 mg** (its volume for 3 to under 5 years)']
       ] } },
       { title: 'Rectal diazepam in children: mhGAP gives less', tip: 'Volumes are for the **10 mg in 2 ml** ampoule, where 0.5 mg/kg is **0.1 ml/kg**. The gap is widest in the youngest: a 1-year-old of 10 kg gets **1 mg** by mhGAP and **5 mg** at 0.5 mg/kg. By 10 years, mhGAP and MSF both give **10 mg**. The Pocket Book chart stops at **5 years** and prints no maximum. The Pocket Book and MSF are **not mhGAP text**. Diazepam can stop the breathing: have a **bag and mask** ready. MSF does not use it in **newborns**, or in severe respiratory or liver failure. All three allow **2 doses at most**; MSF repeats after **5 minutes**, the two WHO books after **10**. Follow your hospital\'s protocol. Full references: Sources and licence, in the menu.' },
+      'For **i.v. diazepam in a child**, the guides differ too:',
+      { table: { head: ['Source', 'I.v. dose', 'Child of 1 year, 10 kg'], rows: [
+        ['**WHO mhGAP**, 2016 (page 54)', '**1 mg per year of age**', '**1 mg** (0.2 ml)'],
+        ['**WHO Pocket Book**, hospital care for children, 2013 (chart 9)', '**0.25 mg/kg**, as the second dose', '**2.5 mg** (0.5 ml)'],
+        ['**MSF**, Essential drugs', '**0.2 to 0.3 mg/kg**, maximum **10 mg**, from 1 month to 11 years', '**2 to 3 mg** (0.4 to 0.6 ml)']
+      ] } },
+      { title: 'I.v. diazepam in children: the gap changes with age', tip: 'Volumes are for the **10 mg in 2 ml** ampoule. In **infants and toddlers** mhGAP gives less. At about **4 years** the three agree (16 kg: about 4 mg). In **school-age children** mhGAP can give slightly more: at 8 years and 25 kg, **8 mg** against 5 to 7.5 mg by MSF. **Above 10 years** the mhGAP rule passes the adult dose of 10 mg, and mhGAP prints no maximum; MSF stops at **10 mg**. The Pocket Book gives its i.v. dose as the **second dose**, when a line is running. MSF injects **slowly, over 3 to 5 minutes**, and prefers the **rectal** route for seizures in children. The i.v. dose is about **half the rectal dose** per kg: do not mix them up. The Pocket Book and MSF are **not mhGAP text**. Have a **bag and mask** ready, and give **2 doses at most**. Follow your hospital\'s protocol.' },
       'With an i.v. line, also start normal saline slowly (30 drops a minute) and give **i.v. glucose**. The guides differ on the volume:',
       { table: { head: ['Source', 'Adult', 'Child'], rows: [
         ['**WHO mhGAP**, 2016 (page 54) and 2010 (page 32)', '**5 ml of 50%** (2.5 g)', '**2 to 5 ml/kg of 10%**'],
@@ -70,12 +77,22 @@ MG.add('epi', 'guide', {
     { id: 'status', title: 'Status epilepticus', body: [
       'It is likely when either is true:',
       { ul: ['Convulsions continue **after 2 doses** of emergency medicine', '**No recovery** between convulsions'] },
-      'Manage it **in a health facility**: keep checking airway, breathing and circulation, give **oxygen**, and watch all the time for the need to **intubate or ventilate**. Then give **one** of these.',
-      { table: { head: ['Medicine (2016)', 'Dose', 'Watch for'], rows: [
-        ['**Valproic acid** i.v.', '**20 mg/kg** once, maximum 1 g, over 30 minutes', '**Liver disease**: contraindicated (2023)'],
-        ['**Phenobarbital** i.v. (i.m. at the same dose if there is no i.v. access)', '**15 to 20 mg/kg**, maximum 1 g, at 100 mg per minute', '**Respiratory depression**, more so after a benzodiazepine (2023)'],
-        ['**Phenytoin** i.v.', '**15 to 20 mg/kg**, maximum 1 g, over 60 minutes', '**Second i.v. line**, separate from diazepam. Severe tissue damage if it leaks. Arrhythmia and hypotension']
+      'Manage it in **secondary or tertiary care** (2023: the person needs monitoring and may need a ventilator). Keep checking airway, breathing and circulation, give **oxygen**, and watch all the time for the need to **intubate or ventilate**. Then give **one** of these.',
+      { table: { head: ['Medicine', 'Dose (2016) and time', 'Watch for'], rows: [
+        ['**Valproic acid** i.v.', '**20 mg/kg** once, maximum 1 g. 2016: over **30 minutes**. 2023: **within 10 minutes**', '**Liver disease**: contraindicated (2023)'],
+        ['**Phenobarbital** i.v. (i.m. at the same dose if there is no i.v. access)', '**15 to 20 mg/kg**, maximum 1 g. 2016: at **100 mg per minute**. 2023: over **20 minutes**', '**Respiratory depression**, more so after a benzodiazepine (2023)'],
+        ['**Phenytoin** i.v.', '**15 to 20 mg/kg**, maximum 1 g. 2016: over **60 minutes**. 2023: over **20 minutes**', '**Second i.v. line**, separate from diazepam. Severe tissue damage if it leaks. Arrhythmia and hypotension']
       ] } },
+      '**How fast? The two editions differ**',
+      { table: { head: ['Medicine i.v.', '2016 guide', '2023 guideline'], rows: [
+        ['Valproic acid', '30 minutes', '**Within 10 minutes**'],
+        ['Phenytoin', '60 minutes', '**20 minutes**'],
+        ['Phenobarbital', '100 mg per minute (1 g in 10 minutes)', '**20 minutes**'],
+        ['Levetiracetam', 'Not listed', '**Within 10 minutes**'],
+        ['Fosphenytoin', 'Not listed', '**Within 10 minutes**']
+      ] } },
+      { title: 'Infusion times: 2016 and 2023', note: 'The 2023 times stand on **pages 76 and 78** (EPI1 and EPI2), as part of the evidence, and the guideline gives **no doses** with them. The doses above are from **2016** (page 56). For valproic acid and phenytoin, 2023 is **faster**. For a full dose of phenobarbital in an adult, 2023 is **slower**. Never give phenytoin in less than 20 minutes: it can cause **arrhythmia and hypotension**. Watch breathing with phenobarbital. Follow your hospital\'s protocol.' },
+      { title: '2023: do not delay, do not underdose', note: 'Both have been **seen in practice** in status epilepticus. Give the **full recommended dose**, of the benzodiazepine too, and start the second-line medicine **on time**: about **30 to 40%** of people do not respond to a benzodiazepine. There is not enough evidence to recommend **lacosamide** or a **diazepam infusion**.' },
       { ul: [
         '**Not stopped?** Use another of the three, or a further **10 mg/kg phenytoin** over 30 minutes. Monitor for **respiratory depression, hypotension and arrhythmia**.',
         '**Look for the cause and treat it:** brain infection, alcohol withdrawal or drug ingestion, trauma, sodium disturbance or hypoglycaemia, stroke, tumour, known epilepsy.',
@@ -86,7 +103,8 @@ MG.add('epi', 'guide', {
     ], check: [
       { q: 'Give the two definitions of status epilepticus in the guide.', a: 'Convulsions that continue after 2 doses of emergency medicine, or no recovery in between convulsions.' },
       { q: 'What must you make sure of before giving i.v. phenytoin?', a: 'A good i.v. line, separate from the one used for diazepam, because phenytoin damages tissue if it leaks.' },
-      { q: 'Which two i.v. medicines did the 2023 guideline add for status epilepticus?', a: 'Levetiracetam and fosphenytoin.' }
+      { q: 'Which two i.v. medicines did the 2023 guideline add for status epilepticus?', a: 'Levetiracetam and fosphenytoin.' },
+      { q: 'How fast does each edition give i.v. phenytoin in status epilepticus?', a: '2016: over 60 minutes. 2023: over 20 minutes.' }
     ] },
 
     { id: 'convulsive', title: 'Assessment step 1: convulsive seizures?', body: [
@@ -238,7 +256,7 @@ MG.add('epi', 'guide', {
         ['**Older adults**', 'Lower doses of phenytoin and valproate.']
       ] } },
       { title: 'Updated 2023: childbearing potential', note: 'EPI4.1 (strong): **lamotrigine or levetiracetam**, one medicine at the **minimum effective dose**. Major birth defects were **not** significantly raised with either. Risk was **highest with valproic acid**, and also higher with phenobarbital, phenytoin, carbamazepine and topiramate.' },
-      { title: 'Already taking valproic acid?', note: 'She needs **effective contraception without interruption**, information on the risks, and regular **specialist review**. Every effort should be made to **switch before conception**. She should seek advice as soon as she plans a pregnancy, and **urgently** if she becomes pregnant.' },
+      { title: 'Already taking valproic acid?', note: 'She needs **effective contraception without interruption**, information on the risks, and regular **specialist review**. Every effort should be made to **switch before conception**. If that is not possible, she needs **further counselling** on the risk to the unborn child, so that her decision is informed. She should seek advice as soon as she plans a pregnancy, and **urgently** if she becomes pregnant.' },
       { title: 'Updated 2023: breastfeeding', note: 'EPI4.2 (strong): **standard breastfeeding recommendations** stay appropriate for women taking phenobarbital, phenytoin, valproic acid, carbamazepine, lamotrigine, levetiracetam, topiramate or lacosamide.' }
     ], check: [
       { q: 'What is given to the newborn of a mother on antiepileptic medicine, and why?', a: 'Vitamin K 1 mg i.m. at delivery, to prevent haemorrhagic disease.' },
@@ -285,6 +303,7 @@ MG.add('epi', 'guide', {
         ['Focal onset seizures', 'Same four; seizure type not separated', '**Lamotrigine or levetiracetam**; carbamazepine if neither is available; lacosamide second line (EPI3.2: strong, high)'],
         ['Valproic acid', 'Avoid in women of childbearing age', '**Not in women and girls of childbearing potential** (EPI4.1: strong, very low). Lamotrigine or levetiracetam instead'],
         ['Status epilepticus', 'Valproic acid, phenobarbital or phenytoin', 'Adds **levetiracetam** and **fosphenytoin** (EPI1: conditional, low. EPI2: conditional, moderate)'],
+        ['Status epilepticus: infusion time', 'Valproic acid 30 minutes, phenytoin 60, phenobarbital 100 mg per minute', 'Valproic acid **within 10 minutes**; phenytoin and phenobarbital **20**'],
         ['Breastfeeding', 'Carbamazepine preferred', 'Standard breastfeeding advice for **all eight** medicines reviewed (EPI4.2: strong, very low)'],
         ['SUDEP', 'Not covered', '**Nocturnal supervision** considered (EPI5: new, conditional, very low)']
       ] } },
@@ -333,6 +352,7 @@ MG.add('epi', 'highyield', [
     'Line, adult: **diazepam 10 mg i.v.** or **lorazepam 4 mg i.v.**',
     'Child: diazepam **1 mg per year of age**; midazolam **0.2 mg/kg**; lorazepam **0.1 mg/kg**.',
     'Child, rectal diazepam: WHO\'s Pocket Book and MSF give more, **0.5 mg/kg** (MSF maximum **10 mg**).',
+    'Child, i.v. diazepam: Pocket Book **0.25 mg/kg** (as the second dose), MSF **0.2 to 0.3 mg/kg** (maximum **10 mg**).',
     'Adult i.v. glucose: WHO prints **5 ml of 50%**; MSF **1 ml/kg** and the American Epilepsy Society **50 ml** of 50% for low blood sugar.',
     'Second dose if not stopped at **10 minutes**. Never more than **2 doses**.'
   ] },
@@ -345,7 +365,9 @@ MG.add('epi', 'highyield', [
     'Still convulsing after **2 doses**, or **no recovery** between convulsions.',
     'Valproic acid **20 mg/kg**, phenobarbital **15 to 20 mg/kg**, phenytoin **15 to 20 mg/kg**, each to a maximum of **1 g**.',
     'Phenytoin: **separate i.v. line**; damages tissue if it leaks.',
-    '2023 adds **levetiracetam** and **fosphenytoin**.'
+    '2023 adds **levetiracetam** and **fosphenytoin**.',
+    'Infusion, 2016: valproic acid **30 minutes**, phenytoin **60**, phenobarbital **100 mg per minute**.',
+    'Infusion, 2023: valproic acid, levetiracetam and fosphenytoin **within 10 minutes**; phenytoin and phenobarbital over **20**.'
   ] },
   { h: 'Is it epilepsy?', items: [
     'Convulsive seizure: longer than **1 to 2 minutes**, plus **at least 2** features.',
@@ -384,12 +406,12 @@ MG.add('epi', 'helper', {
     e2: { short: 'Possible eclampsia', q: 'Is she in the second half of pregnancy, or up to 1 week after delivery, with no past epilepsy?', opts: [['Yes', 'eEcl'], ['No, or not applicable', 'e3']] },
     eEcl: { title: 'Suspect eclampsia', tone: 'warn', items: ['**Magnesium sulphate 10 g i.m.**', 'Diastolic above **110 mmHg**: **hydralazine 5 mg i.v. slowly** (3 to 4 minutes), every 30 minutes until 90 or below, maximum **20 mg** in total.', '**Refer urgently to hospital.**'] },
     e3: { short: 'I.v. line in place', q: 'Is there an i.v. line?', opts: [['Yes', 'eIv'], ['No', 'eNoIv']] },
-    eIv: { title: 'First dose, i.v.', tone: 'warn', items: ['**Diazepam**: adult **10 mg**, child **1 mg per year of age**.', 'Or **lorazepam**: adult **4 mg**, child **0.1 mg/kg**.', 'Normal saline slowly, and **i.v. glucose**. Child: 2 to 5 ml/kg of 10%.', 'Adult glucose, **the guides differ**: WHO prints **5 ml of 50%**, probably too small. For low blood sugar, MSF gives **1 ml/kg of 50%** and the American Epilepsy Society **50 ml of 50%**, after thiamine 100 mg i.v. (not WHO text). Follow your hospital\'s protocol.'], links: [['Emergency section', '#/m/epi/guide/emergency']], next: [['Next: check at 10 minutes', 'e4']] },
+    eIv: { title: 'First dose, i.v.', tone: 'warn', items: ['**Diazepam**, adult: **10 mg**.', '**Diazepam**, child, **the guides differ**: mhGAP prints **1 mg per year of age**. MSF gives **0.2 to 0.3 mg/kg**, maximum **10 mg**, slowly over 3 to 5 minutes. WHO\'s Pocket Book for children gives **0.25 mg/kg** i.v. as the **second dose** (neither is mhGAP text). Have a **bag and mask** ready. Follow your hospital\'s protocol.', 'Or **lorazepam**: adult **4 mg**, child **0.1 mg/kg**.', 'Normal saline slowly, and **i.v. glucose**. Child: 2 to 5 ml/kg of 10%.', 'Adult glucose, **the guides differ**: WHO prints **5 ml of 50%**, probably too small. For low blood sugar, MSF gives **1 ml/kg of 50%** and the American Epilepsy Society **50 ml of 50%**, after thiamine 100 mg i.v. (not WHO text). Follow your hospital\'s protocol.'], links: [['Emergency section', '#/m/epi/guide/emergency']], next: [['Next: check at 10 minutes', 'e4']] },
     eNoIv: { title: 'First dose, without a line', tone: 'warn', items: ['**Diazepam rectally**, adult: **10 mg**.', '**Diazepam rectally**, child, **the guides differ**: mhGAP prints **1 mg per year of age**. WHO\'s Pocket Book for children and MSF give **0.5 mg/kg**, which is 0.1 ml/kg of the 10 mg in 2 ml ampoule (maximum **10 mg**, from MSF; not mhGAP text). Have a **bag and mask** ready. Follow your hospital\'s protocol.', 'Or **midazolam, buccal or intranasal**: adult **5 to 10 mg**, child **0.2 mg/kg**.'], next: [['Next: check at 10 minutes', 'e4']] },
     e4: { short: 'Stopped within 10 minutes', q: 'Did the convulsion stop within 10 minutes of the first dose?', opts: [['Yes', 'eStop'], ['No', 'e5']] },
     e5: { short: 'Stopped after second dose', q: 'Give the second dose. Has the convulsion stopped?', hint: 'Do not give more than 2 doses of emergency medicine.', opts: [['Yes', 'eStop'], ['No', 'eRef']] },
     eRef: { title: 'Refer urgently to a health facility', tone: 'warn', items: ['**No third dose** of emergency medicine.', 'Continuing after 2 doses, or no recovery between convulsions: **status epilepticus is likely**.'], next: [['At the facility: status epilepticus', 'eSe'], ['Stopped on arrival', 'eCause']] },
-    eSe: { title: 'Status epilepticus: one i.v. medicine', tone: 'warn', items: ['ABCs, **oxygen**, watch for the need to intubate.', '**Valproic acid** 20 mg/kg, maximum 1 g, over 30 minutes.', '**Phenobarbital** 15 to 20 mg/kg, maximum 1 g, at 100 mg per minute.', '**Phenytoin** 15 to 20 mg/kg, maximum 1 g, over 60 minutes, on a **separate line**.', 'Not stopped: another of these, or a further 10 mg/kg phenytoin over 30 minutes.'], note: 'I.v. levetiracetam and fosphenytoin are also options (EPI1, EPI2). For women with epilepsy in status, fosphenytoin or levetiracetam may be a better choice. No valproic acid in liver disease.', links: [['Status section', '#/m/epi/guide/status'], ['EPI1', '#/recs/EPI1'], ['EPI2', '#/recs/EPI2']], next: [['Look for the cause', 'eCause']] },
+    eSe: { title: 'Status epilepticus: one i.v. medicine', tone: 'warn', items: ['ABCs, **oxygen**, watch for the need to intubate.', '**Infusion times: the two editions differ.** Both are shown; the doses are from 2016.', '**Valproic acid** 20 mg/kg, maximum 1 g. 2016: over 30 minutes. 2023: **within 10 minutes**.', '**Phenobarbital** 15 to 20 mg/kg, maximum 1 g. 2016: at 100 mg per minute. 2023: over **20 minutes**.', '**Phenytoin** 15 to 20 mg/kg, maximum 1 g, on a **separate line**. 2016: over 60 minutes. 2023: over **20 minutes**, never faster.', 'Not stopped: another of these, or a further 10 mg/kg phenytoin over 30 minutes.'], note: 'I.v. levetiracetam and fosphenytoin are also options (EPI1, EPI2), each within 10 minutes; the guideline gives no doses. Secondary or tertiary care is needed. For women with epilepsy in status, fosphenytoin or levetiracetam may be a better choice. No valproic acid in liver disease.', links: [['Status section', '#/m/epi/guide/status'], ['EPI1', '#/recs/EPI1'], ['EPI2', '#/recs/EPI2']], next: [['Look for the cause', 'eCause']] },
     eCause: { short: 'Convulsions stopped', q: 'Look for and treat the cause. Have the convulsions stopped?', list: ['Brain infection: fever, stiff neck, headache, confusion', 'Alcohol withdrawal or drug ingestion', 'Trauma', 'Sodium disturbance or hypoglycaemia', 'Stroke or tumour: focal deficit', 'Known epilepsy'], opts: [['Yes', 'eStop'], ['No', 'eSpec']] },
     eSpec: { title: 'Refer to a specialist', tone: 'warn', items: ['The person needs further diagnostic evaluation.', 'Keep monitoring breathing, blood pressure and heart rhythm.'] },
     eStop: { title: 'Convulsion stopped: assess', tone: 'go', items: ['Keep the person on the side until awake.', 'Go to the assessment.'], next: [['Start the assessment', 'a1']] },
@@ -475,13 +497,13 @@ MG.add('epi', 'cards', {
     { id: 'd11', tag: 'Concurrent', q: 'Which MNS conditions are more common in people with epilepsy?', a: 'Depression and substance use disorders. Children and adolescents may have mental and behavioural disorders.' }
   ],
   pharm: [
-    { id: 'p01', tag: 'Emergency', q: 'Diazepam for a convulsion: adult and child dose?', a: 'mhGAP: adult 10 mg, rectally or i.v. Child 1 mg per year of age. For the rectal route in a child, WHO\'s Pocket Book and MSF give 0.5 mg/kg.' },
+    { id: 'p01', tag: 'Emergency', q: 'Diazepam for a convulsion: adult and child dose?', a: 'mhGAP: adult 10 mg, rectally or i.v. Child 1 mg per year of age. For a child, WHO\'s Pocket Book and MSF go by weight: 0.5 mg/kg rectally, and 0.25 (Pocket Book) or 0.2 to 0.3 mg/kg (MSF) i.v.' },
     { id: 'p02', tag: 'Emergency', q: 'Midazolam for a convulsion: route and dose?', a: 'Buccal or intranasal. Adult 5 to 10 mg, child 0.2 mg/kg.' },
     { id: 'p03', tag: 'Emergency', q: 'Lorazepam for a convulsion: dose?', a: 'I.v. Adult 4 mg, child 0.1 mg/kg.' },
     { id: 'p04', tag: 'Eclampsia', q: 'Which medicines and doses does the guide give for eclampsia?', a: 'Magnesium sulphate 10 g i.m. If diastolic is above 110 mmHg, hydralazine 5 mg i.v. slowly, every 30 minutes until 90 or below, maximum 20 mg.' },
-    { id: 'p05', tag: 'Status', q: 'I.v. valproic acid in status epilepticus: dose?', a: '20 mg/kg once, maximum 1 g, over 30 minutes.' },
-    { id: 'p06', tag: 'Status', q: 'I.v. phenytoin in status epilepticus: dose and precaution?', a: '15 to 20 mg/kg, maximum 1 g, over 60 minutes, on a good i.v. line separate from diazepam.' },
-    { id: 'p07', tag: 'Status', q: 'Phenobarbital in status epilepticus: dose and main risk?', a: '15 to 20 mg/kg i.v., maximum 1 g, or i.m. at the same dose if there is no i.v. access. Respiratory depression, especially after benzodiazepines.' },
+    { id: 'p05', tag: 'Status', q: 'I.v. valproic acid in status epilepticus: dose?', a: '20 mg/kg once, maximum 1 g. 2016: over 30 minutes. 2023: within 10 minutes.' },
+    { id: 'p06', tag: 'Status', q: 'I.v. phenytoin in status epilepticus: dose and precaution?', a: '15 to 20 mg/kg, maximum 1 g, over 60 minutes (2016) or 20 minutes (2023), on a good i.v. line separate from diazepam.' },
+    { id: 'p07', tag: 'Status', q: 'Phenobarbital in status epilepticus: dose and main risk?', a: '15 to 20 mg/kg i.v., maximum 1 g, at 100 mg per minute (2016) or over 20 minutes (2023), or i.m. at the same dose if there is no i.v. access. Respiratory depression, especially after benzodiazepines.' },
     { id: 'p08', tag: 'Carbamazepine', q: 'Carbamazepine for epilepsy: adult dose?', a: 'Start 100 to 200 mg daily in 2 to 3 doses, up by 200 mg a week, maximum 1400 mg daily.' },
     { id: 'p09', tag: 'Carbamazepine', q: 'Carbamazepine: serious side-effects?', a: 'Liver toxicity, cardiac conduction delay and low sodium.' },
     { id: 'p10', tag: 'Phenobarbital', q: 'Phenobarbital: adult dose and contraindication?', a: 'Start 60 mg daily in 1 to 2 doses. If seizures go on, 120 mg after 2 weeks, then 180 mg (the maximum) after 2 more months. Contraindicated in acute intermittent porphyria.', why: 'These are the steps in WHO\'s 2010 edition. The 2016 guide prints increases of 2.5 to 5 mg a week, probably a misprint.' },
@@ -493,6 +515,8 @@ MG.add('epi', 'cards', {
     { id: 'p20', tag: 'Children', q: 'Phenytoin by mouth in a child: how do the 2016 and 2010 WHO guides raise the dose?', a: '2016: by 5 mg/kg a day every 3 to 4 weeks. 2010: by 25 to 30 mg at a time, with a maintenance dose of 3 to 8 mg/kg a day. Maximum in both: 300 mg a day.', why: 'Small increases of phenytoin can raise the blood level a lot. One 2016 step can pass the 2010 range.' },
     { id: 'p21', tag: 'Emergency', q: 'I.v. glucose for an adult who is convulsing: what do WHO, MSF and the American Epilepsy Society give?', a: 'WHO mhGAP: 5 ml of 50%. MSF: 1 ml/kg of 50%, over 3 to 5 minutes. American Epilepsy Society: 50 ml of 50%, after thiamine 100 mg i.v.', why: 'WHO\'s volume holds only 2.5 g of glucose and is probably too small. The other two are for low blood sugar. Follow your hospital\'s protocol.' },
     { id: 'p22', tag: 'Emergency', q: 'Rectal diazepam for a convulsing child: what do mhGAP, WHO\'s Pocket Book and MSF give?', a: 'mhGAP: 1 mg per year of age. Pocket Book: 0.5 mg/kg. MSF: 0.5 mg/kg, maximum 10 mg. No more than 2 doses in any of them.', why: 'The gap is widest in the youngest children. Have a bag and mask ready, and follow your hospital\'s protocol.' },
+    { id: 'p23', tag: 'Emergency', q: 'I.v. diazepam for a convulsing child: what do mhGAP, WHO\'s Pocket Book and MSF give?', a: 'mhGAP: 1 mg per year of age. Pocket Book: 0.25 mg/kg, as the second dose. MSF: 0.2 to 0.3 mg/kg, maximum 10 mg, slowly over 3 to 5 minutes.', why: 'About half the rectal dose per kg. mhGAP gives less in infants and toddlers. Have a bag and mask ready, and follow your hospital\'s protocol.' },
+    { id: 'p24', tag: 'Status', q: 'Status epilepticus: which i.v. medicines go in within 10 minutes and which over 20, in the 2023 guideline?', a: 'Within 10 minutes: fosphenytoin, levetiracetam and valproic acid. Over 20 minutes: phenytoin and phenobarbital.', why: 'The 2016 guide gives valproic acid over 30 minutes, phenytoin over 60, and phenobarbital at 100 mg per minute.' },
     { id: 'p15', tag: 'Children', q: 'Child starting doses by mouth: carbamazepine, phenobarbital, phenytoin, valproate?', a: 'Carbamazepine 5 mg/kg; phenobarbital 2 to 3 mg/kg; phenytoin 3 to 4 mg/kg; valproate 15 to 20 mg/kg. All daily, in divided doses.' },
     { id: 'p16', tag: 'Pregnancy', q: 'Which supplement goes to all women of childbearing age with epilepsy, and what does the newborn get?', a: 'Folate 5 mg a day for the woman. Vitamin K 1 mg i.m. for the newborn.' },
     { id: 'p17', tag: 'HIV', q: 'Which antiepileptics are avoided in people living with HIV, and why?', a: 'Phenytoin and carbamazepine, when possible, because of interactions with antiretrovirals.' },

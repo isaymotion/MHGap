@@ -140,7 +140,8 @@ MG.add('psy', 'guide', {
       ] },
       '**Advice for carers**',
       { dodont: { 'do': ['Stay neutral and supportive, even when behaviour is unusual.', 'Give the person freedom of movement while keeping everyone safe.', 'Support living with family or in the community.'], dont: ['Do not try to convince the person that the beliefs or experiences are false.', 'Do not express constant or severe criticism or hostility.', 'Avoid restraint and long-term hospitalization.'] } },
-      { title: '2023: psychological treatment', note: '**Psychosis, maintenance phase:** family interventions, family psychoeducation, psychoeducation and CBT **should be offered**, alone or combined (PSY11, strong). Family psychoeducation is simple and should be offered in **all settings**. **Psychosis, acute phase:** CBT should be considered where there is enough specialist support (PSY10). **Bipolar disorder in remission:** CBT, psychoeducation (also family or online) and medicine adherence therapy, as an addition to medicine (PSY12).' },
+      { title: '2023: psychological treatment', note: '**Psychosis, maintenance phase:** family interventions, family psychoeducation, psychoeducation and CBT **should be offered**, alone or combined (PSY11, strong). Family psychoeducation is simple and should be offered in **all settings**. **Psychosis, acute phase:** CBT should be considered where there is enough specialist support (PSY10). **Bipolar disorder in remission:** **individual** psychological interventions, namely CBT, psychoeducation (also family or online) and medicine adherence therapy, as an addition to medicine (PSY12). Individual formats prevented relapse; **group** formats showed no significant effect.' },
+      { title: '2023: who may give it', note: 'A **non-specialist** can give psychological treatment in psychosis only with **supervision by a mental health specialist**. Arrange it **before you start** (PSY10, PSY11). CBT needs specific training.' },
       { title: '2023: carers', note: 'Carers of people with psychosis or bipolar disorder should be considered for psychoeducation using problem-solving and cognitive-behavioural approaches, self-help interventions and **mutual support groups** (OVE1, conditional).' }
     ], check: [
       { q: 'A mother asks how to argue her son out of his delusion. What do you say?', a: 'Do not try to convince him that the belief is false. Stay neutral and supportive, and avoid criticism or hostility.' },
@@ -217,6 +218,7 @@ MG.add('psy', 'guide', {
         'Lithium needs about **6 months** before its full maintenance effect can be judged.',
         'Carbamazepine induces **its own metabolism**, so the dose may need adjusting after **2 weeks**.'
       ] },
+      { title: '2023: blood monitoring', note: '**Lithium, valproic acid and carbamazepine** all need **regular blood monitoring** (PSY8). Plan for the cost. Where this cannot be done, avoid lithium and consider another option.' },
       { title: '2023 safety notes', note: 'Carbamazepine carries a rare risk of **Stevens-Johnson syndrome** and toxic epidermal necrolysis. Valproic acid raises the risk of **neural tube defects** and cleft palate. Lithium has a very **narrow therapeutic window**.' }
     ], check: [
       { q: 'What are the lithium targets for acute mania and for maintenance?', a: '0.8 to 1.0 mEq/litre for acute mania, and 0.6 to 0.8 mEq/litre for maintenance.' },
@@ -232,7 +234,7 @@ MG.add('psy', 'guide', {
         ['**Adolescents**', '**Specialist supervision** for any medicine. 2016: risperidone, or haloperidol or chlorpromazine if risperidone is not feasible. See the 2023 note.'],
         ['**Older adults**', '**Lower doses**, and expect more interactions. Antipsychotics raise the risk of **cerebrovascular events and death** in dementia-related psychosis.']
       ] } },
-      { title: 'Updated 2023: adolescents', note: '**Psychosis (PSY5.1):** aripiprazole, olanzapine, paliperidone, quetiapine or risperidone. Haloperidol was not better than placebo in this age group. **Treatment-resistant (PSY5.2):** clozapine. **Mania (PSY6):** aripiprazole, olanzapine, quetiapine, risperidone, or lithium. All are conditional and **under specialist supervision**. Adolescents are more susceptible to side-effects. There is not enough evidence to recommend medicine for **bipolar depression** in adolescents.' }
+      { title: 'Updated 2023: adolescents', note: '**Psychosis (PSY5.1):** aripiprazole, olanzapine, paliperidone, quetiapine or risperidone. Haloperidol was not better than placebo in this age group. **Treatment-resistant (PSY5.2):** clozapine. **Mania (PSY6):** aripiprazole, olanzapine, quetiapine, risperidone, or lithium. All are conditional and **under specialist supervision**. Adolescents are **more susceptible to side-effects**, and only a few antipsychotics are **licensed** at this age, so check the local approval. The adolescent should know the benefits and side-effects and share the choice, with the carer\'s view. There is not enough evidence to recommend medicine for **bipolar depression** in adolescents.' }
     ], check: [
       { q: 'A pregnant woman develops mania while taking lithium. What does the guide suggest?', a: 'Consider a switch to low-dose haloperidol, with caution and with a specialist if there is one.' },
       { q: 'Which 2016 option for adolescents with psychosis is not in the 2023 list, apart from chlorpromazine?', a: 'Haloperidol. It was not better than placebo in adolescents.' }
@@ -297,6 +299,7 @@ MG.add('psy', 'guide', {
         ['Adolescents', 'Risperidone, then haloperidol or chlorpromazine', 'Five named for psychosis; four plus lithium for mania (PSY5.1, PSY6)'],
         ['Psychological treatment', 'Psychoeducation and skills training', 'Family interventions and CBT **should be offered** in maintenance (PSY11: strong, moderate)']
       ] } },
+      { title: '2023: choosing an antipsychotic', note: 'Most people respond well in a first episode, so choose mainly by **side-effects**, together with the person. A **reliable supply** should guide the choice, because interruptions break treatment (PSY2).' },
       { tip: 'Maintenance treatment for bipolar disorder in primary care should only be offered where a **mental health specialist can supervise**.' }
     ], check: [
       { q: 'Which PSY recommendations are strong?', a: 'PSY1.1 (oral antipsychotics), PSY2 (maintenance after a first episode), PSY7.1 (medicines for mania), PSY7.2 and PSY8.2 (no valproic acid in childbearing potential) and PSY11 (psychosocial interventions in maintenance).' }
@@ -479,7 +482,8 @@ MG.add('psy', 'cards', {
     { id: 'r10', tag: 'PSY8.1', q: 'Which medicines should be considered for bipolar maintenance?', a: 'Carbamazepine, lithium, valproic acid, aripiprazole, olanzapine or quetiapine. Chlorpromazine or haloperidol may be considered if the newer antipsychotics are not feasible.', why: 'Conditional, low certainty.' },
     { id: 'r11', tag: 'PSY9', q: 'Which medicines does PSY9 name for bipolar depression, and what is the condition?', a: 'Fluoxetine, olanzapine, quetiapine, valproic acid or venlafaxine. Fluoxetine and venlafaxine only together with a mood stabilizer.', why: 'Conditional, very low certainty.' },
     { id: 'r12', tag: 'PSY10 and PSY11', q: 'How do psychological recommendations differ between acute and maintenance psychosis?', a: 'Acute: CBT should be considered where specialist support is sufficient (conditional). Maintenance: family interventions, family psychoeducation, psychoeducation and CBT should be offered (strong).' },
-    { id: 'r13', tag: 'PSY12', q: 'Which psychological interventions does PSY12 name for bipolar disorder in remission?', a: 'CBT, family psychoeducation, medicine adherence therapy, online psychoeducation and psychoeducation, alongside medicine.', why: 'Conditional, low certainty.' }
+    { id: 'r13', tag: 'PSY12', q: 'Which psychological interventions does PSY12 name for bipolar disorder in remission?', a: 'Individual interventions: CBT, family psychoeducation, medicine adherence therapy, online psychoeducation and psychoeducation, alongside medicine.', why: 'Conditional, low certainty. Group formats showed no significant effect.' },
+    { id: 'r14', tag: 'PSY10 and PSY11', q: 'What must be in place before a non-specialist gives psychological treatment to a person with psychosis?', a: 'Supervision by a mental health specialist, planned before starting.' }
   ],
   dx: [
     { id: 'd01', tag: 'Medical causes', q: 'Which acute physical conditions can look like psychosis?', a: 'Those that cause delirium: infection, cerebral malaria, dehydration, and metabolic problems such as hypoglycaemia or hyponatraemia.' },

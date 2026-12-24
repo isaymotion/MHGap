@@ -1,6 +1,6 @@
 # MH Gap Study
 
-Version 1.8.1 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
+Version 1.9.0 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
 
 - **mhGAP guideline, third edition (2023)**: the recommendations, with their strength and certainty of evidence.
 - **mhGAP Intervention Guide, version 2.0 (2016)**: the clinical modules (Master Chart, assessment, management, follow-up).
@@ -43,6 +43,8 @@ Across the app:
 - **Daily review** (`#/review`): due cards from all chapters, then new cards up to a daily limit.
 - **Glossary** (`#/glossary`): the guideline's glossary and abbreviations; dotted terms in study guides open their definition.
 - Search, back and forward, text size, light and dark theme, colour themes, backup with undo, offline copy, What's new.
+
+New in 1.9.0: both status epilepticus infusion times (2016 and 2023), i.v. diazepam in children from three guides, the 2023 safety advice that was missing, a page on research gaps, and 24 more glossary terms.
 
 New in 1.8.1: rectal diazepam in children, with the mhGAP, WHO Pocket Book and MSF doses side by side.
 
