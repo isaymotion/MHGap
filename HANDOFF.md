@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after version 1.7.0 (pass 8, the last planned pass).
+Updated 24 December 2026, after version 1.7.1 (three epilepsy doses decided; pass 8 was the last planned pass).
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.7.0 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.7.1 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -134,12 +134,13 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 7b | 1.6.1: hotlines, both diazepam doses for stimulants | **Done, v1.6.1** |
 | 7c | 1.6.2: phenobarbital child maximum corrected | **Done, v1.6.2** |
 | 8 | Board-style exam, mistakes, bookmarks, medicines, psychosocial library, here or refer, first-line helper, what changed, nurse handouts, hotline recheck, whole-app review | **Done, v1.7.0** |
+| 8b | 1.7.1: adult i.v. glucose, adult phenobarbital steps, child phenytoin steps; dose references on Sources | **Done, v1.7.1** |
 
 Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters and all planned screens are ready.
 
 ## 7. Next steps
 
-1. **Dr. Navarro to decide three doses** (section 7b). Nothing was changed.
+1. **Dr. Navarro to decide one new point:** the adult phenytoin step. The app shows 2016's 50 mg every 3 to 4 weeks (p. 66); WHO 2010 (p. 38) says steps of 25 to 30 mg and names no age group. The adult figure was left as it is; the note in `ch-epi.js` says so.
 2. She reviews the ten nurse handouts before giving them out, above all the lines marked †.
 3. By hand, on a real iPhone: top bar, Print from the installed app, backup export and import, Offline copy.
 4. Optional: more cases, Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
@@ -151,10 +152,10 @@ Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-interve
 
 | 2016 prints | 2010 prints | Status |
 |---|---|---|
-| I.v. glucose, adult: 5 ml of 50% (p. 57) | The same (p. 32) | **Open.** Not settled by 2010. MSF: 1 ml/kg of 50%; other guides: 50 ml of 50% |
+| I.v. glucose, adult: 5 ml of 50% (p. 57) | The same (p. 32) | **Decided 24 Dec 2026: show all, with sources.** WHO 5 ml; MSF Essential drugs 1 ml/kg over 3 to 5 min; American Epilepsy Society 2016 50 ml after thiamine 100 mg i.v., if glucose is below 60 mg/dl. Done in 1.7.1 |
 | Phenobarbital i.v. "over 100 mg/min" (p. 56) | "rate of 100 mg / minute" (p. 33) | Settled: a rate, as shown |
-| Phenobarbital adult: up 2.5 to 5 mg a week (p. 66) | 60 mg for 2 weeks, 120 mg for 2 months, then 180 mg (p. 38) | **Open.** Likely misprint |
-| Phenytoin child: up 5 mg/kg every 3 to 4 weeks (p. 66) | Steps of 25 to 30 mg; maintenance 3 to 8 mg/kg, maximum 300 mg (p. 38) | **Open.** Likely too big: one step passes the 2010 range |
+| Phenobarbital adult: up 2.5 to 5 mg a week (p. 66) | 60 mg for 2 weeks, 120 mg for 2 months, then 180 mg (p. 38) | **Decided 24 Dec 2026: use the 2010 steps**, with a note on what 2016 prints. Done in 1.7.1 |
+| Phenytoin child: up 5 mg/kg every 3 to 4 weeks (p. 66) | Steps of 25 to 30 mg; maintenance 3 to 8 mg/kg, maximum 300 mg (p. 38) | **Decided 24 Dec 2026: show both**, with a worked example. The 2010 line names no age group. Done in 1.7.1 |
 | Lofexidine 0.1 to 0.15 mg three times a day (p. 121) or 0.4 to 0.6 mg twice a day (p. 127) | 0.1 to 0.15 mg three times a day, for both drugs (p. 72) | App keeps the table. WHO's opioid guideline (2009) gives 0.4 to 0.6 mg twice a day, maximum 2.4 mg |
 | Diazepam for stimulants: two doses | "Titrated", no figure (p. 66) | Decided: both listed |
 | Withdrawal delirium: when to add an antipsychotic | Diazepam first; antipsychotic if psychosis persists (pp. 58, 64) | Supports the app |
@@ -178,8 +179,9 @@ Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-interve
 - Differences found in pass 3 and marked "Updated 2023": valproic acid barred for all women and girls of childbearing potential (2016: only pregnancy and breastfeeding); first-episode psychosis 12 months (2016) versus minimum 7 to 12 months (PSY2); bipolar maintenance 2 years (2016) versus at least 6 months (PSY3); antipsychotics are an equal option in mania (PSY7.1); adolescents: haloperidol and chlorpromazine no longer listed (PSY5.1).
 - Differences found in pass 4 and marked "Updated 2023": lamotrigine and levetiracetam first line (2016 had only carbamazepine, phenobarbital, phenytoin, valproate); levetiracetam and fosphenytoin added for status epilepticus; standard breastfeeding advice for all eight ASMs (2016 preferred carbamazepine); SUDEP nocturnal supervision (EPI5) is new; carers, exercise dose and cognitive interventions in dementia. The 2023 guideline has no ASM doses and no new dementia medicines.
 - Valproic acid in EPI1 and EPI2 (status epilepticus): the guideline says the childbearing-potential rule was not applied there, because use is short term. The app says so.
-- **Doses in the 2016 EPI pages that look like misprints. For Dr. Navarro to confirm:** i.v. glucose for an adult "5 ml of 50%" (small; the app shows it as printed with a check note); phenobarbital i.v. "over 100 mg/min" (shown as a rate); adult phenobarbital steps of 2.5 to 5 mg a week and phenytoin child steps of 5 mg/kg (shown as printed, no note).
+- **Doses in the 2016 EPI pages that look like misprints. Settled in 1.7.1:** i.v. glucose for an adult "5 ml of 50%" ; phenobarbital i.v. "over 100 mg/min" (shown as a rate); adult phenobarbital steps of 2.5 to 5 mg a week; phenytoin child steps of 5 mg/kg. All decided 24 Dec 2026, see section 7b.
 - **Phenobarbital child maximum, settled 24 Dec 2026 (1.6.2): 6 mg/kg a day.** The 2016 guide prints "6 mg daily" (page 66). WHO mhGAP-IG 1.0 (2010), page 38, says a maximum of 6 mg/kg/day (maintenance 2 to 6). Dr. Navarro's OpenEvidence check agrees, and notes that AES 2024 allows 8 mg/kg/day at 1 to 5 years. MSF gives 2 to 6 mg/kg, and 180 mg a day from age 12. The app adds a caution not to pass the adult 180 mg without a specialist and serum levels; that caution is not WHO text. Version 1.0 is a useful check for the other odd 2016 doses.
+- **Where the 1.7.1 doses stand** (keep them together if you edit one): `ch-epi.js` section `emergency` (glucose table and callout), section `medicines` (table and two callouts), helper node `eIv` (feeds the emergency card), high yield, cards p10, p20, p21. `data/tools.js` points at the callouts by the start of their titles ("Phenobarbital in adults", "Phenytoin in children"). Full references: `VIEWS.sources` in `js/study.js`. The AES glucose step was read from a Stony Brook copy of the AES chart, not from the article itself.
 - Emergency page 57 says hypernatraemia, page 59 says hyponatraemia. The app says "sodium disturbance" on the first.
 - The IG dementia module has no dose table. Donepezil doses appear only in Beyond mhGAP (Kaplan).
 - Differences found in pass 5 and marked "Updated 2023": antidepressants barred under 12 (2016) versus at 12 and below (CAMH4.2); fluoxetine at 13 to 17 combined with psychological treatment (CAMH4.3); no medicine for anxiety disorders (CAMH4.1); four conditions and yearly specialist review for methylphenidate (CAMH1); eleven new neurodevelopmental recommendations (CAMH3).
