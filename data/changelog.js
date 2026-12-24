@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.7.2',
+    date: '2026-12-24',
+    title: 'Phenytoin steps in adults',
+    items: [
+      { type: 'update', text: 'Phenytoin in adults: the 2016 step (50 mg) and the 2010 step (25 to 30 mg) are shown together, with a worked example.', href: '#/m/epi/guide/medicines' }
+    ]
+  },
+  {
     version: '1.7.1',
     date: '2026-12-24',
     title: 'Three epilepsy doses checked',
