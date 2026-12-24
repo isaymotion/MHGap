@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after pass 7 (version 1.6.0).
+Updated 24 December 2026, after version 1.6.1 (pass 7 plus Dr. Navarro's decisions).
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.6.0 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.6.1 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -37,6 +37,7 @@ data/grade.js     MG.add('grade','guide',...) primer
 data/ch-ecp.js  data/ch-mc.js (also window.MG_MASTER for the lookup)
 data/ch-dep.js  data/ch-psy.js  data/ch-epi.js  data/ch-cmh.js  data/ch-dem.js  data/ch-sub.js  data/ch-oth.js (OTH + 2023 ANX and STR)
 data/ch-sui.js  data/ch-imp.js  data/emergency.js (window.MG_EMERGENCY: pointers for the emergency cards)
+data/hotlines.js  (window.MG_HOTLINES: Philippine crisis numbers, not WHO text)
 ```
 
 Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: a stage key: assess, manage or follow; `epi`, `sub` and `sui` also have emergency, which opens first), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/emergency/<card id>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
@@ -71,7 +72,7 @@ MG.add('dep', 'helper', { source: '...',
     rOth: { title: 'Result', tone: 'go|warn|stop', items: ['...'], note: '2023 text', links: [['Label','#/...']], next: [['Button','a9']] } } });
 ```
 
-Emergency cards (`data/emergency.js`, screen `#/emergency`): 13 cards in 4 groups. Steps and doses are **not** typed there; each part points at a chapter's helper node (`['epi','eIv','Own title']`) or guide block (`{ sec, has }`, `{ sec, list, item }`). Edit the chapter and the card follows. Only `first` (the "Check first" box) and `see: { text }` are written in the file; one `first` line repeats a dose (stimulants, diazepam 5 to 10 mg), so change it too if ch-sub.js changes. The card shows only a node's `items` and `note`, never its `next`, `hint` or `list`, so nothing vital may live only there. Renaming a helper node or section id breaks a card; `check_content.js` catches it.
+Emergency cards (`data/emergency.js`, screen `#/emergency`): 13 cards in 4 groups. Steps and doses are **not** typed there; each part points at a chapter's helper node (`['epi','eIv','Own title']`) or guide block (`{ sec, has }`, `{ sec, list, item }`). Edit the chapter and the card follows. Only `first` (the "Check first" box) and `see: { text }` are written in the file; no `first` line repeats a dose since 1.6.1. The card shows only a node's `items` and `note`, never its `next`, `hint` or `list`, so nothing vital may live only there. Renaming a helper node or section id breaks a card; `check_content.js` catches it.
 
 `beyond` panels go in one last guide section, id `beyond`, titled "Beyond mhGAP", never mixed into WHO sections.
 
@@ -101,7 +102,7 @@ mkdir -p ../src && pdftotext -layout <guideline.pdf> ../src/mhgap.txt && pdftote
 python3 $S/make_offline_list.py . && python3 $S/check_sw.py . && python3 $S/check_design.py . --browser && rm -rf _qa
 python3 -m http.server 8765 &                     # from the app folder
 node ../devtools/tools/check_content.js .          # ids, answers, helper graph, links; expect PASS
-QA_DIR=../qa python3 ../devtools/tools/qa.py      # expect "ERRS []", jump "6 of 11", "emergency cards 13 broken 0", recs "3 of 74 entries"
+QA_DIR=../qa python3 ../devtools/tools/qa.py      # expect "ERRS []", jump "6 of 11", "emergency cards 14 broken 0" (13 plus the hotlines card), recs "3 of 74 entries"
 ```
 
 Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks through `ecp`, `mc`, `dep`, `psy`, `epi`, `cmh`, `dem`, `sub`, `sui` and `oth` (helper opened at `/assess`); for a new clinical chapter add its id and an answer path to the `(cid,path)` loop, give it a guide section with id `medicines` (or add it to the small map near the end of the loop). It also opens `imp` (no helper, no Beyond panel) and the emergency cards.
@@ -119,6 +120,7 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 5 | ch 6 Child and adolescent (CMH / CAMH) | **Done, v1.4.0** |
 | 6 | ch 8 Substance use (SUB / ALC, DRU) | **Done, v1.5.0** |
 | 7 | ch 9 Self-harm and suicide (SUI); emergency cards; ch 11 Implementation, methods, OVE | **Done, v1.6.0** |
+| 7b | 1.6.1: hotlines, both diazepam doses for stimulants | **Done, v1.6.1** |
 | 8 | Board-style exam, mistakes, medicines table, psychosocial library, primary care vs specialist, first-line helper, what changed since 2015, bookmarks, nurse handouts, final QA | Next |
 
 Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters are ready. Not built yet: everything in pass 8.
@@ -133,8 +135,9 @@ Code and layout first; most content already exists in the chapter files, so read
 4. First-line helper, and "What changed since 2015" (gather the `updates` sections and the `new` and `update` recommendations).
 5. Bookmarks (new storage key under `mgs:v1:`, included in backup).
 6. Nurse handouts, one page each, printable (approved). Tagalog links to Usap Tayo are still not approved.
-7. Final QA: whole-app check by an independent reviewer, backup export and import by hand, offline copy, top bar on a real iPhone.
-8. Release as **1.7.0** (or 2.0.0 if she wants to mark completion), cache name to match. Pass 8 may be split in two.
+7. Recheck every number in `data/hotlines.js`, and update its `checked` date.
+8. Final QA: whole-app check by an independent reviewer, backup export and import by hand, offline copy, top bar on a real iPhone.
+9. Release as **1.7.0** (or 2.0.0 if she wants to mark completion), cache name to match. Pass 8 may be split in two.
 
 ## 8. Pitfalls learned
 
@@ -152,7 +155,7 @@ Code and layout first; most content already exists in the chapter files, so read
 - Differences found in pass 3 and marked "Updated 2023": valproic acid barred for all women and girls of childbearing potential (2016: only pregnancy and breastfeeding); first-episode psychosis 12 months (2016) versus minimum 7 to 12 months (PSY2); bipolar maintenance 2 years (2016) versus at least 6 months (PSY3); antipsychotics are an equal option in mania (PSY7.1); adolescents: haloperidol and chlorpromazine no longer listed (PSY5.1).
 - Differences found in pass 4 and marked "Updated 2023": lamotrigine and levetiracetam first line (2016 had only carbamazepine, phenobarbital, phenytoin, valproate); levetiracetam and fosphenytoin added for status epilepticus; standard breastfeeding advice for all eight ASMs (2016 preferred carbamazepine); SUDEP nocturnal supervision (EPI5) is new; carers, exercise dose and cognitive interventions in dementia. The 2023 guideline has no ASM doses and no new dementia medicines.
 - Valproic acid in EPI1 and EPI2 (status epilepticus): the guideline says the childbearing-potential rule was not applied there, because use is short term. The app says so.
-- **Doses in the 2016 EPI pages that look like misprints. For Dr. Navarro to confirm:** phenobarbital child maximum "6 mg daily" (probably 6 mg/kg; the app says not to use it as a limit); i.v. glucose for an adult "5 ml of 50%" (small; the app shows it as printed with a check note); phenobarbital i.v. "over 100 mg/min" (shown as a rate); adult phenobarbital steps of 2.5 to 5 mg a week and phenytoin child steps of 5 mg/kg (shown as printed, no note).
+- **Doses in the 2016 EPI pages that look like misprints. For Dr. Navarro to confirm:** phenobarbital child maximum "6 mg daily", printed page 66 (Dr. Navarro, 24 Dec 2026: 6 mg/kg sounds better, but she is **checking it with OpenEvidence first**. Until she reports back, the app keeps its note not to use it as a limit); i.v. glucose for an adult "5 ml of 50%" (small; the app shows it as printed with a check note); phenobarbital i.v. "over 100 mg/min" (shown as a rate); adult phenobarbital steps of 2.5 to 5 mg a week and phenytoin child steps of 5 mg/kg (shown as printed, no note).
 - Emergency page 57 says hypernatraemia, page 59 says hyponatraemia. The app says "sodium disturbance" on the first.
 - The IG dementia module has no dose table. Donepezil doses appear only in Beyond mhGAP (Kaplan).
 - Differences found in pass 5 and marked "Updated 2023": antidepressants barred under 12 (2016) versus at 12 and below (CAMH4.2); fluoxetine at 13 to 17 combined with psychological treatment (CAMH4.3); no medicine for anxiety disorders (CAMH4.1); four conditions and yearly specialist review for methylphenidate (CAMH1); eleven new neurodevelopmental recommendations (CAMH3).
@@ -170,7 +173,7 @@ Code and layout first; most content already exists in the chapter files, so read
 - Differences found in pass 6 and marked "Updated 2023": baclofen after detoxification (ALC1; 2016 kept it for specialist settings); combined medicine and psychosocial treatment (ALC4, new, strong); screening and brief intervention for adults who use cannabis or stimulants, not only harmful use (DRU1); dexamphetamine, methylphenidate and modafinil not recommended (DRU2). The 2023 guideline has nothing on opioid or benzodiazepine dependence or withdrawal; 90 earlier recommendations stand. It gives no baclofen dose.
 - **Points in the 2016 SUB pages that look odd or conflict. For Dr. Navarro to confirm** (each is noted in the app):
   - Lofexidine: Protocol 4 (page 121) prints 0.1 to 0.15 mg three times a day for clonidine **or** lofexidine; the table (page 127) gives lofexidine 0.4 to 0.6 mg twice a day. The app uses the table.
-  - Diazepam in stimulant intoxication: 5 to 10 mg titrated (pages 111, 113) versus 10 to 20 mg every 2 hours (table, page 126). The app teaches 5 to 10 mg.
+  - Diazepam in stimulant intoxication: 5 to 10 mg titrated (pages 111, 113) versus 10 to 20 mg every 2 hours (table, page 126). **Decided by Dr. Navarro, 24 Dec 2026: list both.** Done in 1.6.1.
   - Withdrawal delirium: page 110 gives diazepam first and an antipsychotic only if severe and unresponsive; page 112 lists the antipsychotic without that condition. The app teaches diazepam first.
   - Protocol 2 (page 119) says maintenance treatment "after detoxification"; Protocol 4 offers it as an alternative to withdrawal. The app does not require detoxification first.
   - Thiamine 100 mg daily: 5 days (pages 110, 126) versus no end date (pages 119, 120).
@@ -178,9 +181,9 @@ Code and layout first; most content already exists in the chapter files, so read
 - Pass 7 (SUI, IMP, emergency cards): the independent check found no wrong dose, time window, flowchart branch, strength or answer. It found cautions missing from emergency cards read alone (assess risk once stable, bedside steps in eclampsia, no diazepam or morphine when sedated, biperiden for dystonia), one invented table row in IMP, and several runs of 10 or more words too close to the 2016 text; all fixed.
 - SUI has **no medicine doses** (atropine and diazepam are named without a dose; the app points to the WHO pesticide document or the hospital's protocol). Its `medicines` section is about safe prescribing and quotes cautions from DEP, CMH, EPI and SUB.
 - Marked "Updated 2023" in pass 7: safety planning-**type** interventions with follow-up or support (SUI1), stand-alone digital interventions (SUI3), no recommendation on stand-alone media campaigns (SUI2, shown also beside the 2016 advocacy advice in IMP), support for carers in psychosis and bipolar disorder (OVE1). The 2016 SUI protocols are not replaced.
-- **Diazepam for stimulant agitation, for Dr. Navarro to confirm:** the PSY agitation step gives 10 to 20 mg for substance-related agitation, stimulants included; the SUB emergency pages give 5 to 10 mg titrated. The agitation card carries a "Check first" note.
+- **Diazepam for stimulant intoxication, decided by Dr. Navarro 24 Dec 2026: list both doses.** 5 to 10 mg p.o., i.v. or rectally, titrated (IG pages 111, 113); 10 to 20 mg p.o., repeated as needed (page 45), and every 2 hours (table, page 126). Both now stand together in ch-psy.js (agitation table, check, high yield, `rAgit`) and ch-sub.js (agitated, confused, medicines, high yield, `eStim`, `eStim2`, case c09). Keep them together if you edit one.
 - The helpers' "Manage the suicide risk first" links now open `#/m/sui/helper` (Emergency stage), not the study guide.
-- Chapter 9 has no crisis hotline numbers, because neither source gives any. **Dr. Navarro to decide** whether to add Philippine numbers, and to supply or approve them.
+- **Crisis hotlines approved by Dr. Navarro, 24 Dec 2026.** One list in `data/hotlines.js`, shown by the `{ hotlines: true }` block (chapter 9, section `hotlines`) and by `hotlines: true` on an emergency group; labelled "Not WHO text", with tap-to-call links. Sources checked 24 Dec 2026: NCMH (ncmh.gov.ph contact page, as shown in search; PIA; GMA), In Touch (in-touch.org), 911 (DILG), Hopeline (several listings and news, not its own site), Tawag Paglaum (listings only). Left out because sources disagree or are old: Hopeline 2919, Tawag Paglaum Globe number, NCMH 0908-639-2672 and (02) 7989-8727. No one has test-called them.
 - mhGAP has no medicine for tobacco dependence; varenicline, nicotine replacement and bupropion appear only in Beyond mhGAP.
 - `shy()` in study.js now also covers benzodiazepine, buprenorphine, acamprosate and hallucinogens. When you add a pair, raise the loop limit (now 21).
 - Risperidone is not in the PSY7.1 list for adult mania although the evidence review found it better than placebo. The app says so; it is not an omission.
