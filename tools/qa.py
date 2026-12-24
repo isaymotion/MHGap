@@ -38,7 +38,7 @@ async def main():
             print(' quiz',await pg.locator('.done-card h2').inner_text()); await pg.screenshot(path=f'{Q}/{name}-quizdone.png')
             await go('#/m/ecp/guide'); print(' testcard',(await pg.locator('.testcard p').first.inner_text())[:60])
             # clinical chapters: guide, beyond panels, step helper, decks, quiz
-            for cid,path in (('dep',['Yes','Yes','Yes','No','No','No']),('psy',['No','No','No','No','Yes']),('oth',['No','No','Yes','Yes']),('epi',['Yes','Yes','No','No','Yes','No','No']),('cmh',['No','Yes','Yes, all','No']),('dem',['Yes','Yes','Yes','No','None','No','No','No','No','Yes'])):
+            for cid,path in (('dep',['Yes','Yes','Yes','No','No','No']),('psy',['No','No','No','No','Yes']),('oth',['No','No','Yes','Yes']),('epi',['Yes','Yes','No','No','Yes','No','No']),('cmh',['No','Yes','Yes, all','No']),('dem',['Yes','Yes','Yes','No','None','No','No','No','No','Yes']),('sub',['Yes','Yes','Yes','No'])):
                 await go(f'#/m/{cid}',f'{cid}-guide'); await go(f'#/m/{cid}/guide/beyond'); await pg.wait_for_timeout(200)
                 if not await pg.locator('.beyond').count(): errs.append((name,cid,'no beyond'))
                 await pg.screenshot(path=f'{Q}/{name}-{cid}-beyond.png')
@@ -61,7 +61,7 @@ async def main():
                 await go(f'#/m/{cid}/guide/'+{'oth':'anx-med'}.get(cid,'medicines')); await pg.wait_for_timeout(200); await pg.screenshot(path=f'{Q}/{name}-{cid}-med.png')
             await go('#/recs','recs'); await pg.select_option('select[name=strength]','Strong'); await pg.select_option('select[name=certainty]','High'); print(' recs',await pg.locator('.rec-count').inner_text())
             await go('#/recs/EPI4.1'); print(' rec target',await pg.locator('.rec.is-target .rec__id').inner_text())
-            await go('#/m/sub','soon'); await go('#/chart','chart'); await pg.fill('#chart-q','pupils'); print(' chart',await pg.locator('.chartc').count())
+            await go('#/m/sui','soon'); await go('#/chart','chart'); await pg.fill('#chart-q','pupils'); print(' chart',await pg.locator('.chartc').count())
             await pg.click('input[name=chartTab][value=emergency]',force=True); print(' em',await pg.locator('.chartc').count()); await pg.screenshot(path=f'{Q}/{name}-em.png')
             await go('#/glossary','gloss'); await go('#/grade','grade'); await go('#/sources','sources'); await go('#/review','review'); await go('#/search/valproate','search')
             print(' search results',await pg.locator('.result').count())
@@ -71,7 +71,7 @@ async def main():
             await ctx.close()
         # dark phone
         ctx=await br.new_context(viewport={'width':390,'height':844},color_scheme='dark',service_workers='block'); pg=await ctx.new_page()
-        for h,s in [('#/m/mc/guide/emergency','dark-guide'),('#/recs/PSY','dark-recs'),('#/','dark-home'),('#/m/dep/guide/beyond','dark-beyond'),('#/m/dep/helper','dark-helper')]:
+        for h,s in [('#/m/mc/guide/emergency','dark-guide'),('#/recs/PSY','dark-recs'),('#/','dark-home'),('#/m/dep/guide/beyond','dark-beyond'),('#/m/dep/helper','dark-helper'),('#/m/sub/guide/medicines','dark-sub-med'),('#/m/sub/helper','dark-sub-helper')]:
             await pg.goto(B+h); await pg.wait_for_timeout(300); await pg.screenshot(path=f'{Q}/{s}.png')
         await br.close(); print('ERRS',errs)
 asyncio.run(main())
