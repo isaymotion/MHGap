@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after version 1.8.1 (rectal diazepam in children, three sources side by side). PDF coverage audit added the same day (section 7c); the app itself is unchanged. Open questions: status epilepticus infusion times (7c), i.v. diazepam in children (section 8).
+Updated 24 December 2026, after version 1.9.0. Both reference PDFs are covered. No dose question is open.
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.8.1 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.9.0 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -32,7 +32,7 @@ index.html  css/app.css  sw.js  manifest.webmanifest  offline-files.json
 js/app.js  js/study.js  js/tools.js  js/skins.js  js/offline.js
 data/modules.js   MG.mods (11 chapters, ready flag, recs: guideline module codes), MG.add, MG_DECKS
 data/recs.js      MG_RECS (74 entries), MG_REC_MODULES
-data/glossary.js  MG_GLOSSARY (75), MG_ABBR (47)
+data/glossary.js  MG_GLOSSARY (99: 75 from 2023, 24 with src '2016' in the app's own words; sorted at the end of the file), MG_ABBR (47)
 data/grade.js     MG.add('grade','guide',...) primer
 data/ch-ecp.js  data/ch-mc.js (also window.MG_MASTER for the lookup)
 data/ch-dep.js  data/ch-psy.js  data/ch-epi.js  data/ch-cmh.js  data/ch-dem.js  data/ch-sub.js  data/ch-oth.js (OTH + 2023 ANX and STR)
@@ -138,35 +138,30 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 8c | 1.7.2: adult phenytoin, 2016 and 2010 steps together | **Done, v1.7.2** |
 | 9 | 24 new cases, three in each of chapters 3 to 10 | **Done, v1.8.0** |
 | 9b | 1.8.1: rectal diazepam in children, mhGAP beside WHO Pocket Book and MSF | **Done, v1.8.1** |
+| 10 | 1.9.0: PDF audit gaps closed (section 7c) | **Done, v1.9.0** |
 
 Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters and all planned screens are ready.
 
 ## 7. Next steps
 
-0. Build the audit gaps in 7c (she picks: A only, or A and B; C optional). No How to Use guide or tour exists yet (`app-howto-tour` skill).
+0. No How to Use guide or tour exists yet (`app-howto-tour` skill).
 1. She reviews the ten nurse handouts before giving them out, above all the lines marked †.
 2. By hand, on a real iPhone: top bar, Print from the installed app, backup export and import, Offline copy.
 3. Optional: Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
 4. At every release: recheck `data/hotlines.js` and its `checked` date.
 
-### 7c. PDF coverage audit, 24 Dec 2026 (nothing changed in the app yet)
+### 7c. PDF coverage audit, closed in 1.9.0 (24 Dec 2026)
 
-Both PDFs compared with 1.8.1. All 74 recommendations match on text, strength and certainty. No wrong dose or age found. Master Chart (16 to 18), child and adolescent module (69 to 92) and implementation (151 to 157) of the 2016 guide have now been compared too: only small gaps. Section 3 of the 2023 guideline was read in full; the app was searched by keyword, not read end to end.
+Both PDFs were compared with the app. All 74 recommendations match. The gaps found are now in the app. **Decided by Dr. Navarro, 24 Dec 2026:** show both editions' infusion times; add the other i.v. diazepam doses; add all missing 2023 points and the small 2016 gaps.
 
-**A. 2023 safety points to add (proposed 1.9.0). Page numbers are printed ones.**
-1. **Status epilepticus infusion times (pp. 77, 79). Ask Dr. Navarro first.** 2023: fosphenytoin, levetiracetam, valproate within 10 minutes; phenytoin, phenobarbital over 20 minutes. The app shows only 2016: valproate 30 minutes, phenytoin 60 minutes. Also: secondary or tertiary care is needed, and delay and underdosing are common.
-2. DRU, Box 3.1 (p. 66): informed consent, right to stop treatment at any time, strict confidentiality of records. DRU1: a positive screen may have to be passed to police or other authorities in some places, so know the local rule before screening.
-3. PSY10 and PSY11 (pp. 102, 105): non-specialists giving psychological treatment in psychosis need supervision by a mental health specialist, planned before starting.
-4. DRU2 (p. 68): watch for cardiovascular events and psychosis while treating methamphetamine dependence.
-5. PSY8 (p. 99): regular blood monitoring for carbamazepine as well as lithium and valproate.
-6. PSY12 (p. 105): the guide note and the quiz answer leave out the word "individual".
-7. ANX6 (p. 25): benzodiazepines only where other treatments failed or are unavailable.
-
-Reported by the reviewer, not yet confirmed against the page: ALC4 carer education on disulfiram (p. 17), CAMH4.3 trials often left out suicidal adolescents (pp. 44 to 45), DEP2 adverse effects of long use (pp. 59 to 60), DEM3 regular review (p. 57), PSY5 licensing in adolescents (p. 94), ANX1 differences between SSRIs in panic (p. 18), CAMH3 who delivers and school supports (pp. 32 to 42).
-
-**B. 2016 small gaps:** play and practical support for adolescents (p. 87); discuss risks and benefits before tapering fluoxetine (p. 92); trouble getting along with others in the conduct examples (p. 76); what trainers are taught (p. 155); why essential medicines matter (p. 156). About 20 terms of the 2016 glossary are not in the app glossary, which follows 2023 (agranulocytosis, aplastic anaemia, autism spectrum disorders, fetal alcohol syndrome, maculopapular rash, meningeal irritation, myasthenia gravis, neonatal abstinence syndrome, orthostatic hypotension, phaeochromocytoma, porphyria, spider naevus, thrombocytopenia, TIA and others).
-
-**C. Left out so far:** research gaps, for every recommendation; most effect sizes. Reference lists, contributors and conflict-of-interest tables need not go in.
+- **Status epilepticus infusion times** (2016 page 56; 2023 pages 76 and 78). 2016: valproic acid 30 minutes, phenytoin 60, phenobarbital 100 mg per minute. 2023: valproic acid, levetiracetam, fosphenytoin within 10 minutes; phenytoin and phenobarbital over 20. The 2023 text gives no doses. Keep together if you edit one: `ch-epi.js` section `status` (dose table, times table, callout "Infusion times", check), node `eSe` (feeds the emergency card), high yield, `updates` table, cards p05, p06, p07, p24.
+- **I.v. diazepam in children:** mhGAP 1 mg per year of age, no maximum printed (passes 10 mg above 10 years); Pocket Book chart 9, 0.25 mg/kg **as the second dose**; MSF 0.2 to 0.3 mg/kg, maximum 10 mg, over 3 to 5 minutes. Checked at source again. In `ch-epi.js` section `emergency`, node `eIv`, high yield, cards p01 and p23; `data/tools.js` points at the callout by the start of its title.
+- **2023 advice added:** drug-use consent, confidentiality, police and screening (sub `psychosocial`); disulfiram and methamphetamine monitoring (sub `medicines`); supervision of non-specialists, individual format in PSY12, blood monitoring, licensing in adolescents, reliable supply (psy); SSRI differences and the benzodiazepine limit (oth `anx-med`); long antidepressant use (dep); fitting activities and supervision (dem); who delivers CAMH3 and how, stigma, trial limits (cmh); SUI3 limits (sui).
+- **2016 small gaps added:** pages 76, 87, 92, 155, 156 and 24 glossary terms.
+- **Research gaps and results in numbers:** imp section `gaps`.
+- An independent subagent (Sonnet) checked the new text against the PDFs: no wrong number; five wording points fixed. It checked some smaller 2023 additions by keyword only. "Use the SSRI that is accessible" is supported on 2023 pages 18 and 19.
+- Left out on purpose: reference lists, contributors, conflict-of-interest tables, most effect sizes, cost and training logistics.
+- New card ids: epi p23, p24; sub r12 to r14; psy r14; oth r10; cmh r12; imp r09.
 
 ### 7b. Odd 2016 doses checked against WHO mhGAP-IG 1.0 (2010), 24 Dec 2026
 
@@ -240,7 +235,7 @@ Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-interve
 - **Crisis hotlines approved by Dr. Navarro, 24 Dec 2026.** One list in `data/hotlines.js`, shown by the `{ hotlines: true }` block (chapter 9, section `hotlines`) and by `hotlines: true` on an emergency group; labelled "Not WHO text", with tap-to-call links. Sources checked 24 Dec 2026: NCMH (ncmh.gov.ph contact page, as shown in search; PIA; GMA), In Touch (in-touch.org), 911 (DILG), Hopeline (several listings and news, not its own site), Tawag Paglaum (listings only). Left out because sources disagree or are old: Hopeline 2919, Tawag Paglaum Globe number, NCMH 0908-639-2672 and (02) 7989-8727. No one has test-called them.
 - Pass 9 (1.8.0): new cases are appended after the old ones, because the pre-test and post-test use the first 8 of each chapter. Never insert a case before the ninth. New ids: dep c12 to c14, psy c13 to c15, epi c13 to c15, cmh c14 to c16, dem c12 to c14, sub c13 to c15, sui c14 to c16, oth c11 to c13. Correct answer is the longest: DEP 4 of 14, PSY 4 of 15, EPI 3 of 15, CMH 4 of 16, DEM 2 of 14, SUB 5 of 15, SUI 4 of 16, OTH 5 of 13. An independent subagent (Sonnet) checked all 24 against the PDFs: no wrong key, dose, age or strength; four wording points, all fixed.
 - **Rectal diazepam in children, decided by Dr. Navarro 24 Dec 2026: show all, with sources.** Done in 1.8.1. mhGAP 2016 (page 54) 1 mg per year of age; WHO Pocket Book of hospital care for children, 2nd ed. 2013, chart 9, 0.1 ml/kg of 10 mg/2 ml (0.5 mg/kg; 1.5 ml at 3 to under 5 years; chart stops at 5 years, no maximum printed); MSF Essential drugs 0.5 mg/kg, maximum 10 mg, 1 month to 11 years. Keep together if you edit one: `ch-epi.js` section `emergency` (dose table, source table, callout), high yield, helper node `eNoIv` (feeds the emergency card), cards p01 and p22, case c13; `data/tools.js` points at the callout by the start of its title. References: `VIEWS.sources` in `js/study.js`.
-- **I.v. diazepam in children also differs, not in the app:** mhGAP 1 mg per year of age; Pocket Book 0.25 mg/kg; MSF 0.2 to 0.3 mg/kg, maximum 10 mg. The gap matters mainly in infants and toddlers. Ask Dr. Navarro before adding.
+- I.v. diazepam in children: done in 1.9.0, see section 7c.
 - mhGAP has no medicine for tobacco dependence; varenicline, nicotine replacement and bupropion appear only in Beyond mhGAP.
 - `shy()` in study.js now also covers benzodiazepine, buprenorphine, acamprosate and hallucinogens. When you add a pair, raise the loop limit (now 21).
 - Risperidone is not in the PSY7.1 list for adult mania although the evidence review found it better than placebo. The app says so; it is not an omission.
