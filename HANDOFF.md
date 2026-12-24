@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after version 1.6.1 (pass 7 plus Dr. Navarro's decisions).
+Updated 24 December 2026, after version 1.6.2 (pass 7 plus Dr. Navarro's decisions).
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.6.1 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.6.2 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -121,6 +121,7 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 6 | ch 8 Substance use (SUB / ALC, DRU) | **Done, v1.5.0** |
 | 7 | ch 9 Self-harm and suicide (SUI); emergency cards; ch 11 Implementation, methods, OVE | **Done, v1.6.0** |
 | 7b | 1.6.1: hotlines, both diazepam doses for stimulants | **Done, v1.6.1** |
+| 7c | 1.6.2: phenobarbital child maximum corrected | **Done, v1.6.2** |
 | 8 | Board-style exam, mistakes, medicines table, psychosocial library, primary care vs specialist, first-line helper, what changed since 2015, bookmarks, nurse handouts, final QA | Next |
 
 Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters are ready. Not built yet: everything in pass 8.
@@ -155,7 +156,8 @@ Code and layout first; most content already exists in the chapter files, so read
 - Differences found in pass 3 and marked "Updated 2023": valproic acid barred for all women and girls of childbearing potential (2016: only pregnancy and breastfeeding); first-episode psychosis 12 months (2016) versus minimum 7 to 12 months (PSY2); bipolar maintenance 2 years (2016) versus at least 6 months (PSY3); antipsychotics are an equal option in mania (PSY7.1); adolescents: haloperidol and chlorpromazine no longer listed (PSY5.1).
 - Differences found in pass 4 and marked "Updated 2023": lamotrigine and levetiracetam first line (2016 had only carbamazepine, phenobarbital, phenytoin, valproate); levetiracetam and fosphenytoin added for status epilepticus; standard breastfeeding advice for all eight ASMs (2016 preferred carbamazepine); SUDEP nocturnal supervision (EPI5) is new; carers, exercise dose and cognitive interventions in dementia. The 2023 guideline has no ASM doses and no new dementia medicines.
 - Valproic acid in EPI1 and EPI2 (status epilepticus): the guideline says the childbearing-potential rule was not applied there, because use is short term. The app says so.
-- **Doses in the 2016 EPI pages that look like misprints. For Dr. Navarro to confirm:** phenobarbital child maximum "6 mg daily", printed page 66 (Dr. Navarro, 24 Dec 2026: 6 mg/kg sounds better, but she is **checking it with OpenEvidence first**. Until she reports back, the app keeps its note not to use it as a limit); i.v. glucose for an adult "5 ml of 50%" (small; the app shows it as printed with a check note); phenobarbital i.v. "over 100 mg/min" (shown as a rate); adult phenobarbital steps of 2.5 to 5 mg a week and phenytoin child steps of 5 mg/kg (shown as printed, no note).
+- **Doses in the 2016 EPI pages that look like misprints. For Dr. Navarro to confirm:** i.v. glucose for an adult "5 ml of 50%" (small; the app shows it as printed with a check note); phenobarbital i.v. "over 100 mg/min" (shown as a rate); adult phenobarbital steps of 2.5 to 5 mg a week and phenytoin child steps of 5 mg/kg (shown as printed, no note).
+- **Phenobarbital child maximum, settled 24 Dec 2026 (1.6.2): 6 mg/kg a day.** The 2016 guide prints "6 mg daily" (page 66). WHO mhGAP-IG 1.0 (2010), page 38, says a maximum of 6 mg/kg/day (maintenance 2 to 6). Dr. Navarro's OpenEvidence check agrees, and notes that AES 2024 allows 8 mg/kg/day at 1 to 5 years. MSF gives 2 to 6 mg/kg, and 180 mg a day from age 12. The app adds a caution not to pass the adult 180 mg without a specialist and serum levels; that caution is not WHO text. Version 1.0 is a useful check for the other odd 2016 doses.
 - Emergency page 57 says hypernatraemia, page 59 says hyponatraemia. The app says "sodium disturbance" on the first.
 - The IG dementia module has no dose table. Donepezil doses appear only in Beyond mhGAP (Kaplan).
 - Differences found in pass 5 and marked "Updated 2023": antidepressants barred under 12 (2016) versus at 12 and below (CAMH4.2); fluoxetine at 13 to 17 combined with psychological treatment (CAMH4.3); no medicine for anxiety disorders (CAMH4.1); four conditions and yearly specialist review for methylphenidate (CAMH1); eleven new neurodevelopmental recommendations (CAMH3).
