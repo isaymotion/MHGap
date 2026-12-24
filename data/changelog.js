@@ -4,6 +4,15 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.8.1',
+    date: '2026-12-24',
+    title: 'Rectal diazepam in children',
+    items: [
+      { type: 'update', text: 'Rectal diazepam for a convulsing child: the mhGAP dose (1 mg per year of age) now stands beside the higher dose in WHO\'s Pocket Book for children and MSF (0.5 mg/kg), with sources. Also on the emergency card.', href: '#/m/epi/guide/emergency' },
+      { type: 'correction', text: 'The 2016 page for i.v. glucose is 54, not 57. The dose is unchanged.' }
+    ]
+  },
+  {
     version: '1.8.0',
     date: '2026-12-24',
     title: '24 new clinical cases',
