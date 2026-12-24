@@ -68,7 +68,7 @@ MG.add('psy', 'guide', {
     { id: 'psychosis', title: 'Assessment step 3: is it psychosis?', body: [
       'The person needs **at least two of three**:',
       { ol: [
-        '**Delusions**: fixed false beliefs not shared by others in the person\'s culture',
+        '**Delusions**: fixed false beliefs that people of the same culture do not hold',
         '**Hallucinations**: hearing voices or seeing things that are not there',
         '**Disorganized speech or behaviour**: incoherent or irrelevant speech, such as mumbling or laughing to self; strange appearance; self-neglect or looking unkempt'
       ] },
@@ -211,6 +211,7 @@ MG.add('psy', 'guide', {
         ['Acute mania', '**0.8 to 1.0**'],
         ['Maintenance', '**0.6 to 0.8**']
       ] } },
+      { title: 'Pregnant or breastfeeding', tip: '**Avoid valproate, lithium and carbamazepine** in mania, because of the risk of birth defects. Ask about pregnancy before the first dose, and see Special populations.' },
       { title: 'Lithium toxicity', tip: 'It can cause **seizures, delirium, coma and death**. Think of it when a person on lithium becomes dehydrated or starts an NSAID, ACE inhibitor or thiazide.' },
       { ul: [
         'Lithium needs about **6 months** before its full maintenance effect can be judged.',
@@ -233,7 +234,7 @@ MG.add('psy', 'guide', {
       ] } },
       { title: 'Updated 2023: adolescents', note: '**Psychosis (PSY5.1):** aripiprazole, olanzapine, paliperidone, quetiapine or risperidone. Haloperidol was not better than placebo in this age group. **Treatment-resistant (PSY5.2):** clozapine. **Mania (PSY6):** aripiprazole, olanzapine, quetiapine, risperidone, or lithium. All are conditional and **under specialist supervision**. Adolescents are more susceptible to side-effects. There is not enough evidence to recommend medicine for **bipolar depression** in adolescents.' }
     ], check: [
-      { q: 'A pregnant woman develops mania while taking lithium. What does the guide suggest?', a: 'Consider switching to low-dose haloperidol, with caution and in consultation with a specialist if available.' },
+      { q: 'A pregnant woman develops mania while taking lithium. What does the guide suggest?', a: 'Consider a switch to low-dose haloperidol, with caution and with a specialist if there is one.' },
       { q: 'Which 2016 option for adolescents with psychosis is not in the 2023 list, apart from chlorpromazine?', a: 'Haloperidol. It was not better than placebo in adolescents.' }
     ] },
 

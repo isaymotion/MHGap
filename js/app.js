@@ -719,6 +719,7 @@
       restoreY = fromHistory && scrollMemo.hasOwnProperty(scrollKey) ? scrollMemo[scrollKey] : null;
       fromHistory = false;
     }
+    window.MG_BACK = !!opts.keepScroll || restoreY !== null;   // same page again, or reached with back/forward: screens keep their open cards
     var html, title, args = p.slice(1);
     if (key !== 'missing' && Object.prototype.hasOwnProperty.call(VIEWS, key) && typeof VIEWS[key] === 'function') {
       html = VIEWS[key].apply(null, args); title = titleFor(key);

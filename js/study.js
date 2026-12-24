@@ -27,6 +27,37 @@ window.MG_APP = function (api) {
   function modByCode(code) { code = String(code).toLowerCase(); for (var i = 0; i < MG.mods.length; i++) if (MG.mods[i].code.toLowerCase() === code || MG.mods[i].id === code) return MG.mods[i]; return null; }
   function modForRec(r) { for (var i = 0; i < MG.mods.length; i++) if (MG.mods[i].recs.indexOf(r.mod) !== -1) return MG.mods[i]; return null; }
 
+  /* ---------- bookmarks: marks = { '#/route': { t: title, k: kind, d: time } } ---------- */
+  function marks() { var m = store.get('marks', {}); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; }
+  function setMark(href, v) { var m = marks(); if (v) m[href] = v; else delete m[href]; store.set('marks', m); }
+  var MARK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></svg>';
+  function markBtn(href, title, kind, wide) {
+    var on = !!marks()[href];
+    return '<button type="button" class="mark' + (wide ? ' mark--wide btn' : '') + '" aria-pressed="' + on + '" aria-label="' + (wide ? (on ? 'Saved: ' : 'Save: ') : 'Bookmark: ') + esc(title) + '" data-mark="' + esc(href) + '" data-mt="' + esc(title) + '" data-mk="' + esc(kind) + '">' + MARK_SVG + (wide ? '<span>' + (on ? 'Saved' : 'Save') + '</span>' : '') + '</button>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-mark]') : null; if (!b) return;
+    var href = b.getAttribute('data-mark'), on = !marks()[href];
+    setMark(href, on ? { t: b.getAttribute('data-mt'), k: b.getAttribute('data-mk'), d: Date.now() } : null);
+    document.querySelectorAll('[data-mark]').forEach(function (x) { if (x.getAttribute('data-mark') !== href) return; x.setAttribute('aria-pressed', String(on)); var l = x.querySelector('span'); if (l) { l.textContent = on ? 'Saved' : 'Save'; x.setAttribute('aria-label', (on ? 'Saved: ' : 'Save: ') + b.getAttribute('data-mt')); } });
+  });
+
+  /* ---------- open cards: kept when a page is reached with back or forward, so its place is not lost ---------- */
+  var opened = {};
+  function openSet(screen, id) { if (!window.MG_BACK || !opened[screen]) { opened[screen] = {}; if (id) opened[screen][id] = 1; } return opened[screen]; }
+  main.addEventListener('toggle', function (e) {
+    var d = e.target, k = d.getAttribute && d.getAttribute('data-open'); if (!k) return;
+    var s = k.split('/'), o = opened[s[0]] = opened[s[0]] || {}; if (d.open) o[s[1]] = 1; else delete o[s[1]];
+  }, true);
+
+  /* ---------- mistakes: { cardKey: { n: times missed, d: day } }; a right answer clears the entry ---------- */
+  function mistakes() { var m = store.get('mistakes', {}); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; }
+  function logAnswer(key, ok) {
+    var m = mistakes();
+    if (ok) { if (!m[key]) return; delete m[key]; } else m[key] = { n: ((m[key] || {}).n || 0) + 1, d: today() };
+    store.set('mistakes', m);
+  }
+
   /* ---------- glossary: tap a dotted term to see its definition ---------- */
   var GL_SKIP = { 'cognitive': 1, 'fits': 1, 'autonomy': 1, 'privacy': 1, 'confidentiality': 1, 'disability': 1, 'relapse': 1, 'social network': 1, 'stigma': 1, 'motor twitching': 1 };
   var glMap = {}, glRe = null;
@@ -129,7 +160,7 @@ window.MG_APP = function (api) {
     return '<article class="rec rec--' + esc((r.strength || 'none').toLowerCase()) + '" id="rec-' + esc(r.id) + '">' +
       '<header class="rec__head"><span class="rec__id">' + esc(r.id) + '</span><span class="chip chip--' + esc(r.status) + '">' + esc(STATUS[r.status] || r.status) + '</span>' +
       (r.strength ? '<span class="chip chip--' + esc(r.strength.toLowerCase()) + '">' + esc(r.strength) + '</span>' : '') +
-      (r.certainty ? '<span class="chip">' + esc(r.certainty) + ' certainty</span>' : '') + '</header>' +
+      (r.certainty ? '<span class="chip">' + esc(r.certainty) + ' certainty</span>' : '') + markBtn('#/recs/' + r.id, r.id + ': ' + plain(r.text).split('\n')[0].slice(0, 90) + (r.text.length > 90 ? '…' : ''), 'Recommendations') + '</header>' +
       '<div class="rec__text">' + html + '</div>' +
       (r.note ? '<p class="rec__note">' + esc(r.note) + '</p>' : '') +
       '<p class="rec__grade">' + esc(r.grade) + '</p>' +
@@ -254,7 +285,7 @@ window.MG_APP = function (api) {
     if (mcq && !p.order) p.order = shuffle(c.choices.map(function (_, k) { return k; }));
     var status = !s ? 'New' : s.i >= 21 ? 'Learned' : 'Learning';
     var html = '<div class="tally"><span>Card ' + (p.i + 1) + ' of ' + p.cards.length + '</span><span class="tally__bar"><span class="tally__known" style="width:' + Math.round(p.i / p.cards.length * 100) + '%"></span></span></div>' +
-      '<div class="face"><div class="face__top"><span class="face__tag">' + esc(x.mod.code + ' · ' + x.deckLabel + (c.tag ? ' · ' + c.tag : '')) + '</span><span class="face__status">' + status + '</span></div>' +
+      '<div class="face"><div class="face__top"><span class="face__tag">' + esc(x.mod.code + ' · ' + x.deckLabel + (c.tag ? ' · ' + c.tag : '')) + '</span><span class="face__status">' + status + '</span>' + markBtn('#/card/' + x.key, c.q, 'Flashcards') + '</div>' +
       '<p class="face__q">' + esc(c.q) + '</p>';
     if (mcq) {
       html += '<ol class="choices">' + p.order.map(function (k, n) {
@@ -282,8 +313,9 @@ window.MG_APP = function (api) {
     var p = player; if (!p || !p.el.isConnected || p.i >= p.cards.length) return false;
     var x = p.cards[p.i];
     if (kind === 'show' && !p.shown && !x.c.choices) { p.shown = true; }
-    else if (kind === 'pick' && !p.shown && x.c.choices) { p.picked = val; p.shown = true; }
+    else if (kind === 'pick' && !p.shown && x.c.choices) { p.picked = val; p.shown = true; logAnswer(x.key, val === x.c.answer); }
     else if (kind === 'rate' && p.shown) {
+      if (!x.c.choices && val !== 2) logAnswer(x.key, val > 2);
       rateCard(x.key, val); p.done++; if (val === 1) p.again++;
       p.i++; p.shown = false; p.picked = null; p.order = null;
     }
@@ -370,7 +402,7 @@ window.MG_APP = function (api) {
       '<div class="jump"><details><summary><span>Jump to a section</span><span class="jump__pos" id="jump-pos">1 of ' + secs.length + '</span></summary><nav class="jumpnav" aria-label="Sections"><ol>' + links + '</ol></nav></details></div>' +
       '<div class="readgrid"><nav class="jumpnav jumpnav--side" aria-label="Sections"><p class="jumpnav__h">Sections</p><ol>' + links + '</ol></nav>' +
       '<article class="guide prose">' + secs.map(function (s, i) {
-        return '<section class="gsec" id="s-' + esc(s.id) + '" data-sec="' + esc(s.id) + '"><h2><span class="gsec__n">' + (i + 1) + '</span>' + esc(s.title) + '</h2>' + s.body.map(block).join('') +
+        return '<section class="gsec" id="s-' + esc(s.id) + '" data-sec="' + esc(s.id) + '"><h2><span class="gsec__n">' + (i + 1) + '</span>' + esc(s.title) + '</h2>' + markBtn((m ? '#/m/' + id + '/guide/' : '#/' + id + '/') + s.id, (m ? m.code + ': ' : '') + s.title, 'Study guides') + s.body.map(block).join('') +
           (s.check && s.check.length ? '<div class="checks"><p class="checks__t">Check yourself</p>' + s.check.map(function (c) {
             return '<details class="check"><summary>' + esc(c.q) + '</summary><p>' + esc(c.a) + '</p></details>';
           }).join('') + '</div>' : '') + '</section>';
@@ -459,7 +491,7 @@ window.MG_APP = function (api) {
     if (!quiz) return;
     var b = e.target.closest('[data-qpick],[data-qnext]'); if (!b || !b.closest('#quiz')) return;
     var c = quiz.items[quiz.i];
-    if (b.hasAttribute('data-qpick') && quiz.picked == null) { quiz.picked = +b.getAttribute('data-qpick'); if (quiz.picked === c.answer) quiz.right++; else quiz.missed.push(c); }
+    if (b.hasAttribute('data-qpick') && quiz.picked == null) { quiz.picked = +b.getAttribute('data-qpick'); if (quiz.picked === c.answer) quiz.right++; else quiz.missed.push(c); logAnswer(quiz.mod.id + '/cases/' + c.id, quiz.picked === c.answer); }
     else if (b.hasAttribute('data-qnext')) { quiz.i++; quiz.picked = null; quiz.order = null; window.scrollTo(0, 0); }
     paintQuiz();
   });
@@ -631,23 +663,24 @@ window.MG_APP = function (api) {
   function emText(c) { return [c.see].concat(c.parts).map(function (p) { var x = emPick(p); return x ? (x.title || '') + ' ' + x.items.map(plain).join(' ') : ''; }).join(' ') + ' ' + (c.first || ''); }
   function emCard(c, open) {
     var m = MG.mod(c.mod), see = emPick(c.see), li = function (x) { return '<li>' + R(x) + '</li>'; };
-    return '<details class="card emcard" id="em-' + esc(c.id) + '"' + (open ? ' open' : '') + '><summary><span class="emcard__t">' + esc(c.title) + '</span><span class="chip">' + esc(m.code) + '</span></summary><div class="emcard__b">' +
+    return '<details class="card emcard" id="em-' + esc(c.id) + '" data-open="emergency/' + esc(c.id) + '"' + (open ? ' open' : '') + '><summary><span class="emcard__t">' + esc(c.title) + '</span><span class="chip">' + esc(m.code) + '</span></summary><div class="emcard__b">' +
       (see ? '<div class="emcard__see"><p class="card__k">Look for</p>' + (see.items.length > 1 ? '<ul>' + see.items.map(li).join('') + '</ul>' : '<p>' + R(see.items[0]) + '</p>') + '</div>' : '') +
       (c.first ? '<div class="callout callout--caution emcard__first"><p class="callout__title">Check first</p>' + R(c.first) + '</div>' : '') +
       c.parts.map(function (p) {
         var x = emPick(p); if (!x) return '';
         return '<section><h3>' + esc(x.title) + '</h3>' + (x.items.length > 1 ? '<ul>' + x.items.map(li).join('') + '</ul>' : '<p>' + R(x.items[0]) + '</p>') + (x.note ? '<div class="callout callout--upd"><p class="callout__title">Updated 2023</p>' + R(x.note) + '</div>' : '') + '</section>';
       }).join('') +
-      '<p class="hnode__links"><a href="#/m/' + m.id + '/guide/' + esc(c.section) + '">Read the section</a><a href="#/m/' + m.id + '/helper">Open the step helper</a></p></div></details>';
+      '<p class="hnode__links"><a href="#/m/' + m.id + '/guide/' + esc(c.section) + '">Read the section</a><a href="#/m/' + m.id + '/helper">Open the step helper</a></p><p>' + markBtn('#/emergency/' + c.id, c.title, 'Emergency cards', true) + '</p></div></details>';
   }
   VIEWS.emergency = function (id) {
+    var op = openSet('emergency', id);
     return '<div class="wrap page empage"><header class="page__head"><h1>Emergency cards</h1><p>Tap a card to open it. The steps and doses are read from the chapters, so they always match.</p></header>' +
       '<div class="callout callout--caution"><p class="callout__title">For study</p>Confirm every dose against your hospital\'s protocol and current labelling. Start with airway, breathing and circulation.</div>' +
-      EMERG.map(function (g) { return '<h2 class="sub">' + esc(g.group) + '</h2><div class="emgroup">' + g.cards.map(function (c) { return emCard(c, c.id === id); }).join('') +
-        (g.hotlines ? '<details class="card emcard" id="em-hotlines"' + (id === 'hotlines' ? ' open' : '') + '><summary><span class="emcard__t">Crisis hotlines (Philippines)</span></summary><div class="emcard__b">' + hotlines() + '</div></details>' : '') + '</div>'; }).join('') +
+      EMERG.map(function (g) { return '<h2 class="sub">' + esc(g.group) + '</h2><div class="emgroup">' + g.cards.map(function (c) { return emCard(c, op[c.id]); }).join('') +
+        (g.hotlines ? '<details class="card emcard" id="em-hotlines" data-open="emergency/hotlines"' + (op.hotlines ? ' open' : '') + '><summary><span class="emcard__t">Crisis hotlines (Philippines)</span></summary><div class="emcard__b">' + hotlines() + '</div></details>' : '') + '</div>'; }).join('') +
       '<p class="src">Source: mhGAP Intervention Guide 2.0 (WHO, 2016), in the app\'s own words, with 2023 guideline updates marked. <a href="#/chart/emergency">Emergency presentations in the Master Chart</a></p></div>';
   };
-  AFTER.emergency = function (id) { var t = id && document.getElementById('em-' + id); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); };
+  AFTER.emergency = function (id) { var t = id && !window.MG_BACK && document.getElementById('em-' + id); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); };
   TITLES.emergency = 'Emergency cards';
 
   /* ---------- glossary ---------- */
@@ -699,20 +732,26 @@ window.MG_APP = function (api) {
   };
   AFTER.home = function () { if (baseAfterHome) baseAfterHome(); };
 
+  /* ---------- cross-chapter screens (js/tools.js) ---------- */
+  var tools = window.MG_TOOLS ? window.MG_TOOLS(api, { part: part, plain: plain, R: R, block: block, shuffle: shuffle, today: today, allCards: allCards, readyMods: readyMods, recsFor: recsFor, recCard: recCard,
+    startPlayer: startPlayer, marks: marks, setMark: setMark, markBtn: markBtn, mistakes: mistakes, logAnswer: logAnswer, openSet: openSet }) : { study: [], reference: [] };
+
   /* ---------- navigation ---------- */
   var at = 1;
   for (var i = 0; i < NAV.length; i++) if (NAV[i].href === '#/example') { NAV.splice(i, 1); break; }
   [
     { label: 'Modules', href: '#/modules', icon: 'book', group: 'Study', meta: function () { return readyMods().length + ' of ' + MG.mods.length + ' chapters ready'; } },
     { label: 'Daily review', href: '#/review', icon: 'cards', group: 'Study', meta: function () { var q = reviewQueue(); return q.due.length + ' due, ' + q.fresh.length + ' new'; } },
+  ].concat(tools.study, tools.reference.slice(0, 4), [
     { label: 'Recommendations', href: '#/recs', icon: 'check', group: 'Reference', meta: RECS.length + ' entries, 2023' },
     { label: 'Emergency cards', href: '#/emergency', icon: 'alert', group: 'Reference', meta: EMERG.reduce(function (n, g) { return n + g.cards.length; }, 0) + ' cards, steps and doses' },
+  ], tools.reference.slice(4), [
     { label: 'Master Chart lookup', href: '#/chart', icon: 'chart', group: 'Reference', meta: 'Presentation to module' },
     { label: 'Emergency presentations', href: '#/chart/emergency', icon: 'chart', group: 'Reference', tile: false },
     { label: 'How to read a recommendation', href: '#/grade', icon: 'scale', group: 'Reference', meta: 'Strong, conditional, GRADE' },
     { label: 'Glossary', href: '#/glossary', icon: 'az', group: 'Reference', meta: GLOSS.length + ' terms' },
     { label: 'Sources and licence', href: '#/sources', icon: 'external', group: 'App', tile: false }
-  ].forEach(function (n) { NAV.splice(at++, 0, n); });
+  ]).forEach(function (n) { NAV.splice(at++, 0, n); });
   // keep "Sources and licence" after What's new and About
   (function () { var k = -1; for (var j = 0; j < NAV.length; j++) if (NAV[j].href === '#/sources') k = j; if (k > -1) NAV.push(NAV.splice(k, 1)[0]); })();
   api.NAV_GROUPS.Study = 'nav.study'; api.NAV_GROUPS.Reference = 'nav.reference';

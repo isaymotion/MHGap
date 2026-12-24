@@ -1,6 +1,6 @@
 # MH Gap Study
 
-Version 1.6.2 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
+Version 1.7.0 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
 
 - **mhGAP guideline, third edition (2023)**: the recommendations, with their strength and certainty of evidence.
 - **mhGAP Intervention Guide, version 2.0 (2016)**: the clinical modules (Master Chart, assessment, management, follow-up).
@@ -9,7 +9,7 @@ Chapters follow the Intervention Guide modules. Each chapter carries the 2023 re
 
 **Live site:** https://isaymotion.github.io/MHGap/ (after GitHub Pages is switched on; see below)
 
-## What is in this release (pass 7 of 8)
+## What is in this release (pass 8 of 8: all planned content is in)
 
 | Chapter | Status |
 |---|---|
@@ -44,7 +44,14 @@ Across the app:
 - **Glossary** (`#/glossary`): the guideline's glossary and abbreviations; dotted terms in study guides open their definition.
 - Search, back and forward, text size, light and dark theme, colour themes, backup with undo, offline copy, What's new.
 
-Planned: medicines table, psychosocial interventions library, board-style exam, and one-page teaching handouts.
+New in 1.7.0:
+
+- **Board-style exam** (`#/exam`): mixed clinical cases, 10, 20, 50 or all, timed (1.5 minutes each) or untimed, chapters of your choice. Answers only at the end, with a score by chapter and a full review. An exam in progress is kept.
+- **Mistakes** (`#/mistakes`): wrong answers from quizzes, exams and flashcards, until you get them right.
+- **Bookmarks** (`#/saved`): sections, recommendations, flashcards, medicines, emergency cards, handouts. Part of the backup.
+- **Medicines** (`#/medicines`): 43 entries, searchable. Doses are read from the chapter tables, never typed twice. Deep link: `#/medicines/lithium`.
+- **First-line helper** (`#/first`), **Psychosocial library** (`#/psychosocial`), **Here or refer** (`#/refer`), **What changed since 2015** (`#/changes`).
+- **Nurse handouts** (`#/handouts`): ten one-page sheets to print on A4 or Letter. Lines marked † are general nursing practice, not WHO text.
 
 ## Files to upload
 
@@ -58,7 +65,7 @@ manifest.webmanifest
 sw.js
 offline-files.json
 css/app.css
-js/app.js  js/study.js  js/skins.js  js/offline.js
+js/app.js  js/study.js  js/tools.js  js/skins.js  js/offline.js
 data/app-meta.js  data/changelog.js  data/hospital.js  data/strings.js
 data/modules.js      module list and chapter loader
 data/recs.js         2023 recommendations
@@ -77,6 +84,7 @@ data/ch-oth.js       chapter 10
 data/ch-imp.js       chapter 11
 data/hotlines.js     Philippine crisis hotlines (edit numbers and the checked date here)
 data/emergency.js    which chapter steps each emergency card shows
+data/tools.js        medicines index, psychosocial library, here or refer, first-line helper, nurse handouts
 icons/               app icons
 ```
 

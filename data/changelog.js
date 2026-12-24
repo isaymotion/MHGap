@@ -4,6 +4,24 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.7.0',
+    date: '2026-12-24',
+    title: 'Exam, medicines, first-line helper and nurse handouts',
+    items: [
+      { type: 'feature', text: 'Board-style exam: clinical cases from all chapters, timed or untimed, with a score by chapter and a full review. You can leave and come back.', href: '#/exam' },
+      { type: 'feature', text: 'Mistakes: wrong answers from quizzes, exams and flashcards collect in one list until you get them right.', href: '#/mistakes' },
+      { type: 'feature', text: 'Bookmarks: save a study guide section, recommendation, flashcard, medicine, emergency card or handout. Included in your backup.', href: '#/saved' },
+      { type: 'content', text: 'Medicines: every medicine on one searchable screen, with the doses, side-effects and cautions of its chapters and the 2023 changes marked.', href: '#/medicines' },
+      { type: 'content', text: 'First-line helper: pick a condition and a situation to see what comes first, what comes next and what to avoid.', href: '#/first' },
+      { type: 'content', text: 'Psychosocial library: what each intervention is, who it is for, and where to read how to do it.', href: '#/psychosocial' },
+      { type: 'content', text: 'Here or refer: what a non-specialist does, when to consult, and what cannot wait.', href: '#/refer' },
+      { type: 'content', text: 'What changed since 2015: all new and updated recommendations, chapter by chapter.', href: '#/changes' },
+      { type: 'content', text: 'Nurse handouts: ten one-page teaching sheets to print.', href: '#/handouts' },
+      { type: 'update', text: 'Mood stabilizers now carry the pregnancy and breastfeeding warning in the section itself. Several lists in chapters 1 to 7 were reworded.', href: '#/m/psy/guide/stabilizers' },
+      { type: 'update', text: 'Crisis hotlines rechecked on 24 December 2026. No number changed; In Touch numbers now show their network.', href: '#/m/sui/guide/hotlines' }
+    ]
+  },
+  {
     version: '1.6.2',
     date: '2026-12-24',
     title: 'Phenobarbital maximum in children',

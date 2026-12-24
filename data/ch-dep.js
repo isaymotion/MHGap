@@ -13,7 +13,7 @@ MG.add('dep', 'guide', {
   ],
   sections: [
     { id: 'overview', title: 'Overview', body: [
-      'Depression in this module means **persistent depressed mood, or loss of interest and pleasure, for at least 2 weeks**, with other symptoms and **considerable difficulty in daily functioning**. It often occurs together with other MNS conditions and with physical illness.',
+      'Depression in this module means **2 weeks or more of depressed mood that does not lift, or of lost interest and pleasure**, with other symptoms and **considerable difficulty in daily functioning**. It often occurs together with other MNS conditions and with physical illness.',
       { ul: [
         'Many people with depression also have **anxiety symptoms** and **medically unexplained somatic symptoms**.',
         'Symptoms that do not fully meet the description are handled in **Other Significant Mental Health Complaints (OTH)**, chapter 10.'
@@ -35,7 +35,7 @@ MG.add('dep', 'guide', {
       'Ask three questions in order. A "no" at any of them makes depression **unlikely** and sends you to OTH.',
       { table: { head: ['Question', 'What to look for'], rows: [
         ['**1. Core symptoms**, at least one for at least 2 weeks', 'Persistent **depressed mood**; markedly reduced **interest in or pleasure** from activities.'],
-        ['**2. Additional symptoms**, several for at least 2 weeks', 'Disturbed sleep or sleeping too much; marked change in appetite or weight, up or down; beliefs of worthlessness or excessive guilt; fatigue or loss of energy; reduced concentration; indecisiveness; observable agitation or restlessness; talking or moving more slowly than usual; hopelessness; suicidal thoughts or acts.'],
+        ['**2. Additional symptoms**, several for at least 2 weeks', 'Disturbed sleep or sleeping too much; marked change in appetite or weight, up or down; feeling worthless or too guilty; tiredness; poor concentration; trouble deciding; visible restlessness, or slowed speech and movement; hopelessness; thoughts or acts of suicide.'],
         ['**3. Functioning**', 'Considerable difficulty in personal, family, social, educational, occupational or other areas.']
       ] } },
       'Three "yes" answers mean **consider depression**, then go on to step 2.',
@@ -375,7 +375,7 @@ MG.add('dep', 'helper', {
 
 MG.add('dep', 'cards', {
   core: [
-    { id: 'k01', tag: 'Definition', q: 'What defines depression in this module?', a: 'Persistent depressed mood or loss of interest and pleasure for at least 2 weeks, with several additional symptoms and considerable difficulty in daily functioning.' },
+    { id: 'k01', tag: 'Definition', q: 'What defines depression in this module?', a: 'Two weeks or more of depressed mood that does not lift, or of lost interest and pleasure, with several additional symptoms and considerable difficulty in daily functioning.' },
     { id: 'k02', tag: 'Presentation', q: 'What are the four common presentations of depression?', a: 'Multiple persistent physical symptoms with no clear cause; low energy, fatigue or sleep problems; persistent sadness, depressed mood or anxiety; loss of interest or pleasure.' },
     { id: 'k03', tag: 'Protocol 1', q: 'List the parts of Protocol 1.', a: 'Psychoeducation; reduce stress and strengthen social supports; promote functioning; brief psychological treatment; consider antidepressants; no ineffective treatments; regular follow-up.' },
     { id: 'k04', tag: 'Protocol 2', q: 'What is the first step of Protocol 2?', a: 'Consult a specialist. If none is immediately available, follow Protocol 1, but never an antidepressant without a mood stabilizer.' },
@@ -423,7 +423,7 @@ MG.add('dep', 'cards', {
     { id: 'p11', tag: 'Safety', q: 'Prescribing for an adult with suicidal thoughts: what are the rules?', a: 'SSRI first choice; avoid TCAs. If risk is imminent, limited supply such as 1 week. Carers keep and monitor the medicine. Frequent follow-up.' },
     { id: 'p12', tag: 'Special populations', q: 'Antidepressants in pregnancy and breastfeeding?', a: 'Avoid if possible, especially in the first trimester. If psychological treatment does not work, lowest effective dose with caution. Avoid fluoxetine when breastfeeding. Consult a specialist if available.' },
     { id: 'p13', tag: 'Counselling', q: 'What four things do you explain when starting an antidepressant?', a: 'Not addictive; take it every day; early side-effects usually resolve; improvement takes several weeks.' },
-    { id: 'p14', tag: 'Safety', q: 'When does the guide expect weekly review of fluoxetine?', a: 'In adolescents, weekly for the first 4 weeks, to monitor thoughts or plans of suicide.' }
+    { id: 'p14', tag: 'Safety', q: 'When does the guide expect weekly review of fluoxetine?', a: 'In adolescents, every week during the first 4 weeks, to ask about suicidal thoughts and plans.' }
   ],
   cases: [
     { id: 'c01', tag: 'Assessment', q: 'A 42-year-old teacher has had low mood, poor sleep, poor concentration and guilt for 3 weeks and can no longer manage her classes. She is pale and reports heavy menstrual bleeding. What comes next?', choices: ['Start fluoxetine 10 mg today and review her in 1 week', 'Assess for anaemia and treat it, then check whether depressive symptoms remain', 'Go to OTH, because any physical cause rules out depression in this module', 'Give a course of vitamin injections and review in a month'], answer: 1, why: 'Anaemia can resemble or worsen depression. Manage the physical condition first, then see whether the symptoms remain.' },

@@ -88,7 +88,7 @@ MG.add('epi', 'guide', {
         'Stiffness or rigidity',
         'Bitten or bruised tongue, or another injury',
         'Incontinence of urine or faeces',
-        '**Afterwards**: fatigue, drowsiness, sleepiness, confusion, abnormal behaviour, headache, muscle aches, or **weakness on one side**'
+        '**Afterwards**: tiredness, drowsiness, confusion, odd behaviour, headache, aching muscles, or **weakness on one side**'
       ] },
       'If either answer is no, convulsive seizures are **unlikely**. Consult a specialist if episodes recur, and follow up in **3 months**.',
       { table: { head: ['Think of', 'Clues'], rows: [
@@ -201,7 +201,7 @@ MG.add('epi', 'guide', {
       { table: { head: ['Medicine', 'Side-effects', 'Cautions and interactions'], rows: [
         ['**Carbamazepine**', 'Sedation, confusion, dizziness, ataxia, **double vision**, nausea, diarrhoea, benign leucopenia. Serious: **liver toxicity, cardiac conduction delay, low sodium**', 'Caution: blood disorders; kidney, liver or cardiac disease; pregnancy and breastfeeding. **Induces its own metabolism**: adjust after 2 weeks'],
         ['**Phenobarbital**', 'Sedation, **hyperactivity in children**, ataxia, nystagmus, sexual dysfunction, depression. Serious: **liver failure** (hypersensitivity), lower bone density', '**Do not use:** acute intermittent porphyria. Lower dose in kidney or liver disease. Avoid if possible in children with a behavioural disorder'],
-        ['**Phenytoin**', 'Sedation, confusion, dizziness, tremor, motor twitching, ataxia, double vision, **nystagmus, slurred speech**, nausea, vomiting, constipation. Serious: blood disorders, hepatitis, polyneuropathy, **gum hypertrophy**, acne, lymphadenopathy, **more suicidal ideation**', 'Avoid in pregnancy and breastfeeding (2016). Lower dose in older adults and in kidney or liver disease'],
+        ['**Phenytoin**', 'Sedation, confusion, dizziness, tremor, motor twitching, ataxia, double vision, **nystagmus, slurred speech**, nausea, vomiting, constipation. Serious: blood disorders, hepatitis, polyneuropathy, **gum hypertrophy**, acne, lymphadenopathy, **more suicidal ideation**', 'Avoid in pregnancy (2016). Breastfeeding: 2016 said avoid; **2023 allows it** (see Special populations). Lower dose in older adults and in kidney or liver disease'],
         ['**Sodium valproate**', 'Sedation, headache, tremor, ataxia, nausea, vomiting, diarrhoea, **weight gain**, transient hair loss. Serious: **liver failure**, thrombocytopenia, leucopenia, **haemorrhagic pancreatitis**. Drowsiness or confusion can mean raised **ammonia**, a sign of toxicity', '**Not in women and girls of childbearing potential** (2023). Caution in liver disease (2023: **contraindicated**). Lower dose in older adults. Level lowered by carbamazepine, raised by **aspirin**']
       ] } },      { title: 'Phenobarbital in children: a corrected maximum', tip: 'The 2016 guide prints a maximum of **"6 mg daily"**, less than the starting dose of most children. Read it as **6 mg/kg a day**: WHO\'s first edition (mhGAP Intervention Guide 1.0, 2010, page 38) gives that maximum. WHO prints no child maximum in milligrams, so do not pass the **adult maximum of 180 mg a day** without a specialist and serum levels. A child of **30 kg** reaches 180 mg at 6 mg/kg. Some specialist sources go to 8 mg/kg a day in young children; that is a specialist decision.' },
       { title: 'Updated 2023: lamotrigine and levetiracetam', note: 'Both are now first line because they control seizures as well as carbamazepine with **fewer adverse events**. The 2023 guideline **gives no doses**, and the 2016 table does not list them. Use your national formulary.' },
@@ -453,7 +453,7 @@ MG.add('epi', 'cards', {
     { id: 'd07', tag: 'Febrile', q: 'What makes a febrile seizure complex, and what do you do?', a: 'Focal, longer than 15 minutes, or repeated in the same illness. Refer to hospital for admission.' },
     { id: 'd08', tag: 'Febrile', q: 'How is a simple febrile seizure managed?', a: 'Look for the cause of the fever, observe for 24 hours, and give no antiepileptic treatment.' },
     { id: 'd09', tag: 'Criteria', q: 'What is the threshold for epilepsy?', a: 'At least two seizures on two different days in the past year, without an acute cause.' },
-    { id: 'd10', tag: 'Eclampsia', q: 'Which woman with a convulsion has suspected eclampsia?', a: 'One in the second half of pregnancy or up to 1 week post partum, with no past history of epilepsy.' },
+    { id: 'd10', tag: 'Eclampsia', q: 'Which woman with a convulsion has suspected eclampsia?', a: 'One who is past mid-pregnancy, or who delivered within the last week, and has never had epilepsy.' },
     { id: 'd11', tag: 'Concurrent', q: 'Which MNS conditions are more common in people with epilepsy?', a: 'Depression and substance use disorders. Children and adolescents may have mental and behavioural disorders.' }
   ],
   pharm: [

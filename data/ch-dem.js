@@ -50,7 +50,7 @@ MG.add('dem', 'guide', {
     ] },
 
     { id: 'delirium', title: 'Assessment step 2: delirium or depression?', body: [
-      '**Have the symptoms been present, and slowly progressing, for at least 6 months?**',
+      '**Have the symptoms lasted 6 months or more, getting slowly worse?**',
       'If **no**, ask about any of these: **abrupt onset**; short duration (**days to weeks**); disturbance at night with **impaired consciousness**; disorientation to time and place. **Any one: suspect delirium.** None of them: go on to the question about depression.',
       { table: { head: ['', 'Delirium', 'Dementia', 'Depression'], rows: [
         ['**Onset**', 'Abrupt', 'Slow', 'Depressive episode'],
@@ -132,7 +132,7 @@ MG.add('dem', 'guide', {
       '**Telling the diagnosis.** Ask the person **whether they want to know**, and with whom it should be shared. Fit the explanation to what they can understand and remember. **Do not overload them.**',
       '**Key messages**',
       { ul: [
-        'Dementia is an illness of the brain and tends to get worse over time.',
+        'Dementia is a brain illness that usually worsens over the years.',
         'There is no cure, but **much can be done** to help the person and the family.',
         'Many concerns and behaviours can be managed as they come up.'
       ] },
@@ -336,7 +336,7 @@ MG.add('dem', 'helper', {
     a1: { short: 'Memory or orientation', q: 'Are there problems with memory or orientation?', hint: 'Ask someone who knows the person well. For example: forgetting what happened yesterday, or not knowing where they are.', opts: [['Yes', 'a2'], ['No', 'rUnl']] },
     a2: { short: 'Key roles or activities', q: 'Is it difficult for the person to carry out key roles or activities?', list: ['Shopping', 'Paying bills', 'Cooking'], opts: [['Yes', 'a3'], ['No', 'rUnl']] },
     rUnl: { title: 'Dementia unlikely', tone: 'stop', items: ['Screen for other MNS conditions.', 'A sudden change in alertness or attention is not explained by this answer: check for **delirium**.'], links: [['Master Chart lookup', '#/chart']] },
-    a3: { short: 'Six months, slowly progressing', q: 'Have the symptoms been present and slowly progressing for at least 6 months?', opts: [['Yes', 'a5'], ['No', 'a4']] },
+    a3: { short: 'Six months, slowly progressing', q: 'Have the symptoms lasted 6 months or more, getting slowly worse?', opts: [['Yes', 'a5'], ['No', 'a4']] },
     a4: { short: 'Delirium features', q: 'Is any of these present?', list: ['Abrupt onset', 'Short duration, days to weeks', 'Disturbance at night with impaired consciousness', 'Disorientation to time and place'], opts: [['Yes, any', 'rDel'], ['None', 'a5']] },
     rDel: { title: 'Suspect delirium', tone: 'warn', items: ['Look for **toxic, metabolic and infectious** causes.', '**Urinalysis** for infection.', 'Review medicines, especially **anticholinergic** ones: antidepressants, many antihistamines, antipsychotics.', 'Check for **pain**.', 'Nutrition: vitamin deficiency or an electrolyte problem.', 'Severe illness or reduced consciousness: **emergency care**.'], links: [['Delirium or depression', '#/m/dem/guide/delirium']] },
     a5: { short: 'Moderate to severe depression', q: 'Does the person have moderate to severe depression?', opts: [['Yes', 'rDep'], ['No', 'a6']] },

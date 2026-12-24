@@ -24,8 +24,8 @@ window.MG_MASTER = {
     ] },
     { mod: 'epi', name: 'Epilepsy', items: [
       'Convulsive movement, fits or seizures',
-      'During the convulsion: loss of or impaired consciousness, stiffness, rigidity, tongue bite, injury, incontinence of urine or faeces',
-      'After the convulsion: fatigue, drowsiness, sleepiness, confusion, abnormal behaviour, headache, muscle aches, or weakness on one side of the body'
+      'During the convulsion: unconscious or not fully conscious, stiff or rigid, with a bitten tongue, another injury, or urine or stool passed',
+      'After the convulsion: tired, drowsy or confused, odd behaviour, headache, aching muscles, or one side of the body weak'
     ] },
     { mod: 'cmh', name: 'Child and adolescent mental and behavioural disorders', note: 'Presentations of emotional, behavioural and developmental disorders vary with age.', items: [
       'Child or adolescent seen for physical complaints or a general check who has a problem with development, emotions or behaviour (inattention, overactivity, repeated defiant, disobedient or aggressive behaviour)',
@@ -33,10 +33,10 @@ window.MG_MASTER = {
       'Carer worried that the child has difficulty keeping up with peers or doing daily activities normal for age',
       'Carer worried about behaviour: too active, aggressive, frequent or severe tantrums, wanting to be alone too much, refusing regular activities or school',
       'Teacher concerned: easily distracted, disruptive in class, often in trouble, difficulty completing school work',
-      'Community health or social services worker concerned: rule- or law-breaking behaviour, physical aggression at home or in the community'
+      'Community health or social services worker concerned: breaking rules or laws, or being physically aggressive, whether at home or outside it'
     ] },
     { mod: 'dem', name: 'Dementia', note: 'Marked with the older adult symbol in the guide.', items: [
-      'Decline or problems with memory (severe forgetfulness) and orientation (awareness of time, place and person)',
+      'Failing memory with severe forgetfulness, and loss of orientation to time, place or person',
       'Mood or behaviour problems such as apathy (seeming uninterested) or irritability',
       'Loss of emotional control: easily upset, irritable or tearful',
       'Difficulty carrying out usual work, domestic or social activities'
@@ -63,9 +63,9 @@ window.MG_MASTER = {
     { present: 'Acute convulsion with loss of or impaired consciousness; continuous convulsions', consider: ['Epilepsy', 'Status epilepticus', 'Alcohol or other sedative withdrawal'], go: ['epi', 'sub'] },
     { present: 'Agitated or aggressive behaviour', consider: [], go: ['dem', 'psy', 'sub'] },
     { present: 'Smell of alcohol on the breath, slurred speech, uninhibited behaviour; disturbed level of consciousness, cognition, perception, affect or behaviour', consider: ['Acute alcohol intoxication'], go: ['sub'] },
-    { present: 'Tremor in the hands, sweating, vomiting, raised pulse and blood pressure, agitation, headache, nausea, anxiety; seizure and confusion in severe cases', consider: ['Alcohol withdrawal', 'Alcohol withdrawal delirium'], go: ['sub'] },
+    { present: 'Shaking hands, sweating, nausea or vomiting, fast pulse and high blood pressure, headache, anxiety and agitation; when severe, seizure and confusion', consider: ['Alcohol withdrawal', 'Alcohol withdrawal delirium'], go: ['sub'] },
     { present: 'Unresponsive or minimally responsive, slow respiratory rate, pinpoint pupils', consider: ['Sedative overdose or intoxication'], go: ['sub'] },
-    { present: 'Dilated pupils, excited, racing thoughts, disordered thinking, strange behaviour, recent use of cocaine or other stimulants, raised pulse and blood pressure, aggressive, erratic or violent behaviour', consider: ['Acute stimulant intoxication or overdose'], go: ['sub'] }
+    { present: 'Cocaine or another stimulant taken recently, with dilated pupils, excitement, racing or disordered thoughts, fast pulse, high blood pressure, and strange, erratic, aggressive or violent behaviour', consider: ['Acute stimulant intoxication or overdose'], go: ['sub'] }
   ]
 };
 
@@ -94,9 +94,9 @@ MG.add('mc', 'guide', {
 
     { id: 'adult', title: 'Depression, psychoses and epilepsy', body: [
       { table: { head: ['Common presentation', 'Condition'], rows: [
-        ['Many persistent **physical symptoms with no clear cause**. Low energy, fatigue, sleep problems. Persistent sadness or depressed mood, anxiety. **Loss of interest or pleasure** in activities that are normally pleasurable.', '**Depression (DEP)**'],
-        ['Marked behavioural change, **neglecting usual responsibilities**. Agitated or aggressive behaviour, decreased or increased activity. **Fixed false beliefs** not shared by others in the person\'s culture. **Hearing voices or seeing things** that are not there. **Lack of realization** that one has mental health problems.', '**Psychoses (PSY)**'],
-        ['Convulsive movement, fits or seizures. **During**: loss of or impaired consciousness, stiffness, rigidity, tongue bite, injury, incontinence of urine or faeces. **After**: fatigue, drowsiness, sleepiness, confusion, abnormal behaviour, headache, muscle aches, or **weakness on one side of the body**.', '**Epilepsy (EPI)**']
+        ['Many **physical symptoms with no clear cause** that do not go away. Tiredness, low energy, poor sleep. Lasting sadness or low mood, or anxiety. **No interest or pleasure** in things once enjoyed.', '**Depression (DEP)**'],
+        ['Marked behavioural change, **neglecting usual responsibilities**. Agitation or aggression, or being much more or less active. **Fixed false beliefs** that people of the same culture do not hold. **Hearing voices or seeing things** that others cannot. **No awareness** of being unwell.', '**Psychoses (PSY)**'],
+        ['Convulsive movement, fits or seizures. **During**: unconscious or not fully conscious, stiff or rigid, with a bitten tongue, another injury, or urine or stool passed. **After**: tired, drowsy or confused, odd behaviour, headache, aching muscles, or **one side of the body weak**.', '**Epilepsy (EPI)**']
       ] } },
       { tip: 'Anxiety is listed under depression in the Master Chart, and unexplained physical symptoms are a depression presentation. Symptoms that do not meet the criteria for depression are handled in Other Significant Mental Health Complaints.' }
     ], check: [
@@ -111,7 +111,7 @@ MG.add('mc', 'guide', {
         ['**Health worker**, in a child seen for physical complaints or a general check', 'A problem with development, emotions or behaviour (inattention, overactivity, repeated defiant, disobedient and aggressive behaviour). **Risk factors**: malnutrition, abuse or neglect, frequent illness, chronic disease such as HIV/AIDS or a history of difficult birth.'],
         ['**Carer**', 'Difficulty keeping up with peers or with daily activities normal for age. Behaviour: too active, aggressive, frequent or severe tantrums, wanting to be alone too much, refusing regular activities or school.'],
         ['**Teacher**', 'Easily distracted, disruptive in class, often in trouble, difficulty completing school work.'],
-        ['**Community health or social services worker**', 'Rule- or law-breaking behaviour, physical aggression at home or in the community.']
+        ['**Community health or social services worker**', 'Breaking rules or laws, or being physically aggressive, whether at home or outside it.']
       ] } },
       '**Dementia (DEM)** presents with four features.',
       { ul: [
@@ -154,13 +154,13 @@ MG.add('mc', 'guide', {
       'The emergency table was new in version 2.0. It helps you spot emergencies and tells you which module holds the management.',
       { table: { head: ['Emergency presentation', 'Condition to consider', 'Go to'], rows: [
         ['Act of self-harm with **signs of poisoning or intoxication**, bleeding from a self-inflicted wound, loss of consciousness or extreme lethargy', 'Medically serious act of self-harm', 'SUI'],
-        ['Current thoughts, plan or act of self-harm or suicide, or a history of these in a person who is now **extremely agitated, violent, distressed or lacks communication**', 'Imminent risk of self-harm or suicide', 'SUI'],
+        ['Current thoughts, plan or act of self-harm or suicide, or a history of these when the person is now **very agitated, violent, distressed or not communicating**', 'Imminent risk of self-harm or suicide', 'SUI'],
         ['Acute convulsion with loss of or impaired consciousness. **Continuous convulsions**.', 'Epilepsy. Status epilepticus. Alcohol or other sedative withdrawal.', 'EPI, SUB'],
         ['**Agitated or aggressive behaviour**', '', 'DEM, PSY, SUB'],
         ['Smell of alcohol on the breath, slurred speech, uninhibited behaviour; disturbed consciousness, cognition, perception, affect or behaviour', 'Acute alcohol intoxication', 'SUB'],
-        ['**Tremor in the hands**, sweating, vomiting, raised pulse and blood pressure, agitation, headache, nausea, anxiety; **seizure and confusion in severe cases**', 'Alcohol withdrawal. Alcohol withdrawal delirium.', 'SUB'],
+        ['**Shaking hands**, sweating, nausea or vomiting, fast pulse and high blood pressure, headache, anxiety and agitation; when severe, **seizure and confusion**', 'Alcohol withdrawal. Alcohol withdrawal delirium.', 'SUB'],
         ['Unresponsive or minimally responsive, **slow respiratory rate, pinpoint pupils**', 'Sedative overdose or intoxication', 'SUB'],
-        ['**Dilated pupils**, excited, racing thoughts, disordered thinking, strange behaviour, recent use of cocaine or other stimulants, raised pulse and blood pressure, aggressive, erratic or violent behaviour', 'Acute stimulant intoxication or overdose', 'SUB']
+        ['Cocaine or another stimulant taken recently, with **dilated pupils**, excitement, racing or disordered thoughts, fast pulse, high blood pressure, and strange, erratic, aggressive or violent behaviour', 'Acute stimulant intoxication or overdose', 'SUB']
       ] } },
       { tip: 'Pupils help to separate two substance emergencies: **pinpoint** with slow breathing suggests sedative overdose, and **dilated** with excitement and raised pulse suggests stimulant intoxication.' }
     ], check: [
@@ -206,7 +206,7 @@ MG.add('mc', 'cards', {
     { id: 'k02', tag: 'Depression', q: 'What are the four common presentations of depression?', a: 'Many persistent physical symptoms with no clear cause; low energy, fatigue and sleep problems; persistent sadness or depressed mood and anxiety; loss of interest or pleasure.' },
     { id: 'k03', tag: 'Psychoses', q: 'What are the five common presentations of psychoses?', a: 'Marked behavioural change with neglect of responsibilities; agitated or aggressive behaviour, decreased or increased activity; fixed false beliefs; hearing voices or seeing things; lack of realization of having mental health problems.' },
     { id: 'k04', tag: 'Epilepsy', q: 'What may be seen during a convulsion?', a: 'Loss of or impaired consciousness, stiffness, rigidity, tongue bite, injury, and incontinence of urine or faeces.' },
-    { id: 'k05', tag: 'Epilepsy', q: 'What may be seen after a convulsion?', a: 'Fatigue, drowsiness, sleepiness, confusion, abnormal behaviour, headache, muscle aches, or weakness on one side of the body.' },
+    { id: 'k05', tag: 'Epilepsy', q: 'What may be seen after a convulsion?', a: 'Tiredness, drowsiness, confusion, odd behaviour, headache, aching muscles, or weakness of one side of the body.' },
     { id: 'k06', tag: 'Child and adolescent', q: 'Which risk factors in a child prompt assessment?', a: 'Malnutrition, abuse or neglect, frequent illness, and chronic disease such as HIV/AIDS or a history of difficult birth.' },
     { id: 'k07', tag: 'Child and adolescent', q: 'What might a teacher report?', a: 'A child who is easily distracted, disruptive in class, often in trouble, or has difficulty completing school work.' },
     { id: 'k08', tag: 'Dementia', q: 'What are the four common presentations of dementia?', a: 'Decline in memory and orientation; mood or behaviour problems such as apathy or irritability; loss of emotional control; difficulty with usual work, domestic or social activities.' },
