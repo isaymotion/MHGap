@@ -144,7 +144,7 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 
 1. She reviews the ten nurse handouts before giving them out, above all the lines marked †.
 2. By hand, on a real iPhone: top bar, Print from the installed app, backup export and import, Offline copy.
-3. **Open, for Dr. Navarro: rectal diazepam in children.** WHO 2016 (page 54) gives 1 mg per year of age, which the app and case epi c13 follow (4 mg at age 4). The reviewer noted from general knowledge that many paediatric protocols use about 0.5 mg/kg rectally, which is higher. Not looked up yet. Decide whether to add a note with a source.
+3. **Open, for Dr. Navarro: rectal diazepam in children.** WHO 2016 (page 54) gives 1 mg per year of age, which the app and case epi c13 follow (4 mg at age 4). Other guides give more: WHO Pocket Book of Hospital Care for Children (chart 9, https://www.ncbi.nlm.nih.gov/books/NBK154450/) 0.1 ml/kg of 10 mg/2 ml, so 0.5 mg/kg, and 1.5 ml (7.5 mg) at 3 to under 5 years; MSF Essential drugs 0.5 mg/kg, maximum 10 mg. Read from search results on 24 Dec 2026, not from the full pages. Proposed: show them side by side, as was done for adult glucose. The app is unchanged until she decides. If approved, edit ch-epi.js (emergency table, helper, cards, case c13) together, and check the emergency card.
 4. Optional: Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
 5. At every release: recheck `data/hotlines.js` and its `checked` date.
 
