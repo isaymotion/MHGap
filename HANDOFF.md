@@ -1,13 +1,13 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after version 1.6.2 (pass 7 plus Dr. Navarro's decisions).
+Updated 24 December 2026, after version 1.7.0 (pass 8, the last planned pass).
 
 ## 1. Project and audience
 
 - **What:** a chapter-by-chapter study web app on the WHO mhGAP programme, modelled on the Kaplan Study app, for psychiatry residents (and later nurses) at Mariveles Mental Wellness and General Hospital.
 - **Owner:** Isabella Navarro, MD.
 - **Repo:** `isaymotion/MHGap`, branch `main` (the published site), branch `dev-tools` (this file and the tools; never published).
-- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.6.2 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
+- **Live URL:** https://isaymotion.github.io/MHGap/. GitHub Pages is on. Version 1.7.0 pushed to `main` on 24 Dec 2026. sw.js can come back from a cache for about 15 minutes, so check `data/app-meta.js` when confirming a release.
 - **Sources:** (a) mhGAP guideline, 3rd edition, WHO 2023, 184 pages, CC BY-NC-SA 3.0 IGO; (b) mhGAP Intervention Guide 2.0, WHO 2016, 174 pages, **all rights reserved**.
 
 ## 2. Fixed rules
@@ -19,17 +19,17 @@ Updated 24 December 2026, after version 1.6.2 (pass 7 plus Dr. Navarro's decisio
 - **Licence:** 2023 guideline text may be quoted with citation (recs, glossary). Intervention Guide content is written **in the app's own words**; no copied pages, figures or flowchart images. App stays non-commercial (no Ko-fi link), cites WHO, says WHO does not endorse it.
 - Where the 2016 guide and the 2023 guideline differ, show the 2023 recommendation with an "Updated 2023" note (`{ note: '...' }` block).
 - "Beyond mhGAP" panels (DSM-5-TR, Kaplan, Stahl) are labelled by source and kept apart from WHO text. Their content comes from her own apps (`isaymotion/DSMVapp`, `KaplanStudy`, `Stahl`), cloned for reference; the books are not attached.
-- Tagalog links to Usap Tayo: **not approved yet**. Nurse handouts: approved, in pass 8.
+- Tagalog links to Usap Tayo: **not approved yet**. Nurse handouts: approved, built in 1.7.0.
 - User preferences: subagents for simpler tasks (Claude keeps design, clinical content and final review); a copy-pastable handoff every 2 messages; replies short (she reads on a phone).
 - Push to `main` after each pass. She approved this.
 
 ## 3. Architecture and data formats
 
-Plain HTML/CSS/JS, no build step. `js/app.js` is the shared shell; `js/study.js` holds every study screen and registers through `window.MG_APP(api)`, which app.js calls just before the first route.
+Plain HTML/CSS/JS, no build step. `js/app.js` is the shared shell; `js/study.js` holds the chapter screens and registers through `window.MG_APP(api)`, which app.js calls just before the first route. `js/tools.js` holds the cross-chapter screens (exam, mistakes, bookmarks, medicines, library, refer, first line, changes, handouts); study.js calls `window.MG_TOOLS(api, helpers)`.
 
 ```
 index.html  css/app.css  sw.js  manifest.webmanifest  offline-files.json
-js/app.js  js/study.js  js/skins.js  js/offline.js
+js/app.js  js/study.js  js/tools.js  js/skins.js  js/offline.js
 data/modules.js   MG.mods (11 chapters, ready flag, recs: guideline module codes), MG.add, MG_DECKS
 data/recs.js      MG_RECS (74 entries), MG_REC_MODULES
 data/glossary.js  MG_GLOSSARY (75), MG_ABBR (47)
@@ -37,10 +37,11 @@ data/grade.js     MG.add('grade','guide',...) primer
 data/ch-ecp.js  data/ch-mc.js (also window.MG_MASTER for the lookup)
 data/ch-dep.js  data/ch-psy.js  data/ch-epi.js  data/ch-cmh.js  data/ch-dem.js  data/ch-sub.js  data/ch-oth.js (OTH + 2023 ANX and STR)
 data/ch-sui.js  data/ch-imp.js  data/emergency.js (window.MG_EMERGENCY: pointers for the emergency cards)
+data/tools.js  (MG_MEDS, MG_PSYCHOSOCIAL, MG_REFER, MG_FIRSTLINE, MG_HANDOUTS)
 data/hotlines.js  (window.MG_HOTLINES: Philippine crisis numbers, not WHO text)
 ```
 
-Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: a stage key: assess, manage or follow; `epi`, `sub` and `sui` also have emergency, which opens first), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/emergency/<card id>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`.
+Routes: `#/modules`, `#/m/<id>/<guide|helper|hy|cards|quiz|recs>/<arg>` (helper arg: a stage key: assess, manage or follow; `epi`, `sub` and `sui` also have emergency, which opens first), `#/recs/<ID or MODULE>`, `#/chart/<common|emergency>`, `#/emergency/<card id>`, `#/grade`, `#/glossary`, `#/review`, `#/sources`, `#/exam/<run|result>`, `#/mistakes/practice`, `#/saved`, `#/card/<mod>/<deck>/<id>`, `#/medicines/<id>`, `#/psychosocial/<slug>`, `#/refer/<mod>`, `#/first/<condition>/<position>`, `#/changes/<mod>`, `#/handouts/<id>`.
 
 Chapter file (`data/ch-<id>.js`):
 
@@ -74,6 +75,15 @@ MG.add('dep', 'helper', { source: '...',
 
 Emergency cards (`data/emergency.js`, screen `#/emergency`): 13 cards in 4 groups. Steps and doses are **not** typed there; each part points at a chapter's helper node (`['epi','eIv','Own title']`) or guide block (`{ sec, has }`, `{ sec, list, item }`). Edit the chapter and the card follows. Only `first` (the "Check first" box) and `see: { text }` are written in the file; no `first` line repeats a dose since 1.6.1. The card shows only a node's `items` and `note`, never its `next`, `hint` or `list`, so nothing vital may live only there. Renaming a helper node or section id breaks a card; `check_content.js` catches it.
 
+Cross-chapter screens (`data/tools.js`; the field guide is in its comments):
+
+- **Medicines hold no doses.** Each entry points at rows, columns, tables or callouts of the chapters. Edit the chapter and the medicine follows. `MG_MEDCHECK()` in the browser lists broken pointers; `qa_tools.py` runs it. Renaming a section, a callout title or the first cell of a medicine row can break one.
+- **First-line helper:** bookmarks point at the position in the list, so add new situations at the end.
+- **Handouts:** no doses. A line ending in † is general nursing practice, not WHO text; the printed footer explains the sign. Each must print on one page, A4 and Letter (`qa_tools.py` checks).
+- In the library, Offer = strong and Consider = conditional; `check_content.js` compares the word with the recommendation.
+
+Storage keys added in 1.7.0 (all under `mgs:v1:`, all in the backup): `marks` (bookmarks by route), `mistakes` (by card key), `exams` (last 20 scores), `examLast`, `examRun` (exam in progress).
+
 `beyond` panels go in one last guide section, id `beyond`, titled "Beyond mhGAP", never mixed into WHO sections.
 
 Decks shown: core (Key points), recs (Recommendations), dx (Assessment), pharm (Medicines), cases (Clinical cases). Choices are shuffled at display, so answer position does not matter. Pre-test and post-test use the first 8 cases.
@@ -102,6 +112,7 @@ mkdir -p ../src && pdftotext -layout <guideline.pdf> ../src/mhgap.txt && pdftote
 python3 $S/make_offline_list.py . && python3 $S/check_sw.py . && python3 $S/check_design.py . --browser && rm -rf _qa
 python3 -m http.server 8765 &                     # from the app folder
 node ../devtools/tools/check_content.js .          # ids, answers, helper graph, links; expect PASS
+QA_DIR=../qa python3 ../devtools/tools/qa_tools.py   # 1.7.0 screens, printing, backup round trip, offline; expect "ERRS []"
 QA_DIR=../qa python3 ../devtools/tools/qa.py      # expect "ERRS []", jump "6 of 11", "emergency cards 14 broken 0" (13 plus the hotlines card), recs "3 of 74 entries"
 ```
 
@@ -122,23 +133,34 @@ Passing: both check scripts print PASS; qa.py ends with `ERRS []`. qa.py clicks 
 | 7 | ch 9 Self-harm and suicide (SUI); emergency cards; ch 11 Implementation, methods, OVE | **Done, v1.6.0** |
 | 7b | 1.6.1: hotlines, both diazepam doses for stimulants | **Done, v1.6.1** |
 | 7c | 1.6.2: phenobarbital child maximum corrected | **Done, v1.6.2** |
-| 8 | Board-style exam, mistakes, medicines table, psychosocial library, primary care vs specialist, first-line helper, what changed since 2015, bookmarks, nurse handouts, final QA | Next |
+| 8 | Board-style exam, mistakes, bookmarks, medicines, psychosocial library, here or refer, first-line helper, what changed, nurse handouts, hotline recheck, whole-app review | **Done, v1.7.0** |
 
-Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters are ready. Not built yet: everything in pass 8.
+Step helper and Beyond mhGAP panels are built (pass 2) and expected in every clinical chapter. All 11 chapters and all planned screens are ready.
 
-## 7. Next steps (pass 8, the last)
+## 7. Next steps
 
-Code and layout first; most content already exists in the chapter files, so read it from there (as the emergency cards do) instead of retyping it. The PDFs are needed only to check a doubtful point.
+1. **Dr. Navarro to decide three doses** (section 7b). Nothing was changed.
+2. She reviews the ten nurse handouts before giving them out, above all the lines marked †.
+3. By hand, on a real iPhone: top bar, Print from the installed app, backup export and import, Offline copy.
+4. Optional: more cases, Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
+5. At every release: recheck `data/hotlines.js` and its `checked` date.
 
-1. Board-style exam: mixed cases from all chapters, timed or untimed, scored, with a mistakes list (cards and cases answered wrong).
-2. Medicines table: one searchable screen from the chapter medicine sections, with 2023 changes marked.
-3. Psychosocial interventions library, and a primary care vs specialist view (what to do here, when to refer).
-4. First-line helper, and "What changed since 2015" (gather the `updates` sections and the `new` and `update` recommendations).
-5. Bookmarks (new storage key under `mgs:v1:`, included in backup).
-6. Nurse handouts, one page each, printable (approved). Tagalog links to Usap Tayo are still not approved.
-7. Recheck every number in `data/hotlines.js`, and update its `checked` date.
-8. Final QA: whole-app check by an independent reviewer, backup export and import by hand, offline copy, top bar on a real iPhone.
-9. Release as **1.7.0** (or 2.0.0 if she wants to mark completion), cache name to match. Pass 8 may be split in two.
+### 7b. Odd 2016 doses checked against WHO mhGAP-IG 1.0 (2010), 24 Dec 2026
+
+Source: https://www.cfpc.ca/CFPC/media/Resources/Mental-Health/WHO-mhGAP-intervention-guide.pdf (a copy of the 2010 guide; read as text, not as page images).
+
+| 2016 prints | 2010 prints | Status |
+|---|---|---|
+| I.v. glucose, adult: 5 ml of 50% (p. 57) | The same (p. 32) | **Open.** Not settled by 2010. MSF: 1 ml/kg of 50%; other guides: 50 ml of 50% |
+| Phenobarbital i.v. "over 100 mg/min" (p. 56) | "rate of 100 mg / minute" (p. 33) | Settled: a rate, as shown |
+| Phenobarbital adult: up 2.5 to 5 mg a week (p. 66) | 60 mg for 2 weeks, 120 mg for 2 months, then 180 mg (p. 38) | **Open.** Likely misprint |
+| Phenytoin child: up 5 mg/kg every 3 to 4 weeks (p. 66) | Steps of 25 to 30 mg; maintenance 3 to 8 mg/kg, maximum 300 mg (p. 38) | **Open.** Likely too big: one step passes the 2010 range |
+| Lofexidine 0.1 to 0.15 mg three times a day (p. 121) or 0.4 to 0.6 mg twice a day (p. 127) | 0.1 to 0.15 mg three times a day, for both drugs (p. 72) | App keeps the table. WHO's opioid guideline (2009) gives 0.4 to 0.6 mg twice a day, maximum 2.4 mg |
+| Diazepam for stimulants: two doses | "Titrated", no figure (p. 66) | Decided: both listed |
+| Withdrawal delirium: when to add an antipsychotic | Diazepam first; antipsychotic if psychosis persists (pp. 58, 64) | Supports the app |
+| Thiamine 100 mg: 5 days or no end date | 5 days or longer in withdrawal; daily in dependence (pp. 61, 64) | Both fit |
+| Maintenance only after detoxification? | An alternative to withdrawal (p. 72) | Supports the app |
+| Naloxone with normal pupils (p. 109) | Pinpoint pupils only (p. 66) | App follows 2016, with its note |
 
 ## 8. Pitfalls learned
 
@@ -185,6 +207,11 @@ Code and layout first; most content already exists in the chapter files, so read
 - Marked "Updated 2023" in pass 7: safety planning-**type** interventions with follow-up or support (SUI1), stand-alone digital interventions (SUI3), no recommendation on stand-alone media campaigns (SUI2, shown also beside the 2016 advocacy advice in IMP), support for carers in psychosis and bipolar disorder (OVE1). The 2016 SUI protocols are not replaced.
 - **Diazepam for stimulant intoxication, decided by Dr. Navarro 24 Dec 2026: list both doses.** 5 to 10 mg p.o., i.v. or rectally, titrated (IG pages 111, 113); 10 to 20 mg p.o., repeated as needed (page 45), and every 2 hours (table, page 126). Both now stand together in ch-psy.js (agitation table, check, high yield, `rAgit`) and ch-sub.js (agitated, confused, medicines, high yield, `eStim`, `eStim2`, case c09). Keep them together if you edit one.
 - The helpers' "Manage the suicide risk first" links now open `#/m/sui/helper` (Emergency stage), not the study guide.
+- Pass 8 hotline recheck, 24 Dec 2026: all numbers confirmed (NCMH: Quezon City government, SunStar Sept 2026, Inquirer Dec 2026; In Touch: its own crisis line page; Hopeline and Tawag Paglaum: listings). In Touch numbers now show Smart or Globe.
+- Pass 8 reviews (two independent subagents, Sonnet). **Clinical:** no wrong dose. Fixed: focal seizures jumped to lacosamide after one failure; eclampsia missing from "Convulsing now"; pregnancy, age, stroke-risk and "no more than 2 doses" cautions missing from cards read alone; missing † marks; about 30 passages of 13 or more words too close to the 2016 text (chapters 1 to 5 and 7). Two side-effect lists in ch-epi.js still match, and shorter runs of 10 to 12 words remain, mostly symptom lists. Not compared line by line: Master Chart, implementation chapter, CMH assessment pages, 2023 evidence narrative. **Function:** fixed lost place on Back, exam deleted without a question, Back after finishing, damaged stored values, focus, search by screen name.
+- `window.MG_BACK` (set in app.js `route()`) is true when a page is redrawn or reached with back or forward. Screens with cards use `openSet(screen, id)` and `data-open="screen/id"` to keep them open.
+- Pocket LCD and OLED colour themes: status colours are too faint for small text, so callout titles and the Strong chip use the ink colour there. `js/skins.js` is shared, so the other apps may have the same problem.
+- Mood stabilizers: the 2016 pregnancy and breastfeeding warning (IG pages 39, 43) now stands in `ch-psy.js`, section `stabilizers`.
 - **Crisis hotlines approved by Dr. Navarro, 24 Dec 2026.** One list in `data/hotlines.js`, shown by the `{ hotlines: true }` block (chapter 9, section `hotlines`) and by `hotlines: true` on an emergency group; labelled "Not WHO text", with tap-to-call links. Sources checked 24 Dec 2026: NCMH (ncmh.gov.ph contact page, as shown in search; PIA; GMA), In Touch (in-touch.org), 911 (DILG), Hopeline (several listings and news, not its own site), Tawag Paglaum (listings only). Left out because sources disagree or are old: Hopeline 2919, Tawag Paglaum Globe number, NCMH 0908-639-2672 and (02) 7989-8727. No one has test-called them.
 - mhGAP has no medicine for tobacco dependence; varenicline, nicotine replacement and bupropion appear only in Beyond mhGAP.
 - `shy()` in study.js now also covers benzodiazepine, buprenorphine, acamprosate and hallucinogens. When you add a pair, raise the loop limit (now 21).
@@ -198,7 +225,7 @@ Code and layout first; most content already exists in the chapter files, so read
 
 ## 9. Files to re-attach
 
-Pass 8 is mostly code. Attach these only to check a doubtful point or to add content:
+Attach these only to check a doubtful point or to add content:
 
 - `MH_Gap.pdf` (mhGAP guideline 2023)
 - `MH_Gap_IG.pdf` (mhGAP Intervention Guide 2.0)

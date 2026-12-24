@@ -24,4 +24,15 @@ if(fs.existsSync(path.join(app,'data/emergency.js'))){load('emergency.js');let n
   const s=sec(p.sec);if(!s)return false;if(p.has)return s.body.some(b=>typeof b==='string'&&b.replace(/\*\*/g,'').includes(p.has));const l=s.body.filter(b=>b.ul)[p.list];return !!l&&(p.item==null||!!l.ul[p.item]);};
  ctx.window.MG_EMERGENCY.forEach(g=>g.cards.forEach(c=>{n++;if(E.has(c.id))err('emergency','dup',c.id);E.add(c.id);if(!sec([c.mod,c.section]))err('emergency',c.id,'section');[c.see].concat(c.parts).forEach(p=>{if(!ok(p))err('emergency',c.id,JSON.stringify(p));});}));
  console.log('emergency',n+' cards');}
+// cross-chapter screens (data/tools.js): sections, recommendations and glossary terms must exist. Medicine pointers are checked in the browser (MG_MEDCHECK, qa.py)
+if(fs.existsSync(path.join(app,'data/tools.js'))){load('glossary.js');load('tools.js');const W=ctx.window;
+ const sec=(w,m,s)=>{if(!(((MG.data[m]||{}).guide||{sections:[]}).sections.some(x=>x.id===s)))err(w,'section',m,s);},rec=(w,id)=>{if(!R.some(r=>r.id===id))err(w,'rec',id);};
+ const uniq=(w,a)=>{if(new Set(a).size!==a.length)err(w,'duplicate id');};
+ uniq('meds',W.MG_MEDS.map(m=>m.id));uniq('handouts',W.MG_HANDOUTS.map(m=>m.id));
+ W.MG_PSYCHOSOCIAL.forEach(g=>g.items.forEach(x=>{if(x.gl?!W.MG_GLOSSARY.some(t=>t.term===x.gl):!x.what)err(x.n,'no definition');x.who.forEach(w=>{if(w[2])rec(x.n,w[2]);else sec(x.n,...w[3].split('/'));if(w[2]){const r=R.find(r=>r.id===w[2]);if(r&&(w[1]==='Offer')!==(r.strength==='Strong')&&!/CAMH3.3/.test(r.id))err(x.n,w[2],w[1],r.strength);}});x.how.forEach(h=>sec(x.n,h[0],h[1]));}));
+ W.MG_REFER.forEach(r=>[].concat(r.here,r.ask,r.now).forEach(l=>sec('refer '+l[0],r.mod,l[1])));
+ W.MG_FIRSTLINE.forEach(c=>c.cases.forEach(k=>{sec(k.n,...k.sec);k.recs.forEach(id=>rec(k.n,id));}));
+ W.MG_HANDOUTS.forEach(h=>sec(h.id,...h.sec));
+ (function walk(o,w){if(typeof o==='string'){if((o.match(/\*\*/g)||[]).length%2)err(w,'bold',o);if(/\u2014/.test(o))err(w,'dash',o);}else if(o&&typeof o==='object')for(const k in o)walk(o[k],w+'.'+k);})([W.MG_MEDS,W.MG_PSYCHOSOCIAL,W.MG_REFER,W.MG_FIRSTLINE,W.MG_HANDOUTS],'tools');
+ console.log('tools',W.MG_MEDS.length+' medicines',W.MG_FIRSTLINE.reduce((n,c)=>n+c.cases.length,0)+' first-line situations',W.MG_HANDOUTS.length+' handouts');}
 console.log(bad?'FAIL '+bad:'PASS');process.exit(bad?1:0);
