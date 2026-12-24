@@ -79,6 +79,15 @@ window.MG_APP = function (api) {
   function R(s) { return gloss(rich(s)); }
   // long medicine names get a soft hyphen in tables, so narrow phone columns never split them mid-syllable
   function shy(h) { return h.replace(/\b(carba)(mazepine)|\b(chlor)(promazine)|\b(pheno)(barbital)|\b(trihexy)(phenidyl)|\b(fluphen)(azine)|\b(methyl)(phenidate)|\b(benzo)(diazepine)|\b(bupre)(norphine)|\b(acam)(prosate)|\b(hallu)(cinogens)/gi, function () { var a = arguments, i; for (i = 1; i < 21; i += 2) if (a[i]) return a[i] + '&shy;' + a[i + 1]; return a[0]; }); }
+  // Philippine crisis lines (data/hotlines.js): local information, kept apart from WHO text
+  var HOT = window.MG_HOTLINES || { lines: [] };
+  function hotlines() {
+    return '<aside class="hot" aria-label="Crisis hotlines in the Philippines">' + HOT.lines.map(function (l) {
+      return '<div class="hot__i"><p class="hot__n">' + esc(l.name) + '</p><p class="hot__a">' + rich(l.about) + '</p><div class="hot__b">' + l.nums.map(function (n) {
+        return '<a class="hot__t" href="tel:' + esc(n[1]) + '"><strong>' + esc(n[0]) + '</strong>' + (n[2] ? '<span>' + esc(n[2]) + '</span>' : '') + '</a>'; }).join('') + '</div></div>'; }).join('') +
+      '<p class="hot__f">Not WHO text. Numbers checked ' + esc(HOT.checked) + '. Lines can change: if one does not connect, try the next.</p></aside>';
+  }
+  function hotText() { return 'crisis hotline helpline suicide ' + HOT.lines.map(function (l) { return l.name + ' ' + plain(l.about) + ' ' + l.nums.map(function (n) { return n[0]; }).join(' '); }).join(' '); }
   function block(b) {
     if (typeof b === 'string') return '<p>' + R(b) + '</p>';
     if (b.ul) return '<ul>' + b.ul.map(function (x) { return '<li>' + R(x) + '</li>'; }).join('') + '</ul>';
@@ -89,6 +98,7 @@ window.MG_APP = function (api) {
     if (b.note) return '<div class="callout callout--upd"><p class="callout__title">' + esc(b.title || 'Updated 2023') + '</p>' + R(b.note) + '</div>';
     if (b.dodont) return '<div class="dodont"><div class="dodont__c dodont__c--do"><p class="dodont__t">Do</p><ul>' + b.dodont['do'].map(function (x) { return '<li>' + R(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="dodont__c dodont__c--dont"><p class="dodont__t">Do not</p><ul>' + b.dodont.dont.map(function (x) { return '<li>' + R(x) + '</li>'; }).join('') + '</ul></div></div>';
+    if (b.hotlines) return hotlines();
     if (b.beyond) return '<aside class="beyond" aria-label="Beyond mhGAP, from ' + esc(b.beyond.src) + '"><p class="beyond__k">Beyond mhGAP<span class="beyond__src">' + esc(b.beyond.src) + '</span></p><p class="beyond__t">' + esc(b.beyond.title) + '</p><ul>' +
       b.beyond.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul><p class="beyond__f">Not WHO text. ' + esc(b.beyond.from) + '.</p></aside>';
     return '';
@@ -99,6 +109,7 @@ window.MG_APP = function (api) {
     if (b.table) return b.table.rows.map(function (r) { return r.map(plain).join(' '); }).join(' ');
     if (b.tip || b.note) return plain(b.tip || b.note);
     if (b.dodont) return b.dodont['do'].concat(b.dodont.dont).map(plain).join(' ');
+    if (b.hotlines) return hotText();
     if (b.beyond) return b.beyond.src + ' ' + b.beyond.title + ' ' + b.beyond.items.map(plain).join(' ');
     return '';
   }
@@ -632,7 +643,8 @@ window.MG_APP = function (api) {
   VIEWS.emergency = function (id) {
     return '<div class="wrap page empage"><header class="page__head"><h1>Emergency cards</h1><p>Tap a card to open it. The steps and doses are read from the chapters, so they always match.</p></header>' +
       '<div class="callout callout--caution"><p class="callout__title">For study</p>Confirm every dose against your hospital\'s protocol and current labelling. Start with airway, breathing and circulation.</div>' +
-      EMERG.map(function (g) { return '<h2 class="sub">' + esc(g.group) + '</h2><div class="emgroup">' + g.cards.map(function (c) { return emCard(c, c.id === id); }).join('') + '</div>'; }).join('') +
+      EMERG.map(function (g) { return '<h2 class="sub">' + esc(g.group) + '</h2><div class="emgroup">' + g.cards.map(function (c) { return emCard(c, c.id === id); }).join('') +
+        (g.hotlines ? '<details class="card emcard" id="em-hotlines"' + (id === 'hotlines' ? ' open' : '') + '><summary><span class="emcard__t">Crisis hotlines (Philippines)</span></summary><div class="emcard__b">' + hotlines() + '</div></details>' : '') + '</div>'; }).join('') +
       '<p class="src">Source: mhGAP Intervention Guide 2.0 (WHO, 2016), in the app\'s own words, with 2023 guideline updates marked. <a href="#/chart/emergency">Emergency presentations in the Master Chart</a></p></div>';
   };
   AFTER.emergency = function (id) { var t = id && document.getElementById('em-' + id); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); };

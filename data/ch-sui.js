@@ -15,7 +15,7 @@ MG.add('sui', 'guide', {
   ],
   sections: [
     { id: 'overview', title: 'Overview: who to ask', body: [
-      { title: 'Before you read', tip: 'This chapter can be hard to read, for anyone. If it touches something of your own, stop, and talk to a person you trust or a mental health professional.' },
+      { title: 'Before you read', tip: 'This chapter can be hard to read, for anyone. If it touches something of your own, stop, and talk to a person you trust or a mental health professional. In the Philippines you can call the NCMH Crisis Hotline, **1553**, at any hour.' },
       { table: { head: ['Term', 'Meaning'], rows: [
         ['**Suicide**', 'Deliberately ending one\'s own life'],
         ['**Self-harm**', 'The **broader** term: intentional self-inflicted poisoning or injury, **with or without** the intent to die']
@@ -172,7 +172,7 @@ MG.add('sui', 'guide', {
         'Family, friends and others **monitor closely for as long as the risk lasts**.',
         '**Restrict access to means** while there are thoughts or plans: pesticides and other toxic substances, prescription medicines, firearms.',
         '**Informal** resources: relatives, friends, colleagues, religious leaders.',
-        '**Formal** resources, if available: crisis centres and local mental health centres.'
+        '**Formal** resources, if available: crisis centres and local mental health centres. Philippine numbers are in the hotlines section below.'
       ] },
       '**Support the carers**',
       { ul: [
@@ -216,6 +216,15 @@ MG.add('sui', 'guide', {
     ], check: [
       { q: 'How long does follow-up last when the person is improving?', a: '2 years, with less and less contact.' },
       { q: 'What is asked at every contact?', a: 'Suicidal thoughts and plans.' }
+    ] },
+
+    { id: 'hotlines', title: 'Crisis hotlines in the Philippines', body: [
+      'mhGAP asks you to link the person with **formal support**. These are the Philippine lines to give to patients and carers, or to use yourself.',
+      { hotlines: true },
+      { title: 'A number is not a plan', tip: 'With **imminent risk**, a hotline does not replace Protocol 2: remove means, and never leave the person alone. **Call the line together** if you can, and write the number down for the person and the carers.' }
+    ], check: [
+      { q: 'What is the short number of the NCMH Crisis Hotline?', a: '1553, toll-free from a landline. Mobile numbers are listed for Smart and Globe.' },
+      { q: 'Can you give a person at imminent risk a hotline number and send them home?', a: 'No. Protocol 2 comes first: remove means, a secure place, and never alone.' }
     ] },
 
     { id: 'updates', title: 'What changed in 2023', body: [

@@ -17,7 +17,7 @@ window.MG_EMERGENCY = [
     { id: 'eclampsia', title: 'Eclampsia', mod: 'epi', see: { text: 'A convulsion in the second half of pregnancy, or up to 1 week after delivery, with no past epilepsy.' }, section: 'emergency',
       parts: [['epi', 'e1', 'At once'], ['epi', 'eEcl']] }
   ] },
-  { group: 'Self-harm and suicide', cards: [
+  { group: 'Self-harm and suicide', hotlines: true, cards: [
     { id: 'self-harm', title: 'Medically serious act of self-harm', mod: 'sui', see: { chart: 'Medically serious act' }, section: 'serious',
       first: 'Pesticide poisoning: use the next card. Once medically stable, assess the suicide risk (step 2). Keep regular contact and follow up.',
       parts: [['sui', 'eSer', 'At once'], ['sui', 'eCare']] },
@@ -31,7 +31,7 @@ window.MG_EMERGENCY = [
   { group: 'Agitation', cards: [
     { id: 'agitation', title: 'Agitated or aggressive', mod: 'psy', see: { text: 'Agitated or aggressive behaviour, whatever the cause. Attempt to communicate, and look for the cause.' }, section: 'agitation',
       parts: [['psy', 'rAgit', 'Assess while you talk'], { sec: ['psy', 'agitation'], list: 0, item: 0, title: 'After haloperidol' }],
-      first: 'Do not give diazepam to a person who is already sedated. Stimulant intoxication: the substance use module gives a lower diazepam dose, 5 to 10 mg, titrated. See the stimulant card below.' }
+      first: 'Do not give diazepam to a person who is already sedated. Stimulant intoxication: WHO prints two diazepam doses, and both are listed below. Follow your hospital\'s protocol, and see the stimulant card.' }
   ] },
   { group: 'Alcohol and drugs', cards: [
     { id: 'overdose', title: 'Sedated: overdose or intoxication', mod: 'sub', see: { sec: ['sub', 'sedated'], has: 'Suspect sedative intoxication' }, section: 'sedated',

@@ -4,6 +4,15 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.6.1',
+    date: '2026-12-24',
+    title: 'Crisis hotlines, and both diazepam doses',
+    items: [
+      { type: 'content', text: 'Crisis hotlines in the Philippines, in chapter 9 and on the emergency cards. Tap a number to call it.', href: '#/m/sui/guide/hotlines' },
+      { type: 'update', text: 'Stimulant intoxication: both diazepam doses that WHO prints, 5 to 10 mg and 10 to 20 mg, are now listed together, with where each comes from.', href: '#/m/sub/guide/medicines' }
+    ]
+  },
+  {
     version: '1.6.0',
     date: '2026-12-24',
     title: 'Self-harm and suicide, emergency cards, implementation',

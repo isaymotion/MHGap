@@ -593,3 +593,15 @@ body.tabbar-hidden .jump:not(:focus-within):not(:has(details[open])){transform:t
 .emcard h3{margin:16px 0 6px;font:700 1rem/1.35 var(--sans)}
 .emcard ul{margin:0 0 10px;padding-left:20px}.emcard li{margin:6px 0}
 .emcard__first{margin:12px 0 0;background:var(--tint)}
+
+/* crisis hotlines (data/hotlines.js) */
+.hot{margin:4px 0 18px;padding:4px 16px 12px;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--surface)}
+.hot p{margin:0}
+.hot__i{padding:12px 0;border-bottom:1px solid var(--rule)}
+.hot .hot__n{font:700 1rem/1.35 var(--sans)}
+.hot .hot__a{margin:2px 0 8px;font-size:.92rem;color:var(--ink-2)}
+.hot__b{display:flex;flex-wrap:wrap;gap:8px}
+.hot__t{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:6px 14px;border:1px solid var(--rule);border-radius:var(--r-sm);background:var(--tint);color:var(--ink);text-decoration:none;font-family:var(--sans)}
+.hot__t strong{color:var(--accent)}
+.hot__t span{font-size:.78rem;color:var(--ink-2)}
+.hot .hot__f{margin-top:10px;font-size:.85rem;color:var(--ink-2)}

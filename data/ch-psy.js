@@ -90,7 +90,8 @@ MG.add('psy', 'guide', {
       { dodont: { 'do': ['Put safety first and stay calm.', 'Use a calm voice, listen, and give the person time.', 'Look for the source of the problem and for solutions.', 'Involve carers and other staff.', 'Remove anyone who may be a trigger.'], dont: ['Do not laugh at the person.', 'Do not be aggressive back.', 'Do not reach for medicine before the other options have been tried.'] } },
       { table: { head: ['Situation', 'Medicine in the guide', 'Limit'], rows: [
         ['**Psychosis or mania**', 'Haloperidol **2 mg** p.o. or i.m. **every hour**', 'Up to 5 doses (**10 mg**)'],
-        ['**Substance related**: alcohol or sedative withdrawal, stimulant intoxication', 'Diazepam **10 to 20 mg** p.o., repeated as needed', 'See the substance use module (SUB)'],
+        ['**Alcohol or sedative withdrawal**', 'Diazepam **10 to 20 mg** p.o., repeated as needed', 'See the substance use module (SUB)'],
+        ['**Stimulant intoxication**', 'Diazepam, two doses in print: **10 to 20 mg** p.o., repeated as needed (this module), or **5 to 10 mg** p.o., i.v. or rectally, titrated (SUB)', 'Stop when calm and **lightly sedated**. Follow your hospital\'s protocol'],
         ['**Extreme violence**', 'Get help from staff or police. Haloperidol **5 mg i.m.**, repeated in **15 to 30 minutes** if needed. Consult a specialist', '**15 mg**']
       ] } },
       { ul: [
@@ -102,7 +103,7 @@ MG.add('psy', 'guide', {
     ], check: [
       { q: 'What are the first two bedside checks in an agitated person?', a: 'Blood glucose, and vital signs including temperature and oxygen saturation.' },
       { q: 'What is the maximum haloperidol for agitation in psychosis or mania, and in extreme violence?', a: '10 mg (2 mg hourly, up to 5 doses), and 15 mg (5 mg i.m., repeated after 15 to 30 minutes if needed).' },
-      { q: 'Which medicine does the guide use when agitation comes from alcohol withdrawal or stimulants?', a: 'Diazepam 10 to 20 mg by mouth, repeated as needed.' }
+      { q: 'Which medicine does the guide use when agitation comes from alcohol withdrawal or stimulants?', a: 'Diazepam. Withdrawal: 10 to 20 mg by mouth, repeated as needed. Stimulants: 10 to 20 mg by mouth in this module, or 5 to 10 mg, titrated, in the substance use module.' }
     ] },
 
     { id: 'protocols', title: 'Management protocols', body: [
@@ -354,7 +355,7 @@ MG.add('psy', 'highyield', [
     'First checks: **blood glucose**, vital signs and **oxygen saturation**.',
     'Psychosis or mania: haloperidol **2 mg hourly**, maximum **10 mg**.',
     'Extreme violence: haloperidol **5 mg i.m.**, repeat in 15 to 30 minutes, maximum **15 mg**.',
-    'Alcohol or sedative withdrawal, stimulants: **diazepam 10 to 20 mg p.o.**',
+    'Alcohol or sedative withdrawal: **diazepam 10 to 20 mg p.o.** Stimulants: **10 to 20 mg p.o.** (PSY) or **5 to 10 mg**, titrated (SUB).',
     'Acute dystonia from haloperidol: **biperiden**.'
   ] },
   { h: 'Antipsychotics', items: [
@@ -390,7 +391,7 @@ MG.add('psy', 'helper', {
   stages: [['assess', 'Assess', 'a0'], ['manage', 'Manage', 'm1'], ['follow', 'Follow-up', 'f1']],
   nodes: {
     a0: { short: 'Agitated or aggressive now', q: 'Is the person acutely agitated or aggressive?', opts: [['Yes', 'rAgit'], ['No', 'a1']] },
-    rAgit: { title: 'Manage the agitation first', tone: 'warn', items: ['Safety first. Stay calm, listen, and remove possible triggers.', 'Check **blood glucose**, vital signs and **oxygen saturation**. Look for delirium, poisoning, drugs and alcohol.', 'Psychosis or mania: **haloperidol 2 mg** p.o. or i.m. hourly, maximum **10 mg**.', 'Alcohol or sedative withdrawal, or stimulants: **diazepam 10 to 20 mg** p.o., repeated as needed.', 'Extreme violence: get help, **haloperidol 5 mg i.m.**, repeat in 15 to 30 minutes if needed, maximum **15 mg**, and consult a specialist.', 'Pregnant or breastfeeding, young or older person: **consult a specialist**.', 'Still agitated: recheck, consider pain, and **refer to hospital**.'], links: [['Agitation section', '#/m/psy/guide/agitation']], next: [['Settled: continue the assessment', 'a1']] },
+    rAgit: { title: 'Manage the agitation first', tone: 'warn', items: ['Safety first. Stay calm, listen, and remove possible triggers.', 'Check **blood glucose**, vital signs and **oxygen saturation**. Look for delirium, poisoning, drugs and alcohol.', 'Psychosis or mania: **haloperidol 2 mg** p.o. or i.m. hourly, maximum **10 mg**.', 'Alcohol or sedative withdrawal: **diazepam 10 to 20 mg** p.o., repeated as needed.', 'Stimulant intoxication, two doses in print: **diazepam 10 to 20 mg** p.o., repeated as needed (this module), or **5 to 10 mg** p.o., i.v. or rectally, titrated until lightly sedated (SUB).', 'Extreme violence: get help, **haloperidol 5 mg i.m.**, repeat in 15 to 30 minutes if needed, maximum **15 mg**, and consult a specialist.', 'Pregnant or breastfeeding, young or older person: **consult a specialist**.', 'Still agitated: recheck, consider pain, and **refer to hospital**.'], links: [['Agitation section', '#/m/psy/guide/agitation']], next: [['Settled: continue the assessment', 'a1']] },
     a1: { short: 'Medical cause', q: 'Are there signs of delirium or of a medication side-effect?', list: ['Infection, cerebral malaria or dehydration', 'Hypoglycaemia, hyponatraemia or another metabolic problem', 'Medicines such as some antimalarials or steroids'], opts: [['Yes', 'a1b'], ['No', 'a2']] },
     a1b: { short: 'Symptoms persist after treatment', q: 'Manage the acute condition and refer to emergency services or a specialist as needed. Do the symptoms persist once the cause is treated?', opts: [['Yes, they persist', 'a2'], ['No', 'rMed']] },
     rMed: { title: 'The acute cause explains the symptoms', tone: 'stop', items: ['Complete the treatment of the physical condition.', 'Return to this assessment if symptoms come back.'] },
