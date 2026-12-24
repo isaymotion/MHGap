@@ -1,6 +1,6 @@
 # MH Gap Study: handoff
 
-Updated 24 December 2026, after version 1.8.1 (rectal diazepam in children, three sources side by side). No dose question is open.
+Updated 24 December 2026, after version 1.8.1 (rectal diazepam in children, three sources side by side). PDF coverage audit added the same day (section 7c); the app itself is unchanged. Open questions: status epilepticus infusion times (7c), i.v. diazepam in children (section 8).
 
 ## 1. Project and audience
 
@@ -143,10 +143,30 @@ Step helper and Beyond mhGAP panels are built (pass 2) and expected in every cli
 
 ## 7. Next steps
 
+0. Build the audit gaps in 7c (she picks: A only, or A and B; C optional). No How to Use guide or tour exists yet (`app-howto-tour` skill).
 1. She reviews the ten nurse handouts before giving them out, above all the lines marked †.
 2. By hand, on a real iPhone: top bar, Print from the installed app, backup export and import, Offline copy.
 3. Optional: Tagalog links to Usap Tayo (still not approved), rollout pack (`app-rollout` skill).
 4. At every release: recheck `data/hotlines.js` and its `checked` date.
+
+### 7c. PDF coverage audit, 24 Dec 2026 (nothing changed in the app yet)
+
+Both PDFs compared with 1.8.1. All 74 recommendations match on text, strength and certainty. No wrong dose or age found. Master Chart (16 to 18), child and adolescent module (69 to 92) and implementation (151 to 157) of the 2016 guide have now been compared too: only small gaps. Section 3 of the 2023 guideline was read in full; the app was searched by keyword, not read end to end.
+
+**A. 2023 safety points to add (proposed 1.9.0). Page numbers are printed ones.**
+1. **Status epilepticus infusion times (pp. 77, 79). Ask Dr. Navarro first.** 2023: fosphenytoin, levetiracetam, valproate within 10 minutes; phenytoin, phenobarbital over 20 minutes. The app shows only 2016: valproate 30 minutes, phenytoin 60 minutes. Also: secondary or tertiary care is needed, and delay and underdosing are common.
+2. DRU, Box 3.1 (p. 66): informed consent, right to stop treatment at any time, strict confidentiality of records. DRU1: a positive screen may have to be passed to police or other authorities in some places, so know the local rule before screening.
+3. PSY10 and PSY11 (pp. 102, 105): non-specialists giving psychological treatment in psychosis need supervision by a mental health specialist, planned before starting.
+4. DRU2 (p. 68): watch for cardiovascular events and psychosis while treating methamphetamine dependence.
+5. PSY8 (p. 99): regular blood monitoring for carbamazepine as well as lithium and valproate.
+6. PSY12 (p. 105): the guide note and the quiz answer leave out the word "individual".
+7. ANX6 (p. 25): benzodiazepines only where other treatments failed or are unavailable.
+
+Reported by the reviewer, not yet confirmed against the page: ALC4 carer education on disulfiram (p. 17), CAMH4.3 trials often left out suicidal adolescents (pp. 44 to 45), DEP2 adverse effects of long use (pp. 59 to 60), DEM3 regular review (p. 57), PSY5 licensing in adolescents (p. 94), ANX1 differences between SSRIs in panic (p. 18), CAMH3 who delivers and school supports (pp. 32 to 42).
+
+**B. 2016 small gaps:** play and practical support for adolescents (p. 87); discuss risks and benefits before tapering fluoxetine (p. 92); trouble getting along with others in the conduct examples (p. 76); what trainers are taught (p. 155); why essential medicines matter (p. 156). About 20 terms of the 2016 glossary are not in the app glossary, which follows 2023 (agranulocytosis, aplastic anaemia, autism spectrum disorders, fetal alcohol syndrome, maculopapular rash, meningeal irritation, myasthenia gravis, neonatal abstinence syndrome, orthostatic hypotension, phaeochromocytoma, porphyria, spider naevus, thrombocytopenia, TIA and others).
+
+**C. Left out so far:** research gaps, for every recommendation; most effect sizes. Reference lists, contributors and conflict-of-interest tables need not go in.
 
 ### 7b. Odd 2016 doses checked against WHO mhGAP-IG 1.0 (2010), 24 Dec 2026
 
