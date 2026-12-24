@@ -170,8 +170,12 @@ MG.add('oth', 'guide', {
         'Review regularly in the **first 3 months**, then every 3 months.',
         'If it works, continue for **at least 6 months after remission**.'
       ] },
+      { title: '2023: the SSRIs are not all alike', note: '**Panic disorder:** sertraline and escitalopram may work best with the fewest adverse effects. Fluvoxamine, paroxetine and fluoxetine worked, with more adverse events. Citalopram showed **minimal efficacy** and more adverse events. **GAD:** only paroxetine had more dropout from adverse events than placebo. These single-medicine results rest on **limited data**, and differences between medicines were not statistically significant. So where resources are limited, the guideline favours the SSRI that is **accessible**.' },
+      { ul: [
+        'Do not start an antidepressant where nobody is **trained and supervised** to prescribe psychotropic medicines.'
+      ] },
       { title: 'Adults under 30', tip: 'Tell them that suicidal thinking and self-harm are more likely in younger people on these medicines. Follow up **within 1 week** of starting if at all possible, then check for them regularly, for example **weekly, in the first month** after starting or changing the dose.' },
-      { title: 'Benzodiazepines: the one exception', tip: '**Emergency management of acute and severe anxiety symptoms**, for **3 to 7 days at most**. Explain the risks of dependence and of driving or operating machinery. Reduce gradually as soon as symptoms improve. Longer use needs trained specialist follow-up.' }
+      { title: 'Benzodiazepines: the one exception', tip: '**Emergency management of acute and severe anxiety symptoms**, for **3 to 7 days at most**, in selected cases where other approaches **have failed or are not available**. Explain the risks of dependence and of driving or operating machinery. Reduce gradually as soon as symptoms improve. Longer use needs trained specialist follow-up.' }
     ], check: [
       { q: 'Which medicine class has no place in routine treatment of GAD or panic disorder?', a: 'Benzodiazepines. Only for emergency management of acute, severe symptoms, 3 to 7 days at most.' },
       { q: 'When are TCAs an option?', a: 'In panic disorder, when SSRIs are not available.' },
@@ -334,7 +338,8 @@ MG.add('oth', 'cards', {
     { id: 'r06', tag: 'ANX6', q: 'State ANX6 on benzodiazepines.', a: 'Not recommended for GAD or panic disorder. May be considered only for emergency management of acute, severe anxiety symptoms, for 3 to 7 days at most.', why: 'Strong recommendation, low certainty: the risks were judged to outweigh the benefits.' },
     { id: 'r07', tag: 'ANX7', q: 'Who should be considered for collaborative care?', a: 'Adults with depression and/or anxiety and a physical health condition.', why: 'Conditional only because of resources; low certainty.' },
     { id: 'r08', tag: 'STR1', q: 'Which interventions does STR1 list for adults with PTSD?', a: 'CBT with a trauma focus (individual, group, or digital/remote), EMDR, and stress management.', why: 'Conditional, low certainty.' },
-    { id: 'r09', tag: 'STR2', q: 'Which interventions does STR2 list for children and adolescents with PTSD?', a: 'Individual or group face-to-face CBT with a trauma focus, and EMDR.', why: 'Strong, moderate certainty.' }
+    { id: 'r09', tag: 'STR2', q: 'Which interventions does STR2 list for children and adolescents with PTSD?', a: 'Individual or group face-to-face CBT with a trauma focus, and EMDR.', why: 'Strong, moderate certainty.' },
+    { id: 'r10', tag: 'ANX1', q: 'Panic disorder: which SSRIs looked best in the 2023 review, and which looked weakest?', a: 'Best: sertraline and escitalopram. Weakest: citalopram, with minimal efficacy.', why: 'Based on limited data, to be read with caution.' }
   ],
   dx: [
     { id: 'd01', tag: 'Steps', q: 'List the four assessment questions of OTH.', a: '1. Does a physical cause fully explain the symptoms? 2. Is it depression or another MNS condition? 3. Is the person seeking help or having considerable difficulty functioning? 4. Has there been exposure to extreme stressors?' },

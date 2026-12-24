@@ -167,7 +167,7 @@ MG.add('dep', 'guide', {
         'Do not stop just because of feeling better.'
       ] },
       { note: '**Which medicines (DEP1):** citalopram, escitalopram, fluoxetine, fluvoxamine, paroxetine or sertraline (SSRIs), or amitriptyline (TCA). SSRIs are generally better tolerated and safer than TCAs.' },
-      { note: '**How long (DEP2):** at least **6 months after remission**, with regular review of adherence, symptoms and adverse effects. The 2016 guide said at least 9 to 12 months after symptoms resolve. Remission here means relief from depressive symptoms.' },
+      { note: '**How long (DEP2):** at least **6 months after remission**, with regular review of adherence, symptoms and adverse effects. These medicines work best in the **first 6 to 12 months**. Go on longer only with a **clear need and clinical oversight**: long use can add adverse effects such as **weight gain**. The 2016 guide said at least 9 to 12 months after symptoms resolve. Remission here means relief from depressive symptoms.' },
       { title: 'Caution', tip: '**Mania** develops: stop the antidepressant immediately. **Two antidepressants together** can cause serotonin syndrome, so do not combine them. **Suicidal ideation** may increase, especially in adolescents and young adults.' }
     ], check: [
       { q: 'Name four things to tell a person before starting an antidepressant.', a: 'It is not addictive; take it every day as prescribed; early side-effects usually resolve; benefit usually takes several weeks.' },
@@ -196,7 +196,7 @@ MG.add('dep', 'guide', {
       { table: { head: ['Group', 'What changes'], rows: [
         ['**Pregnant or breastfeeding**', 'Protocol 1, but **avoid antidepressants if possible, especially in the first trimester**. If there is no response to psychological treatment, consider the **lowest effective dose** with caution. When breastfeeding, avoid long-acting medicines such as **fluoxetine**. Consult a specialist if available.'],
         ['**Adolescents**', 'Managed in the Child and adolescent module (CMH). 2016: fluoxetine only, and no other SSRI or TCA, if symptoms persist or worsen despite psychosocial interventions. Return **weekly for the first 4 weeks** to monitor suicidal thoughts or plans.'],
-        ['**Older adults**', '**Avoid amitriptyline** if possible.'],
+        ['**Older adults**', '**Avoid amitriptyline** if possible. SSRIs: higher risk of **bleeding**, more so with NSAIDs (2023).'],
         ['**Cardiovascular disease**', '**Do not prescribe amitriptyline.**'],
         ['**Thoughts or plans of suicide (adults)**', '**SSRIs are first choice**; avoid TCAs because overdose may be fatal. If risk is imminent, give a **limited supply (for example 1 week)**. Ask carers to keep and monitor the medicine, and follow up often.']
       ] } },

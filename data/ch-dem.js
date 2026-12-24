@@ -169,7 +169,8 @@ MG.add('dem', 'guide', {
         '**Soothe, calm or distract** with something the person enjoys: a walk, music, conversation.'
       ] },
       { dodont: { 'do': ['Start with **psychosocial interventions**.', 'Ask what happened just before the behaviour.', 'Consider an antipsychotic if there is imminent risk to the person or carer, or if symptoms persist.'], dont: ['Avoid **i.v. haloperidol**.', 'Avoid **diazepam**.'] } },
-      { title: 'Also studied in 2023', note: 'Music therapy, reminiscence, animal-assisted therapy, aromatherapy, horticultural therapy and tailored activities may help single symptoms. The evidence was too limited for a **specific recommendation**.' }
+      { title: 'Also studied in 2023', note: 'Music therapy, reminiscence, animal-assisted therapy, aromatherapy, horticultural therapy and tailored activities may help single symptoms. The evidence was too limited for a **specific recommendation**.' },
+      { title: '2023: fit the activity to the person', note: 'Match every activity to the person\'s **needs, abilities and preferences**, and offer choices. **Review regularly**, and adjust as the dementia progresses. An activity that is too hard can do harm through **frustration or overload**. Keep the person included in hobbies and community life (DEM3).' }
     ], check: [
       { q: 'What comes first when a person with dementia becomes agitated?', a: 'Look for and treat an underlying physical problem, such as pain or infection.' },
       { q: 'Which two medicines does the guide tell you to avoid for behavioural symptoms?', a: 'Intravenous haloperidol and diazepam.' }
@@ -202,7 +203,7 @@ MG.add('dem', 'guide', {
         ['**Diazepam**', '**Avoid**', '']
       ] } },
       { title: 'Antipsychotics and older adults', tip: 'Chapter 4 warns that antipsychotics raise the risk of **cerebrovascular events and death** in older people with dementia-related psychosis. Weigh this with the person and family each time. See Psychoses, Special populations.' },
-      { title: '2023: depression in dementia', note: '**Mild to moderate depression:** CBT, interpersonal therapy, structured counselling or behavioural activation should be considered (DEM2, conditional, retained). Antidepressants **should not be offered first**. **Severe depression, or no response to psychosocial interventions:** consider an **SSRI, not a TCA**. Psychological treatment may not be feasible in severe dementia.' }
+      { title: '2023: depression in dementia', note: '**Mild to moderate depression:** CBT, interpersonal therapy, structured counselling or behavioural activation should be considered (DEM2, conditional, retained). Antidepressants **should not be offered first**. **Severe depression, or no response to psychosocial interventions:** consider an **SSRI, not a TCA**. Psychological treatment may not be feasible in severe dementia, so a **qualified health worker** should assess first. A non-specialist who gives it needs **training and supervision**.' }
     ], check: [
       { q: 'What conditions must be met before a cholinesterase inhibitor?', a: 'A specific diagnosis of Alzheimer\'s disease can be made, and there is adequate support and supervision by specialists, with monitoring by carers.' },
       { q: 'Dementia with vascular disease: which medicine may be considered?', a: 'Memantine.' },

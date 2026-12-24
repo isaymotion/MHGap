@@ -11,7 +11,7 @@ window.MG_GLOSSARY = [
   { term: "Autonomy", aka: [], def: "The perceived ability to control, cope with and make personal decisions about how one lives on a daily basis, according to one's own rules and preferences." },
   { term: "Behavioural activation", aka: [], def: "Psychological treatment that focuses on improving mood by engaging again in activities that are task-oriented and used to be enjoyable, in spite of current low mood. It may be used as a stand-alone treatment, and it is also a component of cognitive behavioural therapy (CBT)." },
   { term: "Bereavement", aka: [], def: "A process of loss, grief and recovery, usually associated with death." },
-  { term: "Cerebrovascular accident", aka: [], def: "A sudden disturbance of cerebral function attributable to vascular disease, principally thrombosis, haemorrhage or embolism." },
+  { term: "Cerebrovascular accident", aka: ["stroke", "CVA"], def: "A sudden disturbance of cerebral function attributable to vascular disease, principally thrombosis, haemorrhage or embolism." },
   { term: "Cognitive", aka: [], def: "Mental processes associated with thinking. These include reasoning, remembering, judgement, problem-solving and planning." },
   { term: "Cognitive behavioural therapy", aka: ["CBT"], def: "Psychological treatment that combines cognitive components (aimed at thinking differently, e.g. through identifying and challenging unrealistic negative thoughts) and behavioural components (aimed at doing things differently, e.g. by helping the person to do more rewarding activities)." },
   { term: "Comorbid", aka: ["comorbidity"], def: "Describing diseases or disorders that exist simultaneously." },
@@ -74,7 +74,32 @@ window.MG_GLOSSARY = [
   { term: "Toxic epidermal necrolysis", aka: [], def: "Life-threatening skin peeling that is usually caused by a reaction to a medicine or infection. It is similar to but more severe than Stevens-Johnson syndrome." },
   { term: "Tremor", aka: [], def: "Trembling or shaking movements, usually of the fingers, that is an involuntary oscillation of a body part." },
   { term: "Valproic acid", aka: ["sodium valproate"], def: "See the WHO model list of essential medicines (EML). The full medicine name, \"valproic acid (sodium valproate)\", is used in the recommendation text with the briefer term \"sodium valproate\" used in other sections of the recommendation." },
-  { term: "Vitamin K deficiency disease of the newborn", aka: [], def: "Lack of vitamin K can cause severe bleeding in newborn babies usually immediately after birth but sometimes up to 6 months of age. Bleeding may be cutaneous, gastrointestinal, intracranial or mucosal. Maternal intake of antiseizure medicines is one of its causes." }
+  { term: "Vitamin K deficiency disease of the newborn", aka: [], def: "Lack of vitamin K can cause severe bleeding in newborn babies usually immediately after birth but sometimes up to 6 months of age. Bleeding may be cutaneous, gastrointestinal, intracranial or mucosal. Maternal intake of antiseizure medicines is one of its causes." },
+  /* Terms found only in the 2016 Intervention Guide glossary. All rights reserved there, so these are in the app's own words. */
+  { term: "Agranulocytosis", aka: [], src: "2016", def: "Loss of the white blood cells called granulocytes. It is sudden and dangerous, because the body cannot fight infection. Clozapine is one cause." },
+  { term: "Aplastic anaemia", aka: [], src: "2016", def: "The bone marrow stops making enough blood cells of all kinds. Look for pallor, tiredness, infections, bruising or bleeding." },
+  { term: "Autism spectrum disorders", aka: [], src: "2016", def: "The group name for autism and closely related developmental conditions." },
+  { term: "Fetal alcohol syndrome", aka: [], src: "2016", def: "Harm to a child from alcohol taken in pregnancy: poor growth, typical small facial differences, and lasting problems of learning and behaviour." },
+  { term: "Herbal products", aka: [], src: "2016", def: "Traditional medicines made from plants or parts of plants." },
+  { term: "Maculopapular rash", aka: [], src: "2016", def: "A rash with both flat coloured patches and small raised spots." },
+  { term: "Meningeal irritation", aka: [], src: "2016", def: "Irritation of the coverings of the brain and spinal cord, usually from infection. Stiff neck is a sign." },
+  { term: "Meningitis", aka: [], src: "2016", def: "Infection and inflammation of the coverings of the brain and spinal cord. The cause can be bacterial, viral, fungal or parasitic." },
+  { term: "Myasthenia gravis", aka: [], src: "2016", def: "A disorder of the signal between nerve and muscle. Muscles tire with use: drooping eyelids, double vision, weak face, swallowing, breathing or limbs." },
+  { term: "Neonatal abstinence syndrome", aka: [], src: "2016", def: "Withdrawal in a newborn who was exposed to addictive substances before birth." },
+  { term: "Neuroinfection", aka: [], src: "2016", def: "Any infection of the brain or spinal cord." },
+  { term: "Orthostatic hypotension", aka: ["postural hypotension"], src: "2016", def: "A drop in blood pressure on sitting or standing up, felt as dizziness or light-headedness." },
+  { term: "Phaeochromocytoma", aka: [], src: "2016", def: "A tumour of the adrenal gland that releases adrenaline and noradrenaline. It causes headaches, palpitations, sweating and high blood pressure." },
+  { term: "Polyneuropathy", aka: [], src: "2016", def: "Disease of many peripheral nerves: numbness, pins and needles, weakness, wasting, and lost tendon reflexes." },
+  { term: "Porphyria", aka: [], src: "2016", def: "A group of disorders with attacks that affect the nerves and internal organs, or the skin, or both." },
+  { term: "Pruritus", aka: [], src: "2016", def: "Itching." },
+  { term: "Saving group", aka: [], src: "2016", def: "People who pool their savings in a common fund that the group or a member can use." },
+  { term: "Spider naevus", aka: ["spider naevi"], src: "2016", def: "A small cluster of tiny red vessels under the skin. Seen in pregnancy and in liver cirrhosis, among others." },
+  { term: "Spinal abscess", aka: [], src: "2016", def: "A collection of pus in the spinal canal or cord. Think of it with fever, back pain and new neurological signs." },
+  { term: "Temper tantrum", aka: ["tantrum"], src: "2016", def: "An emotional outburst, usually in a young child." },
+  { term: "Thrombocytopenia", aka: [], src: "2016", def: "Too few platelets in the blood, with easy bruising or bleeding. A blood count confirms it." },
+  { term: "Traditional healing", aka: [], src: "2016", def: "Care based on a culture's own knowledge and practices." },
+  { term: "Transient ischaemic attack", aka: ["TIA"], src: "2016", def: "A brief loss of brain or eye function from poor blood flow, without a lasting infarct. It clears fully within 24 hours." },
+  { term: "Wandering", aka: [], src: "2016", def: "The urge to walk about, seen in dementia. The person may leave home and get lost." }
 ];
 window.MG_ABBR = [
   { abbr: "3WV", full: "third wave therapies" },
@@ -125,3 +150,5 @@ window.MG_ABBR = [
   { abbr: "TEG", full: "Topic Expert Group" },
   { abbr: "WHO", full: "World Health Organization" }
 ];
+
+window.MG_GLOSSARY.sort(function (a, b) { return a.term.toLowerCase() < b.term.toLowerCase() ? -1 : 1; });
