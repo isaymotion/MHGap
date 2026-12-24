@@ -42,6 +42,7 @@ Across the app:
 - **How to read a recommendation** (`#/grade`): strong and conditional, GRADE certainty, how the guideline was made.
 - **Daily review** (`#/review`): due cards from all chapters, then new cards up to a daily limit.
 - **Glossary** (`#/glossary`): the guideline's glossary and abbreviations; dotted terms in study guides open their definition.
+- **How to Use** (menu > How to Use): short guides to each part of the app, with a guided tour on the real screens. The words and steps are in `data/howto.js`; `js/tour.js` is the shared engine and is the same file in every app.
 - Search, back and forward, text size, light and dark theme, colour themes, backup with undo, offline copy, What's new.
 
 New in 1.7.2: both WHO sets of phenytoin steps for adults, 50 mg (2016) and 25 to 30 mg (2010).
