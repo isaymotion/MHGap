@@ -4,6 +4,17 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.7.1',
+    date: '2026-12-24',
+    title: 'Three epilepsy doses checked',
+    items: [
+      { type: 'update', text: 'I.v. glucose for an adult: the WHO volume now stands beside the MSF and American Epilepsy Society volumes, with their sources. WHO\'s 5 ml of 50% is probably too small.', href: '#/m/epi/guide/emergency' },
+      { type: 'correction', text: 'Phenobarbital in adults: the app now uses the steps in WHO\'s 2010 edition, 60, then 120, then 180 mg a day. The weekly steps of 2.5 to 5 mg in the 2016 guide are probably a misprint.', href: '#/m/epi/guide/medicines' },
+      { type: 'update', text: 'Phenytoin in children: the 2016 and 2010 steps are shown together, with a worked example.', href: '#/m/epi/guide/medicines' },
+      { type: 'content', text: 'Sources and licence now lists the references used to check these doses.', href: '#/sources' }
+    ]
+  },
+  {
     version: '1.7.0',
     date: '2026-12-24',
     title: 'Exam, medicines, first-line helper and nurse handouts',

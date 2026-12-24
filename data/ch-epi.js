@@ -46,8 +46,13 @@ MG.add('epi', 'guide', {
         ['**I.v. line**: diazepam i.v.', '**10 mg**', '**1 mg per year of age**'],
         ['**I.v. line**: or lorazepam i.v.', '**4 mg**', '**0.1 mg/kg**']
       ] } },
-      'With an i.v. line, also start normal saline slowly (30 drops a minute) and give **i.v. glucose**: adult 5 ml of 50%, child 2 to 5 ml/kg of 10%.',
-      { title: 'Check this dose', tip: 'The adult glucose volume is shown **as printed** in the 2016 guide. Follow your hospital\'s hypoglycaemia protocol for the volume you give.' },
+      'With an i.v. line, also start normal saline slowly (30 drops a minute) and give **i.v. glucose**. The guides differ on the volume:',
+      { table: { head: ['Source', 'Adult', 'Child'], rows: [
+        ['**WHO mhGAP**, 2016 (page 57) and 2010 (page 32)', '**5 ml of 50%** (2.5 g)', '**2 to 5 ml/kg of 10%**'],
+        ['**MSF**, Essential drugs', '**1 ml/kg of 50%**, slowly over 3 to 5 minutes (at 50 kg: 50 ml, 25 g)', '**2 ml/kg of 10%**'],
+        ['**American Epilepsy Society**, 2016', '**50 ml of 50%** (25 g), after thiamine 100 mg i.v.', 'From 2 years: **2 ml/kg of 25%**. Under 2 years: **4 ml/kg of 12.5%**']
+      ] } },
+      { title: 'Adult glucose: WHO\'s volume is probably too small', tip: 'Both WHO editions print **5 ml of 50%**, about **a tenth** of the glucose the other two guides give. MSF and the American Epilepsy Society are **not WHO mhGAP text**, and both give glucose for **low blood sugar** (below **60 mg/dl**): test first if you can. MSF repeats the test after 15 minutes. Use a large vein, because 50% glucose damages tissue if it leaks. Follow your hospital\'s hypoglycaemia protocol. Full references: Sources and licence, in the menu.' },
       '**Still convulsing 10 minutes after the first dose?** Give a **second dose**. **Still convulsing after that?** Refer urgently to a health facility. **Never more than 2 doses** of emergency medicine.'
     ], check: [
       { q: 'What are the two "do nots" at the bedside of a convulsing person?', a: 'Do not leave the person alone, and do not put anything in the mouth.' },
@@ -191,11 +196,11 @@ MG.add('epi', 'guide', {
     ] },
 
     { id: 'medicines', title: 'Antiepileptic medicines', body: [
-      'These are the four medicines in the 2016 table, all by mouth.',
+      'These are the four medicines in the 2016 table, all by mouth. Three phenobarbital and phenytoin figures are explained in the notes below.',
       { table: { head: ['Medicine', 'Adult, daily dose', 'Child, daily dose'], rows: [
         ['**Carbamazepine** (in 2 to 3 doses)', 'Start **100 to 200 mg**. Up by 200 mg a week. Maximum **1400 mg**', 'Start **5 mg/kg**. Up by 5 mg/kg a week. Maximum **40 mg/kg or 1400 mg**'],
-        ['**Phenobarbital** (in 1 to 2 doses; child 2)', 'Start **60 mg**. Up weekly by 2.5 to 5 mg. Maximum **180 mg**', 'Start **2 to 3 mg/kg**. Up weekly by 1 to 2 mg/kg. Maximum **6 mg/kg** (corrected: see the note below)'],
-        ['**Phenytoin** (in 2 doses)', 'Start **150 to 200 mg**. Up by 50 mg every 3 to 4 weeks. Maximum **400 mg**', 'Start **3 to 4 mg/kg**. Up by 5 mg/kg every 3 to 4 weeks. Maximum **300 mg**'],
+        ['**Phenobarbital** (in 1 to 2 doses; child 2)', 'Start **60 mg**. If seizures go on: **120 mg** after 2 weeks, then **180 mg** after 2 more months. Maximum **180 mg** (2010 steps: see the note below)', 'Start **2 to 3 mg/kg**. Up weekly by 1 to 2 mg/kg. Maximum **6 mg/kg** (corrected: see the note below)'],
+        ['**Phenytoin** (in 2 doses)', 'Start **150 to 200 mg**. Up by 50 mg every 3 to 4 weeks. Maximum **400 mg**', 'Start **3 to 4 mg/kg**. 2016: up by 5 mg/kg every 3 to 4 weeks. 2010: up by **25 to 30 mg** at a time, usual range **3 to 8 mg/kg**. Maximum **300 mg** (see the note below)'],
         ['**Sodium valproate** (in 2 doses; child 2 to 3)', 'Start **400 mg**. Up by 500 mg a week. Maximum **3000 mg**', 'Start **15 to 20 mg/kg**. Up by 15 mg/kg a week. Maximum **15 to 40 mg/kg**']
       ] } },
       { table: { head: ['Medicine', 'Side-effects', 'Cautions and interactions'], rows: [
@@ -203,7 +208,10 @@ MG.add('epi', 'guide', {
         ['**Phenobarbital**', 'Sedation, **hyperactivity in children**, ataxia, nystagmus, sexual dysfunction, depression. Serious: **liver failure** (hypersensitivity), lower bone density', '**Do not use:** acute intermittent porphyria. Lower dose in kidney or liver disease. Avoid if possible in children with a behavioural disorder'],
         ['**Phenytoin**', 'Sedation, confusion, dizziness, tremor, motor twitching, ataxia, double vision, **nystagmus, slurred speech**, nausea, vomiting, constipation. Serious: blood disorders, hepatitis, polyneuropathy, **gum hypertrophy**, acne, lymphadenopathy, **more suicidal ideation**', 'Avoid in pregnancy (2016). Breastfeeding: 2016 said avoid; **2023 allows it** (see Special populations). Lower dose in older adults and in kidney or liver disease'],
         ['**Sodium valproate**', 'Sedation, headache, tremor, ataxia, nausea, vomiting, diarrhoea, **weight gain**, transient hair loss. Serious: **liver failure**, thrombocytopenia, leucopenia, **haemorrhagic pancreatitis**. Drowsiness or confusion can mean raised **ammonia**, a sign of toxicity', '**Not in women and girls of childbearing potential** (2023). Caution in liver disease (2023: **contraindicated**). Lower dose in older adults. Level lowered by carbamazepine, raised by **aspirin**']
-      ] } },      { title: 'Phenobarbital in children: a corrected maximum', tip: 'The 2016 guide prints a maximum of **"6 mg daily"**, less than the starting dose of most children. Read it as **6 mg/kg a day**: WHO\'s first edition (mhGAP Intervention Guide 1.0, 2010, page 38) gives that maximum. WHO prints no child maximum in milligrams, so do not pass the **adult maximum of 180 mg a day** without a specialist and serum levels. A child of **30 kg** reaches 180 mg at 6 mg/kg. Some specialist sources go to 8 mg/kg a day in young children; that is a specialist decision.' },
+      ] } },
+      { title: 'Phenobarbital in adults: the 2010 steps', tip: 'The 2016 guide prints weekly increases of **2.5 to 5 mg**. At that rate, going from 60 mg to 180 mg would take **24 to 48 weeks**, so it is probably a misprint. The app uses the steps in WHO\'s first edition (mhGAP Intervention Guide 1.0, 2010, page 38): **60 mg** a day for 2 weeks, **120 mg** for 2 months if the response is poor, then **180 mg** if seizures persist. Blood levels need **14 to 21 days** to settle, so do not judge a dose too early.' },
+      { title: 'Phenytoin in children: two sets of steps', tip: 'The 2016 guide prints increases of **5 mg/kg** a day every 3 to 4 weeks. WHO\'s first edition (2010, page 38) says **25 to 30 mg** at a time, because small increases can raise the blood level a lot, with a maintenance dose of **3 to 8 mg/kg** a day. The two do not fit together: a child of **20 kg** on 4 mg/kg (80 mg) would go to **180 mg** (9 mg/kg) in one 2016 step, past the 2010 range, but to **105 to 110 mg** in one 2010 step. Both give a maximum of **300 mg** a day. The 2010 line on 25 to 30 mg steps names no age group; the adult figure in the table is the 2016 one.' },
+      { title: 'Phenobarbital in children: a corrected maximum', tip: 'The 2016 guide prints a maximum of **"6 mg daily"**, less than the starting dose of most children. Read it as **6 mg/kg a day**: WHO\'s first edition (mhGAP Intervention Guide 1.0, 2010, page 38) gives that maximum. WHO prints no child maximum in milligrams, so do not pass the **adult maximum of 180 mg a day** without a specialist and serum levels. A child of **30 kg** reaches 180 mg at 6 mg/kg. Some specialist sources go to 8 mg/kg a day in young children; that is a specialist decision.' },
       { title: 'Updated 2023: lamotrigine and levetiracetam', note: 'Both are now first line because they control seizures as well as carbamazepine with **fewer adverse events**. The 2023 guideline **gives no doses**, and the 2016 table does not list them. Use your national formulary.' },
       { title: 'Epilepsy doses are not the bipolar doses', tip: 'Chapter 4 lists sodium valproate from **500 mg** and carbamazepine to a maximum of **1200 mg** for bipolar disorder. In this module they are **400 mg** and **1400 mg**.' }
     ], check: [
@@ -316,6 +324,7 @@ MG.add('epi', 'highyield', [
     'No line, adult: **diazepam 10 mg rectally**, or midazolam **5 to 10 mg** buccal or intranasal.',
     'Line, adult: **diazepam 10 mg i.v.** or **lorazepam 4 mg i.v.**',
     'Child: diazepam **1 mg per year of age**; midazolam **0.2 mg/kg**; lorazepam **0.1 mg/kg**.',
+    'Adult i.v. glucose: WHO prints **5 ml of 50%**; MSF **1 ml/kg** and the American Epilepsy Society **50 ml** of 50% for low blood sugar.',
     'Second dose if not stopped at **10 minutes**. Never more than **2 doses**.'
   ] },
   { h: 'Eclampsia', items: [
@@ -345,7 +354,7 @@ MG.add('epi', 'highyield', [
   ] },
   { h: 'Doses and side-effects (2016)', items: [
     'Carbamazepine: start **100 to 200 mg**, maximum **1400 mg**. Double vision, **low sodium**.',
-    'Phenobarbital: start **60 mg**, maximum **180 mg**. Children: **2 to 3 mg/kg**, maximum **6 mg/kg a day**. Not in **porphyria**. Hyperactivity in children.',
+    'Phenobarbital: **60 mg**, then **120 mg**, then **180 mg** at most (2010 steps). Children: **2 to 3 mg/kg**, maximum **6 mg/kg a day**. Not in **porphyria**. Hyperactivity in children.',
     'Phenytoin: start **150 to 200 mg**, maximum **400 mg**. **Gum hypertrophy**, nystagmus.',
     'Valproate: start **400 mg**, maximum **3000 mg**. **Liver failure, pancreatitis**.',
     'HIV: avoid **phenytoin and carbamazepine** when possible.'
@@ -366,7 +375,7 @@ MG.add('epi', 'helper', {
     e2: { short: 'Possible eclampsia', q: 'Is she in the second half of pregnancy, or up to 1 week after delivery, with no past epilepsy?', opts: [['Yes', 'eEcl'], ['No, or not applicable', 'e3']] },
     eEcl: { title: 'Suspect eclampsia', tone: 'warn', items: ['**Magnesium sulphate 10 g i.m.**', 'Diastolic above **110 mmHg**: **hydralazine 5 mg i.v. slowly** (3 to 4 minutes), every 30 minutes until 90 or below, maximum **20 mg** in total.', '**Refer urgently to hospital.**'] },
     e3: { short: 'I.v. line in place', q: 'Is there an i.v. line?', opts: [['Yes', 'eIv'], ['No', 'eNoIv']] },
-    eIv: { title: 'First dose, i.v.', tone: 'warn', items: ['**Diazepam**: adult **10 mg**, child **1 mg per year of age**.', 'Or **lorazepam**: adult **4 mg**, child **0.1 mg/kg**.', 'Normal saline slowly, and **i.v. glucose**. Follow your hospital\'s protocol for the glucose volume.'], links: [['Emergency section', '#/m/epi/guide/emergency']], next: [['Next: check at 10 minutes', 'e4']] },
+    eIv: { title: 'First dose, i.v.', tone: 'warn', items: ['**Diazepam**: adult **10 mg**, child **1 mg per year of age**.', 'Or **lorazepam**: adult **4 mg**, child **0.1 mg/kg**.', 'Normal saline slowly, and **i.v. glucose**. Child: 2 to 5 ml/kg of 10%.', 'Adult glucose, **the guides differ**: WHO prints **5 ml of 50%**, probably too small. For low blood sugar, MSF gives **1 ml/kg of 50%** and the American Epilepsy Society **50 ml of 50%**, after thiamine 100 mg i.v. (not WHO text). Follow your hospital\'s protocol.'], links: [['Emergency section', '#/m/epi/guide/emergency']], next: [['Next: check at 10 minutes', 'e4']] },
     eNoIv: { title: 'First dose, without a line', tone: 'warn', items: ['**Diazepam rectally**: adult **10 mg**, child **1 mg per year of age**.', 'Or **midazolam, buccal or intranasal**: adult **5 to 10 mg**, child **0.2 mg/kg**.'], next: [['Next: check at 10 minutes', 'e4']] },
     e4: { short: 'Stopped within 10 minutes', q: 'Did the convulsion stop within 10 minutes of the first dose?', opts: [['Yes', 'eStop'], ['No', 'e5']] },
     e5: { short: 'Stopped after second dose', q: 'Give the second dose. Has the convulsion stopped?', hint: 'Do not give more than 2 doses of emergency medicine.', opts: [['Yes', 'eStop'], ['No', 'eRef']] },
@@ -466,12 +475,14 @@ MG.add('epi', 'cards', {
     { id: 'p07', tag: 'Status', q: 'Phenobarbital in status epilepticus: dose and main risk?', a: '15 to 20 mg/kg i.v., maximum 1 g, or i.m. at the same dose if there is no i.v. access. Respiratory depression, especially after benzodiazepines.' },
     { id: 'p08', tag: 'Carbamazepine', q: 'Carbamazepine for epilepsy: adult dose?', a: 'Start 100 to 200 mg daily in 2 to 3 doses, up by 200 mg a week, maximum 1400 mg daily.' },
     { id: 'p09', tag: 'Carbamazepine', q: 'Carbamazepine: serious side-effects?', a: 'Liver toxicity, cardiac conduction delay and low sodium.' },
-    { id: 'p10', tag: 'Phenobarbital', q: 'Phenobarbital: adult dose and contraindication?', a: 'Start 60 mg daily in 1 to 2 doses, maximum 180 mg. Contraindicated in acute intermittent porphyria.' },
+    { id: 'p10', tag: 'Phenobarbital', q: 'Phenobarbital: adult dose and contraindication?', a: 'Start 60 mg daily in 1 to 2 doses. If seizures go on, 120 mg after 2 weeks, then 180 mg (the maximum) after 2 more months. Contraindicated in acute intermittent porphyria.', why: 'These are the steps in WHO\'s 2010 edition. The 2016 guide prints increases of 2.5 to 5 mg a week, probably a misprint.' },
     { id: 'p11', tag: 'Phenytoin', q: 'Phenytoin: adult dose?', a: 'Start 150 to 200 mg daily in 2 doses, up by 50 mg every 3 to 4 weeks, maximum 400 mg daily.' },
     { id: 'p12', tag: 'Phenytoin', q: 'Phenytoin: which side-effects are characteristic?', a: 'Gum hypertrophy, nystagmus, ataxia, slurred speech, acne, polyneuropathy, and more suicidal ideation.' },
     { id: 'p13', tag: 'Valproate', q: 'Sodium valproate for epilepsy: adult dose?', a: 'Start 400 mg daily in 2 doses, up by 500 mg a week, maximum 3000 mg daily.', why: 'Not in women and girls of childbearing potential (EPI4.1).' },
     { id: 'p14', tag: 'Valproate', q: 'Sodium valproate: serious side-effects?', a: 'Liver failure, thrombocytopenia, leucopenia, haemorrhagic pancreatitis, and hyperammonaemic encephalopathy.' },
     { id: 'p19', tag: 'Children', q: 'Phenobarbital by mouth in a child: weekly increase and maximum?', a: 'Up by 1 to 2 mg/kg a day each week, as tolerated, to a maximum of 6 mg/kg a day. The 2016 guide prints "6 mg daily"; the 2010 edition confirms 6 mg/kg a day.' },
+    { id: 'p20', tag: 'Children', q: 'Phenytoin by mouth in a child: how do the 2016 and 2010 WHO guides raise the dose?', a: '2016: by 5 mg/kg a day every 3 to 4 weeks. 2010: by 25 to 30 mg at a time, with a maintenance dose of 3 to 8 mg/kg a day. Maximum in both: 300 mg a day.', why: 'Small increases of phenytoin can raise the blood level a lot. One 2016 step can pass the 2010 range.' },
+    { id: 'p21', tag: 'Emergency', q: 'I.v. glucose for an adult who is convulsing: what do WHO, MSF and the American Epilepsy Society give?', a: 'WHO mhGAP: 5 ml of 50%. MSF: 1 ml/kg of 50%, over 3 to 5 minutes. American Epilepsy Society: 50 ml of 50%, after thiamine 100 mg i.v.', why: 'WHO\'s volume holds only 2.5 g of glucose and is probably too small. The other two are for low blood sugar. Follow your hospital\'s protocol.' },
     { id: 'p15', tag: 'Children', q: 'Child starting doses by mouth: carbamazepine, phenobarbital, phenytoin, valproate?', a: 'Carbamazepine 5 mg/kg; phenobarbital 2 to 3 mg/kg; phenytoin 3 to 4 mg/kg; valproate 15 to 20 mg/kg. All daily, in divided doses.' },
     { id: 'p16', tag: 'Pregnancy', q: 'Which supplement goes to all women of childbearing age with epilepsy, and what does the newborn get?', a: 'Folate 5 mg a day for the woman. Vitamin K 1 mg i.m. for the newborn.' },
     { id: 'p17', tag: 'HIV', q: 'Which antiepileptics are avoided in people living with HIV, and why?', a: 'Phenytoin and carbamazepine, when possible, because of interactions with antiretrovirals.' },
