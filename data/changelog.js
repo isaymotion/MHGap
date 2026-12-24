@@ -4,6 +4,15 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.8.0',
+    date: '2026-12-24',
+    title: '24 new clinical cases',
+    items: [
+      { type: 'content', text: 'Three new cases in each of the eight clinical chapters (3 to 10). They are in the practice quiz, the flashcards and the board-style exam.', href: '#/exam' },
+      { type: 'update', text: 'The pre-test and post-test still use the same 8 cases, so earlier scores can be compared.' }
+    ]
+  },
+  {
     version: '1.7.2',
     date: '2026-12-24',
     title: 'Phenytoin steps in adults',
