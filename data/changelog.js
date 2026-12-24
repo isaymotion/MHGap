@@ -4,6 +4,17 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.6.0',
+    date: '2026-12-24',
+    title: 'Self-harm and suicide, emergency cards, implementation',
+    items: [
+      { type: 'content', text: 'Chapter 9, Self-harm and suicide: five assessment steps, three protocols, pesticide poisoning, safe prescribing, psychosocial support, two years of follow-up, and what the 2023 guideline says on safety planning and digital tools.', href: '#/m/sui' },
+      { type: 'feature', text: 'Emergency cards: the emergencies from chapters 4, 5, 8 and 9 on one screen, with the steps and doses for each.', href: '#/emergency' },
+      { type: 'content', text: 'Chapter 11, Implementation, methods and overarching areas: six actions, three continuous activities, how the 2023 guideline was made, and support for carers.', href: '#/m/imp' },
+      { type: 'update', text: 'In the step helpers, "Manage the suicide risk first" now opens the chapter 9 step helper. All 11 chapters are ready.', href: '#/m/sui/helper' }
+    ]
+  },
+  {
     version: '1.5.0',
     date: '2026-12-24',
     title: 'Disorders due to substance use',

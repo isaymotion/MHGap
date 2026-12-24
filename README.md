@@ -1,6 +1,6 @@
 # MH Gap Study
 
-Version 1.5.0 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
+Version 1.6.0 (December 2026). A chapter-by-chapter study app for psychiatry residents, built from two WHO documents:
 
 - **mhGAP guideline, third edition (2023)**: the recommendations, with their strength and certainty of evidence.
 - **mhGAP Intervention Guide, version 2.0 (2016)**: the clinical modules (Master Chart, assessment, management, follow-up).
@@ -9,7 +9,7 @@ Chapters follow the Intervention Guide modules. Each chapter carries the 2023 re
 
 **Live site:** https://isaymotion.github.io/MHGap/ (after GitHub Pages is switched on; see below)
 
-## What is in this release (pass 6 of 8)
+## What is in this release (pass 7 of 8)
 
 | Chapter | Status |
 |---|---|
@@ -21,8 +21,9 @@ Chapters follow the Intervention Guide modules. Each chapter carries the 2023 re
 | 6. Child and adolescent mental and behavioural disorders (CMH) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
 | 7. Dementia (DEM) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
 | 8. Disorders due to substance use (SUB) | Study guide, step helper with an emergency stage, high yield, five flashcard decks, clinical cases |
+| 9. Self-harm and suicide (SUI) | Study guide, step helper with an emergency stage, high yield, five flashcard decks, clinical cases |
 | 10. Other significant complaints, anxiety and stress (OTH) | Study guide, step helper, high yield, five flashcard decks, clinical cases |
-| 9, 11 | 2023 recommendations ready; study guides arrive in pass 7 |
+| 11. Implementation, methods and overarching areas (IMP) | Study guide, high yield, three flashcard decks, clinical cases |
 
 Each finished chapter has:
 
@@ -37,12 +38,13 @@ Across the app:
 
 - **Recommendations** (`#/recs`): every 2023 recommendation, quoted from the guideline's summary table, with filters for module, strength, certainty, status and type. Deep link: `#/recs/EPI4.1`.
 - **Master Chart lookup** (`#/chart`): type a presentation, find the module. Emergency presentations at `#/chart/emergency`.
+- **Emergency cards** (`#/emergency`): the emergencies from the epilepsy, psychoses, substance use and self-harm chapters on one screen. The text is read from the chapter files, so a dose is only ever edited in one place. Deep link: `#/emergency/status`.
 - **How to read a recommendation** (`#/grade`): strong and conditional, GRADE certainty, how the guideline was made.
 - **Daily review** (`#/review`): due cards from all chapters, then new cards up to a daily limit.
 - **Glossary** (`#/glossary`): the guideline's glossary and abbreviations; dotted terms in study guides open their definition.
 - Search, back and forward, text size, light and dark theme, colour themes, backup with undo, offline copy, What's new.
 
-Planned: emergency cards, medicines table, psychosocial interventions library, board-style exam, and one-page teaching handouts.
+Planned: medicines table, psychosocial interventions library, board-style exam, and one-page teaching handouts.
 
 ## Files to upload
 
@@ -70,7 +72,10 @@ data/ch-epi.js       chapter 5
 data/ch-cmh.js       chapter 6
 data/ch-dem.js       chapter 7
 data/ch-sub.js       chapter 8
+data/ch-sui.js       chapter 9
 data/ch-oth.js       chapter 10
+data/ch-imp.js       chapter 11
+data/emergency.js    which chapter steps each emergency card shows
 icons/               app icons
 ```
 

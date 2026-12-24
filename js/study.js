@@ -580,6 +580,7 @@ window.MG_APP = function (api) {
     return '<div class="wrap page"><header class="page__head"><h1>Master Chart lookup</h1><p>Type what you see, and find the module to open. Presentations show the need for assessment; they are not diagnoses.</p></header>' +
       '<div class="seg seg--wide"><label><input type="radio" name="chartTab" value="common"' + (chartState.tab === 'common' ? ' checked' : '') + '><span>Common</span></label><label><input type="radio" name="chartTab" value="emergency"' + (chartState.tab === 'emergency' ? ' checked' : '') + '><span>Emergency</span></label></div>' +
       '<label class="field field--wide"><span class="field__l">Presentation</span><input type="search" id="chart-q" placeholder="For example voices, convulsion, forgetful" value="' + esc(chartState.q) + '"></label>' +
+      '<p><a href="#/emergency">What to do: open the Emergency cards</a></p>' +
       '<div id="chart-list">' + chartList() + '</div>' +
       '<div class="callout"><p class="callout__title">Rules</p><ol>' + MASTER.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol></div>' +
       '<p class="src">Source: mhGAP Intervention Guide 2.0 (WHO, 2016), Master Chart, in the app\'s own words. <a href="#/m/mc">Open the Master Chart chapter</a></p></div>';
@@ -590,6 +591,52 @@ window.MG_APP = function (api) {
     main.querySelectorAll('input[name="chartTab"]').forEach(function (r) { r.addEventListener('change', function () { chartState.tab = r.value; upd(); }); });
   };
   TITLES.chart = 'Master Chart lookup';
+
+  /* ---------- emergency cards: every step is read from the chapter files (see data/emergency.js) ---------- */
+  var EMERG = window.MG_EMERGENCY || [];
+  function emSection(ref) { return ((part(ref[0], 'guide') || {}).sections || []).filter(function (s) { return s.id === ref[1]; })[0]; }
+  function emPick(p) {   // -> { title, items, note } or null when a pointer is broken
+    if (Array.isArray(p)) {
+      var n = ((part(p[0], 'helper') || {}).nodes || {})[p[1]];
+      return n && n.items ? { title: p[2] || n.title, items: n.items, note: n.note } : null;
+    }
+    if (p.text) return { items: [p.text] };
+    if (p.chart) {
+      var e = MASTER.emergencies.filter(function (x) { return x.consider.join(' ').indexOf(p.chart) !== -1; })[0];
+      return e ? { items: [e.present] } : null;
+    }
+    if (p.row) {
+      var rs = emSection(p.row), hit = null;
+      ((rs && rs.body) || []).forEach(function (b) { if (b.table) b.table.rows.forEach(function (r) { if (!hit && r[0].indexOf(p.row[2]) !== -1) hit = r[1]; }); });
+      return hit ? { items: [hit] } : null;
+    }
+    var sec = emSection(p.sec), body = (sec && sec.body) || [];
+    if (p.has) { var t = body.filter(function (b) { return typeof b === 'string' && plain(b).indexOf(p.has) !== -1; })[0]; return t ? { title: p.title, items: [t] } : null; }
+    var l = body.filter(function (b) { return b.ul; })[p.list];
+    if (l && p.item != null) return l.ul[p.item] ? { title: p.title, items: [l.ul[p.item]] } : null;
+    return l ? { title: p.title, items: l.ul } : null;
+  }
+  window.MG_EMPICK = emPick;   // used by the content check
+  function emText(c) { return [c.see].concat(c.parts).map(function (p) { var x = emPick(p); return x ? (x.title || '') + ' ' + x.items.map(plain).join(' ') : ''; }).join(' ') + ' ' + (c.first || ''); }
+  function emCard(c, open) {
+    var m = MG.mod(c.mod), see = emPick(c.see), li = function (x) { return '<li>' + R(x) + '</li>'; };
+    return '<details class="card emcard" id="em-' + esc(c.id) + '"' + (open ? ' open' : '') + '><summary><span class="emcard__t">' + esc(c.title) + '</span><span class="chip">' + esc(m.code) + '</span></summary><div class="emcard__b">' +
+      (see ? '<div class="emcard__see"><p class="card__k">Look for</p>' + (see.items.length > 1 ? '<ul>' + see.items.map(li).join('') + '</ul>' : '<p>' + R(see.items[0]) + '</p>') + '</div>' : '') +
+      (c.first ? '<div class="callout callout--caution emcard__first"><p class="callout__title">Check first</p>' + R(c.first) + '</div>' : '') +
+      c.parts.map(function (p) {
+        var x = emPick(p); if (!x) return '';
+        return '<section><h3>' + esc(x.title) + '</h3>' + (x.items.length > 1 ? '<ul>' + x.items.map(li).join('') + '</ul>' : '<p>' + R(x.items[0]) + '</p>') + (x.note ? '<div class="callout callout--upd"><p class="callout__title">Updated 2023</p>' + R(x.note) + '</div>' : '') + '</section>';
+      }).join('') +
+      '<p class="hnode__links"><a href="#/m/' + m.id + '/guide/' + esc(c.section) + '">Read the section</a><a href="#/m/' + m.id + '/helper">Open the step helper</a></p></div></details>';
+  }
+  VIEWS.emergency = function (id) {
+    return '<div class="wrap page empage"><header class="page__head"><h1>Emergency cards</h1><p>Tap a card to open it. The steps and doses are read from the chapters, so they always match.</p></header>' +
+      '<div class="callout callout--caution"><p class="callout__title">For study</p>Confirm every dose against your hospital\'s protocol and current labelling. Start with airway, breathing and circulation.</div>' +
+      EMERG.map(function (g) { return '<h2 class="sub">' + esc(g.group) + '</h2><div class="emgroup">' + g.cards.map(function (c) { return emCard(c, c.id === id); }).join('') + '</div>'; }).join('') +
+      '<p class="src">Source: mhGAP Intervention Guide 2.0 (WHO, 2016), in the app\'s own words, with 2023 guideline updates marked. <a href="#/chart/emergency">Emergency presentations in the Master Chart</a></p></div>';
+  };
+  AFTER.emergency = function (id) { var t = id && document.getElementById('em-' + id); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); };
+  TITLES.emergency = 'Emergency cards';
 
   /* ---------- glossary ---------- */
   var glQ = '';
@@ -647,8 +694,9 @@ window.MG_APP = function (api) {
     { label: 'Modules', href: '#/modules', icon: 'book', group: 'Study', meta: function () { return readyMods().length + ' of ' + MG.mods.length + ' chapters ready'; } },
     { label: 'Daily review', href: '#/review', icon: 'cards', group: 'Study', meta: function () { var q = reviewQueue(); return q.due.length + ' due, ' + q.fresh.length + ' new'; } },
     { label: 'Recommendations', href: '#/recs', icon: 'check', group: 'Reference', meta: RECS.length + ' entries, 2023' },
+    { label: 'Emergency cards', href: '#/emergency', icon: 'alert', group: 'Reference', meta: EMERG.reduce(function (n, g) { return n + g.cards.length; }, 0) + ' cards, steps and doses' },
     { label: 'Master Chart lookup', href: '#/chart', icon: 'chart', group: 'Reference', meta: 'Presentation to module' },
-    { label: 'Emergency presentations', href: '#/chart/emergency', icon: 'alert', group: 'Reference', tile: false },
+    { label: 'Emergency presentations', href: '#/chart/emergency', icon: 'chart', group: 'Reference', tile: false },
     { label: 'How to read a recommendation', href: '#/grade', icon: 'scale', group: 'Reference', meta: 'Strong, conditional, GRADE' },
     { label: 'Glossary', href: '#/glossary', icon: 'az', group: 'Reference', meta: GLOSS.length + ' terms' },
     { label: 'Sources and licence', href: '#/sources', icon: 'external', group: 'App', tile: false }
@@ -672,6 +720,7 @@ window.MG_APP = function (api) {
   RECS.forEach(function (r) { SEARCH_INDEX.push({ title: r.id + ' · ' + (REC_MODS[r.mod] || r.mod), text: r.text.replace(/\n/g, ' ') + ' ' + r.grade, href: '#/recs/' + r.id, kind: 'Recommendation' }); });
   MASTER.conditions.forEach(function (c) { SEARCH_INDEX.push({ title: 'Master Chart: ' + c.name, text: c.items.join(' '), href: '#/chart/common', kind: 'Master Chart' }); });
   MASTER.emergencies.forEach(function (e) { SEARCH_INDEX.push({ title: 'Emergency: ' + (e.consider.join(', ') || 'Agitated or aggressive behaviour'), text: e.present, href: '#/chart/emergency', kind: 'Emergency' }); });
+  EMERG.forEach(function (g) { g.cards.forEach(function (c) { SEARCH_INDEX.push({ title: 'Emergency card: ' + c.title, text: emText(c), href: '#/emergency/' + c.id, kind: 'Emergency card' }); }); });
   GLOSS.forEach(function (g) { SEARCH_INDEX.push({ title: g.term, text: (g.aka || []).join(' ') + ' ' + g.def, href: '#/glossary', kind: 'Glossary' }); });
   ABBR.forEach(function (a) { SEARCH_INDEX.push({ title: a.abbr, text: a.full, href: '#/glossary', kind: 'Abbreviation' }); });
 

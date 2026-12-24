@@ -12,9 +12,9 @@ window.MG = {
     { id: 'cmh', code: 'CMH', n: 6, title: 'Child and adolescent mental and behavioural disorders', blurb: 'Developmental, behavioural and emotional disorders in children and adolescents.', recs: ['CAMH'], ready: true },
     { id: 'dem', code: 'DEM', n: 7, title: 'Dementia', blurb: 'Assessment, psychosocial care, behavioural symptoms and support for carers.', recs: ['DEM'], ready: true },
     { id: 'sub', code: 'SUB', n: 8, title: 'Disorders due to substance use', blurb: 'Alcohol and drug use: emergencies, withdrawal, harmful use and dependence.', recs: ['ALC', 'DRU'], ready: true },
-    { id: 'sui', code: 'SUI', n: 9, title: 'Self-harm and suicide', blurb: 'Assessing risk, managing a medically serious act of self-harm, and follow-up.', recs: ['SUI'], ready: false },
+    { id: 'sui', code: 'SUI', n: 9, title: 'Self-harm and suicide', blurb: 'Assessing risk, managing a medically serious act of self-harm, and follow-up.', recs: ['SUI'], ready: true },
     { id: 'oth', code: 'OTH', n: 10, title: 'Other significant complaints, anxiety and stress', blurb: 'Other significant mental health complaints, with the 2023 anxiety and stress recommendations.', recs: ['ANX', 'STR'], ready: true },
-    { id: 'imp', code: 'IMP', n: 11, title: 'Implementation, methods and overarching areas', blurb: 'Implementing mhGAP, how the guideline was developed, and support for carers.', recs: ['OVE'], ready: false }
+    { id: 'imp', code: 'IMP', n: 11, title: 'Implementation, methods and overarching areas', blurb: 'Implementing mhGAP, how the guideline was developed, and support for carers.', recs: ['OVE'], ready: true }
   ],
   data: {},
   add: function (id, part, value) { (this.data[id] = this.data[id] || {})[part] = value; },
